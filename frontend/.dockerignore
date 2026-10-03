@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!server.mjs
+!index.html
+!styles.css
+!favicon.svg
+!src/
+!src/*.js
+!vendor/
+!vendor/jszip.min.js

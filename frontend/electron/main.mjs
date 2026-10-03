@@ -1,0 +1,105 @@
+import { app, BrowserWindow, Menu, dialog, ipcMain, protocol, net } from 'electron';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { copyFile, writeFile } from 'node:fs/promises';
+import { mkdirSync } from 'node:fs';
+import { ApplicationStore, archiveBuffer } from './services/application-store.mjs';
+import { readSelectedArchive, readSelectedFolder } from './services/file-intake.mjs';
+
+const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
+const startURL = 'crucible://app/index.html';
+const resources = new Set(['index.html', 'styles.css', 'favicon.svg', 'vendor/jszip.min.js', 'src/app.js', 'src/storage.js', 'src/package.js']);
+let window;
+let store;
+
+app.setName('CRUCIBLE');
+const dataDirectory = path.resolve(process.env.CRUCIBLE_DATA_DIR || path.join(app.getPath('appData'), 'CRUCIBLE'));
+mkdirSync(dataDirectory, {recursive: true});
+app.setPath('userData', dataDirectory);
+protocol.registerSchemesAsPrivileged([{scheme: 'crucible', privileges: {standard: true, secure: true, supportFetchAPI: true}}]);
+
+if (!app.requestSingleInstanceLock()) app.quit();
+else {
+  app.on('second-instance', () => { if (window) { if (window.isMinimized()) window.restore(); window.show(); window.focus(); } });
+  app.whenReady().then(async () => {
+    store = new ApplicationStore(path.join(app.getPath('userData'), 'applications'));
+    await store.init();
+    protocol.handle('crucible', request => {
+      const url = new URL(request.url);
+      const resource = url.pathname.replace(/^\//, '');
+      if (url.hostname !== 'app' || !resources.has(resource)) return new Response('Not found', {status: 404});
+      return net.fetch(pathToFileURL(path.join(root, resource)).toString());
+    });
+    registerHandlers();
+    Menu.setApplicationMenu(Menu.buildFromTemplate([
+      {label: 'File', submenu: [{role: 'quit'}]},
+      {label: 'Edit', submenu: [{role: 'undo'}, {role: 'redo'}, {type: 'separator'}, {role: 'cut'}, {role: 'copy'}, {role: 'paste'}, {role: 'selectAll'}]},
+      {label: 'View', submenu: [{role: 'reload'}, {role: 'toggleDevTools'}, {type: 'separator'}, {role: 'resetZoom'}, {role: 'zoomIn'}, {role: 'zoomOut'}, {role: 'togglefullscreen'}]},
+      {label: 'Window', submenu: [{role: 'minimize'}, {role: 'close'}]}
+    ]));
+    createWindow();
+    app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+  }).catch(error => { console.error(error); dialog.showErrorBox('CRUCIBLE could not start', error.message); app.quit(); });
+  app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+}
+
+function createWindow() {
+  window = new BrowserWindow({
+    title: 'CRUCIBLE — Security workspace', icon: path.join(root, 'electron/icon.png'), width: 1440, height: 1000, minWidth: 800, minHeight: 650,
+    backgroundColor: '#f6f8fc', autoHideMenuBar: true, show: false,
+    webPreferences: {preload: path.join(root, 'electron/preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true}
+  });
+  window.webContents.setWindowOpenHandler(() => ({action: 'deny'}));
+  window.webContents.on('will-navigate', (event, url) => { if (url.split('#')[0] !== startURL) event.preventDefault(); });
+  window.webContents.session.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
+  window.once('ready-to-show', () => { if (process.env.CRUCIBLE_TEST_HIDE !== '1') window.show(); });
+  window.on('closed', () => { window = null; });
+  window.loadURL(startURL);
+}
+
+function handle(channel, operation) {
+  ipcMain.handle(channel, async (event, payload) => {
+    try {
+      if (!window || event.sender !== window.webContents || event.senderFrame !== window.webContents.mainFrame || event.senderFrame.url.split('#')[0] !== startURL) throw new Error('This operation is only available to the CRUCIBLE workspace.');
+      return {ok: true, value: await operation(payload)};
+    } catch (error) { return {ok: false, error: error.message}; }
+  });
+}
+
+async function chooseExport(filename) {
+  const result = await dialog.showSaveDialog(window, {title: 'Export application package', defaultPath: path.join(app.getPath('downloads'), path.basename(filename)), filters: [{name: 'ZIP archive', extensions: ['zip']}]});
+  if (result.canceled || !result.filePath) return null;
+  if (!result.filePath.toLowerCase().endsWith('.zip')) throw new Error('Save the package with a .zip extension.');
+  return result.filePath;
+}
+
+function registerHandlers() {
+  handle('applications:list', () => store.list());
+  handle('applications:save', input => store.save(input));
+  handle('applications:remove', id => store.remove(id));
+  handle('applications:export', async id => {
+    const archive = await store.archivePath(id);
+    const record = (await store.list()).find(record => record.id === id);
+    const destination = await chooseExport(record.filename);
+    if (!destination) return {cancelled: true};
+    if (path.resolve(destination).startsWith(path.resolve(app.getPath('userData')) + path.sep)) throw new Error('Export outside the internal application library.');
+    await copyFile(archive, destination);
+    return {cancelled: false};
+  });
+  handle('files:choose-archive', async () => {
+    const result = await dialog.showOpenDialog(window, {title: 'Choose application archive', properties: ['openFile'], filters: [{name: 'ZIP archive', extensions: ['zip']}]});
+    return result.canceled ? {cancelled: true} : {cancelled: false, ...await readSelectedArchive(result.filePaths[0])};
+  });
+  handle('files:choose-folder', async () => {
+    const result = await dialog.showOpenDialog(window, {title: 'Choose application folder', properties: ['openDirectory']});
+    return result.canceled ? {cancelled: true} : {cancelled: false, ...await readSelectedFolder(result.filePaths[0])};
+  });
+  handle('files:save-archive', async input => {
+    const buffer = archiveBuffer(input?.archiveBytes);
+    const destination = await chooseExport('crucible-example.zip');
+    if (!destination) return {cancelled: true};
+    if (path.resolve(destination).startsWith(path.resolve(app.getPath('userData')) + path.sep)) throw new Error('Export outside the internal application library.');
+    await writeFile(destination, buffer);
+    return {cancelled: false};
+  });
+}
