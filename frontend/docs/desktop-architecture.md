@@ -1,38 +1,42 @@
 # CRUCIBLE desktop architecture
 
-The app separates the interface from local orchestration. Electron's main process is the Node.js backend host. The UI remains a renderer with no direct filesystem, process or Node.js access.
+Electron runs on the Windows host. Its Node.js main process owns native dialogs and the local package library. The renderer communicates through a named preload IPC bridge, with direct Node.js access disabled, context isolation enabled and sandboxing enabled.
 
 ```mermaid
 flowchart LR
-  UI[Desktop interface] --> IPC[Preload IPC bridge]
-  IPC --> Node[Electron main and Node.js services]
-  Node --> Disk[Package library on disk]
-  Node -. Future integration .-> Docker[Docker and MiniStack provisioning]
-  Node -. Future HTTP integration .-> Python[Python FastAPI planner and attack engine]
+  Launcher[Root npm start] --> Compose[Docker Compose]
+  Launcher --> Desktop[Electron on Windows]
+  Compose --> Backend[Node.js backend container]
+  Compose --> MiniStack[MiniStack container]
+  Desktop --> UI[Desktop renderer]
+  UI --> IPC[Preload IPC bridge]
+  IPC --> Main[Electron Node.js main process]
+  Main --> Disk[Package library on disk]
+  Main -. Future package and job API .-> Backend
+  Backend -. Future provisioning .-> MiniStack
+  Backend -. Future planner API .-> Python[Python FastAPI]
 ```
+
+The launcher waits for Compose to finish starting the services before opening Electron. Compose has only `backend` and `ministack` services. The interface loads allowlisted local resources through `crucible://app/index.html`.
 
 ## Implemented bridge
 
-`window.crucible.applications` exposes `list()`, `save(input)`, `remove(id)` and `export(id)`. `window.crucible.files` exposes `chooseArchive()`, `chooseFolder()` and `saveArchive(input)` for exporting the example package.
+`window.crucible.applications` exposes `list()`, `save(input)`, `remove(id)` and `export(id)`. `window.crucible.files` exposes `chooseArchive()`, `chooseFolder()` and `saveArchive(input)` for saving the example package.
 
-`save(input)` accepts a name, environment (`ics` or `web`), archive bytes, a display filename and sensitive-file acknowledgement. Node.js independently checks the ZIP, generates the application ID and file metadata, writes the package, and returns metadata. The renderer cannot choose an internal storage path or execute commands.
+`save(input)` accepts a name, environment (`ics` or `web`), archive bytes, display filename and sensitive-file acknowledgement. Node.js checks the ZIP independently, generates an application ID, and writes `metadata.json` and `package.zip`. The renderer cannot choose an internal storage path or execute commands.
 
-Archive and folder selections use OS dialogs. Node.js reads the selected files, enforcing the prototype limits, and returns bytes to the renderer for review. Archive drag-and-drop is still handled by the renderer, followed by the same main-side save validation.
+Archive and folder selection use OS dialogs. Node.js reads the chosen files, applies the prototype limits, and returns bytes to the renderer for review. ZIP drag-and-drop follows the same main-process validation when saved.
 
-`list()` returns metadata without loading every archive into UI memory. `export(id)` resolves the archive through the store and uses a native save dialog. Confirmed `remove(id)` deletes the saved copy within the application's library.
+`list()` returns metadata without loading every archive into the renderer. `export(id)` uses a native save dialog. Confirmed `remove(id)` deletes the saved copy within the library. Ordinary launches use `%APPDATA%\CRUCIBLE`; `CRUCIBLE_DATA_DIR` overrides the location for isolated testing.
 
-## Provisioning integration
+## Backend work to add next
 
-Add a Node.js provisioning service under `electron/services/`. Its input should be a saved application ID, not a path supplied by the UI. Resolve the package with `ApplicationStore.archivePath(id)`, perform deployment-specific validation, and then stage a separate sandbox working directory.
+The container backend currently exposes `/health`; it does not receive packages or provision sandboxes. Add an API for package transfer and job submission, called from Electron's main process. Use `ApplicationStore.archivePath(id)` to read an existing package, rather than accepting a disk path from the renderer. The container needs the actual bytes or an explicitly configured shared location; it cannot automatically access the Windows app-data library.
 
-Add explicit bridge operations for starting a provisioning job and reading its status. Keep Docker/MiniStack work asynchronous and cancellable. Store job state independently of uploaded packages; do not overwrite the intake library. Nothing in the current app performs provisioning.
+Keep provisioning asynchronous and cancellable, with job state separate from the package library. Validate deployment manifests before staging a sandbox working directory and invoking MiniStack.
 
-## Python integration
-
-Add a service client in Node.js when FastAPI becomes available. The Node.js orchestrator can send structured sandbox observations to Python and receive planning results, execution state and evidence. The renderer should receive job summaries and findings through named bridge operations.
-
-Keep platform scope and action enforcement in the execution services. Desktop IPC isolation provides a process boundary for the interface; it does not replace the project's sandbox or action-policy controls.
+When the Python FastAPI planner becomes available, the Node.js orchestration service can send sandbox observations and receive planning results, execution state and evidence. Expose job summaries and findings to the renderer through named IPC operations.
 
 ## Development
 
-Use `npm start` for the desktop app. Renderer edits can be reloaded; main/preload changes require an app restart. Use `npm run preview:web` only for the optional browser preview. Set `CRUCIBLE_DATA_DIR` to a test directory when deliberately testing an alternate library; ordinary launches use the operating system's CRUCIBLE app-data directory.
+Use root `npm start` for the combined stack and desktop, or `npm --prefix frontend start` for Electron alone. Renderer edits can be reloaded from the View menu; main/preload changes require an app restart.

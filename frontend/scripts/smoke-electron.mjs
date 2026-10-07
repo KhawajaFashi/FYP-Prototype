@@ -26,6 +26,7 @@ async function launch() {
 try {
   let page = await launch();
   console.log('Desktop window and preload loaded.');
+  assert.equal(page.url(), 'crucible://app/index.html');
   assert.equal(await page.evaluate(() => window.crucible.desktop), true);
   assert.equal(await page.evaluate(() => typeof require), 'undefined');
   assert.equal(await page.evaluate(() => typeof process), 'undefined');
@@ -91,7 +92,7 @@ try {
   await page.getByRole('button', {name: 'Package guide', exact: true}).click();
   const sampleExport = path.join(temporary, 'example.zip');
   await desktop.evaluate(({dialog}, output) => {dialog.showSaveDialog = async () => ({canceled: false, filePath: output});}, sampleExport);
-  await page.getByRole('button', {name: 'Download example ZIP'}).click();
+  await page.getByRole('button', {name: 'Save example ZIP'}).click();
   await page.getByRole('status').filter({hasText: 'Example package saved.'}).waitFor();
   assert.ok((await JSZip.loadAsync(await readFile(sampleExport))).file('scenario.yaml'));
   await page.getByRole('button', {name: 'Close guide', exact: true}).last().click();

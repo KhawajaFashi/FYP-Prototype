@@ -1,5 +1,5 @@
 import { MAX_BYTES, MAX_FILES, normalizeEntries, inspectPackage, readableSize } from './package.js';
-import { isDesktop, listApplications, saveApplication, removeApplication } from './storage.js';
+import { listApplications, saveApplication, removeApplication } from './storage.js';
 
 const icons = {
   box: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/>',
@@ -47,7 +47,7 @@ function shell() {
     </div>
   </aside>
   <div class="workspace">
-    <header class="topbar"><div class="breadcrumb">Workspace ${icon('chevron')} <strong>Applications</strong></div><div class="topbar-right"><span class="mode-badge">${icon('code')} ${isDesktop?'Desktop workspace':'Browser preview'}</span><button class="help-button" data-action="guide" aria-label="Open package guide">${icon('book')}</button></div></header>
+    <header class="topbar"><div class="breadcrumb">Workspace ${icon('chevron')} <strong>Applications</strong></div><div class="topbar-right"><span class="mode-badge">${icon('code')} Desktop workspace</span><button class="help-button" data-action="guide" aria-label="Open package guide">${icon('book')}</button></div></header>
     <main>
       <div class="page-heading"><div><div class="eyebrow"><span></span>APPLICATION INTAKE</div><h1>Great testing starts here.</h1><p>Add your application or industrial scenario. Keep everything ready for the next stage.</p></div><span class="heading-symbol">${icon('box')}</span></div>
       <div class="intake-layout" id="intake">
@@ -59,7 +59,7 @@ function shell() {
         ${packageGuide()}
       </div>
       <section class="applications-section" aria-labelledby="applications-title" id="applications">
-        <div class="section-heading"><div><h2 id="applications-title">Your applications <span>${records.length}</span></h2><p>Saved packages for your next security assessment.</p></div><span class="local-label">${icon('lock')} Stored on ${isDesktop?'this computer':'this browser'}</span></div>
+        <div class="section-heading"><div><h2 id="applications-title">Your applications <span>${records.length}</span></h2><p>Saved packages for your next security assessment.</p></div><span class="local-label">${icon('lock')} Stored on this computer</span></div>
         ${storageError ? `<div class="error-message">${icon('info')} ${escape(storageError)}</div>` : ''}
         ${records.length ? `<div class="application-list">${records.sort((a,b)=>b.createdAt-a.createdAt).map(applicationRow).join('')}</div>` : `<div class="empty-state"><span class="empty-icon">${icon('box')}</span><div><h3>A clean slate. A good place to start.</h3><p>Your saved applications will appear here. Add a package above to get started.</p></div><span class="empty-dash">—</span></div>`}
       </section>
@@ -73,13 +73,13 @@ function intakeForm() {
   return `<div class="form-body">
     <div class="method-tabs" role="tablist" aria-label="Choose upload method"><button role="tab" aria-selected="${state.method==='archive'}" data-method="archive" aria-controls="upload-panel">${icon('file')}Upload archive<span class="recommended">Recommended</span></button><button role="tab" aria-selected="${state.method==='folder'}" data-method="folder" aria-controls="upload-panel">${icon('folder')}Select folder</button></div>
     <div id="upload-panel" role="tabpanel" aria-label="${state.method==='archive'?'Upload archive':'Select folder'}">
-      <input type="file" id="file-input" ${state.method==='archive'?'accept=".zip"':'webkitdirectory directory multiple'} hidden>
+
       ${state.package ? `<div class="selected-package"><span class="package-icon">${icon(state.method==='archive'?'box':'folder')}</span><div><strong>${escape(state.package.filename)}</strong><span>${state.package.entries.length} files · ${readableSize(state.package.size)} · Ready to review</span></div><button class="icon-button" data-action="clear" aria-label="Remove selected package">${icon('close')}</button></div>` : `<div class="dropzone ${state.busy?'is-busy':''}" id="dropzone"><span class="upload-symbol">${icon('upload')}</span><h3>${state.busy?'Reading your package…':state.method==='archive'?'Drop your application here':'Choose your application folder'}</h3><p>${state.method==='archive'?'A ZIP archive containing your Compose setup and application files.':'Keep your Compose setup and component files together in one folder.'}</p><button class="primary-button browse-button" data-action="browse" ${state.busy?'disabled':''}>${icon(state.method==='archive'?'upload':'folder')}${state.method==='archive'?'Browse files':'Choose folder'}</button><span class="upload-caption">${state.method==='archive'?'ZIP archive':'Folder selection'} · Up to 100 MB · 3,000 files maximum</span></div>`}
     </div>
     ${state.error?`<div class="error-message" role="alert">${icon('info')}<span>${escape(state.error)}</span></div>`:''}
     <div class="sample-row">Starting from scratch? <button class="text-button" data-action="sample" ${state.busy?'disabled':''}>Try a sample package</button>${icon('box')}</div>
     <div class="form-grid"><div class="field"><label for="app-name">Application name <span>*</span></label><input id="app-name" maxlength="80" autocomplete="off" placeholder="e.g. Pipeline monitoring environment" value="${escape(state.name)}" required><small>A name you’ll recognize in your workspace.</small></div><div class="field"><label for="environment">Environment type</label><select id="environment"><option value="ics" ${state.environment==='ics'?'selected':''}>Industrial IT/OT scenario</option><option value="web" ${state.environment==='web'?'selected':''}>Web / cloud application</option></select><small>${state.environment==='ics'?'SCADA, HMI, PLCs & industrial services.':'Containerized web services & APIs.'}</small></div></div>
-    <div class="privacy-note">${icon('lock')}<span>Files stay on ${isDesktop?'this computer':'this browser'}. Nothing is deployed or executed.</span></div>
+    <div class="privacy-note">${icon('lock')}<span>Files stay on this computer. Nothing is deployed or executed.</span></div>
   </div><div class="card-actions"><span>${icon('info')} You can review before saving.</span><button class="primary-button" data-action="review" ${!state.package||state.busy?'disabled':''}>Review package</button></div>`;
 }
 
@@ -107,7 +107,7 @@ function bind() {
   document.querySelectorAll('[data-method]').forEach(el => el.addEventListener('click', () => { if(state.busy)return; state.method=el.dataset.method;state.package=null;state.error='';shell(); document.querySelector(`[data-method="${state.method}"]`).focus(); }));
   document.querySelector('#app-name')?.addEventListener('input', event => { state.name=event.target.value; });
   document.querySelector('#environment')?.addEventListener('change', event => { state.environment=event.target.value;shell();document.querySelector('#environment').focus(); });
-  document.querySelector('#file-input')?.addEventListener('change', event => receiveFiles(Array.from(event.target.files)));
+
   document.querySelector('#acknowledge')?.addEventListener('change', event => { state.acknowledged=event.target.checked;shell();document.querySelector('#acknowledge').focus(); });
   document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>openApplication(el.dataset.open)));
   const zone=document.querySelector('#dropzone');
@@ -132,7 +132,7 @@ const actions = {
 };
 
 async function chooseFiles() {
-  if (!isDesktop) return document.querySelector('#file-input').click();
+
   if (state.busy) return;
   try {
     const result = await (state.method === 'archive' ? window.crucible.files.chooseArchive() : window.crucible.files.chooseFolder());
@@ -199,7 +199,7 @@ async function saveCurrent() {
     const saved=await saveApplication(record);
     records=await listApplications();storageError='';state=initialState();shell();
     openSuccess(saved);
-  } catch(error) {state.busy=false;state.error=isDesktop?error.message:error.name==='QuotaExceededError'?'Browser storage is full. Remove an old package or try a smaller archive.':'This package could not be saved. Check that browser storage is enabled and try again.';shell();}
+  } catch(error) {state.busy=false;state.error=error.message || 'This package could not be saved. Check access to the CRUCIBLE data folder and try again.';shell();}
 }
 
 const sampleFiles = {
@@ -212,12 +212,11 @@ const sampleFiles = {
 };
 async function sampleBlob() {const zip=new JSZip();for(const [path,text] of Object.entries(sampleFiles))zip.file(path,text);return zip.generateAsync({type:'blob'});}
 async function useSample() {if(state.busy)return;state.method='archive';state.environment='ics';state.name='Demo HMI environment';await receiveFiles([new File([await sampleBlob()],'demo-hmi-environment.zip',{type:'application/zip'})]);toast('Sample package added. Review it to try the intake flow.');}
-async function download(blob,name) {
-  if (isDesktop) {
-    try { const result=await window.crucible.files.saveArchive({archiveBytes:await blob.arrayBuffer(),filename:name});if(!result.cancelled)toast('Example package saved.'); } catch(error) {toast(error.message);}
-    return;
-  }
-  const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+async function saveExamplePackage(blob,name) {
+  try {
+    const result = await window.crucible.files.saveArchive({archiveBytes:await blob.arrayBuffer(),filename:name});
+    if (!result.cancelled) toast('Example package saved.');
+  } catch (error) { toast(error.message); }
 }
 function toast(message) {const el=document.querySelector('#toast');el.textContent=message;el.classList.add('visible');setTimeout(()=>el.classList.remove('visible'),5000);}
 
@@ -233,30 +232,35 @@ function showModal(content, extraClass='') {
 }
 
 function openGuide() {
-  const dialog=showModal(`<div class="modal-heading"><div><div class="eyebrow">PACKAGE GUIDE</div><h2>Make your environment portable.</h2></div><button class="icon-button" data-close aria-label="Close guide">${icon('close')}</button></div><p>Start with a ZIP or choose a project folder. Keep the configuration files at the root, alongside your component folders.</p><div class="guide-steps"><div><span>01</span><section><h3>Define your services</h3><p>Include <code>compose.yaml</code> or <code>docker-compose.yml</code>. Add Dockerfiles and source for local builds; prebuilt image references can live in Compose.</p></section></div><div><span>02</span><section><h3>Describe the industrial scenario</h3><p>For IT/OT, add <code>topology.yaml</code> for zones, assets and connections, and <code>scenario.yaml</code> for the scenario and testing scope. The backend schema will be finalized later.</p></section></div><div><span>03</span><section><h3>Keep the package focused</h3><p>Use test credentials. Leave out real production secrets, dependency folders and build outputs. The prototype accepts up to 100 MB and 3,000 files.</p></section></div></div><div class="guide-storage">${icon('lock')}<p>${isDesktop?'Saved packages are stored in CRUCIBLE’s application data folder on this computer. They are available to the Node.js backend after restarting the app. Keep your original packages as a backup.':'Saved files are stored in this browser’s IndexedDB. They are not sent to a server. Clearing browser data can remove them; keep your original package.'}</p></div><p class="review-note">Repository and container-registry imports are planned for backend integration. A production URL alone cannot reproduce your environment.</p><div class="modal-actions"><button class="secondary-button" data-close>Close guide</button><button class="primary-button" id="download-sample">${icon('download')}Download example ZIP</button></div>`);
-  dialog.querySelector('#download-sample').addEventListener('click',async()=>download(await sampleBlob(),'crucible-example.zip'));
+  const dialog=showModal(`<div class="modal-heading"><div><div class="eyebrow">PACKAGE GUIDE</div><h2>Make your environment portable.</h2></div><button class="icon-button" data-close aria-label="Close guide">${icon('close')}</button></div><p>Start with a ZIP or choose a project folder. Keep the configuration files at the root, alongside your component folders.</p><div class="guide-steps"><div><span>01</span><section><h3>Define your services</h3><p>Include <code>compose.yaml</code> or <code>docker-compose.yml</code>. Add Dockerfiles and source for local builds; prebuilt image references can live in Compose.</p></section></div><div><span>02</span><section><h3>Describe the industrial scenario</h3><p>For IT/OT, add <code>topology.yaml</code> for zones, assets and connections, and <code>scenario.yaml</code> for the scenario and testing scope. The backend schema will be finalized later.</p></section></div><div><span>03</span><section><h3>Keep the package focused</h3><p>Use test credentials. Leave out real production secrets, dependency folders and build outputs. The prototype accepts up to 100 MB and 3,000 files.</p></section></div></div><div class="guide-storage">${icon('lock')}<p>Saved packages are stored in CRUCIBLE’s application data folder on this computer and remain available after restarting the app. Keep your original packages as a backup.</p></div><p class="review-note">Repository and container-registry imports are planned for backend integration. A production URL alone cannot reproduce your environment.</p><div class="modal-actions"><button class="secondary-button" data-close>Close guide</button><button class="primary-button" id="download-sample">${icon('download')}Save example ZIP</button></div>`);
+  dialog.querySelector('#download-sample').addEventListener('click',async()=>saveExamplePackage(await sampleBlob(),'crucible-example.zip'));
 }
 
 function openSuccess(record) {
-  const dialog=showModal(`<div class="success-symbol">${icon('check')}</div><div class="eyebrow">STEP 3 OF 3 · COMPLETE</div><h2>Your application is in.</h2><p><strong>${escape(record.name)}</strong> has been saved with all ${record.entries.length} files.</p><div class="success-detail">${icon('lock')}<div><strong>Saved locally, ready for later</strong><p>Your package is retained ${isDesktop?'on this computer':'in this browser'}. Sandbox deployment and testing will be connected in a future phase.</p></div></div><div class="modal-actions"><button class="secondary-button" id="add-another">Add another</button><button class="primary-button" id="view-saved">View application</button></div>`, 'success-modal');
+  const dialog=showModal(`<div class="success-symbol">${icon('check')}</div><div class="eyebrow">STEP 3 OF 3 · COMPLETE</div><h2>Your application is in.</h2><p><strong>${escape(record.name)}</strong> has been saved with all ${record.entries.length} files.</p><div class="success-detail">${icon('lock')}<div><strong>Saved locally, ready for later</strong><p>Your package is retained on this computer. Sandbox deployment and testing will be connected in a future phase.</p></div></div><div class="modal-actions"><button class="secondary-button" id="add-another">Add another</button><button class="primary-button" id="view-saved">View application</button></div>`, 'success-modal');
   dialog.querySelector('#add-another').addEventListener('click',()=>{dialog.close();actions.new();});
   dialog.querySelector('#view-saved').addEventListener('click',()=>{dialog.close();openApplication(record.id);});
 }
 
 function openApplication(id) {
   const record=records.find(r=>r.id===id);if(!record)return;
-  const dialog=showModal(`<div class="modal-heading"><div><div class="eyebrow">SAVED APPLICATION</div><h2>${escape(record.name)}</h2></div><button class="icon-button" data-close aria-label="Close application details">${icon('close')}</button></div><div class="detail-meta"><span class="status-pill">${icon('check')}Saved locally</span><span>${record.environment==='ics'?'Industrial IT/OT':'Web / cloud'} · ${readableSize(record.size)}</span></div><p>${record.entries.length} files saved on ${new Intl.DateTimeFormat('en',{dateStyle:'medium',timeStyle:'short'}).format(record.createdAt)}.</p><div class="file-tree saved-tree">${record.entries.slice(0,150).map(e=>`<div>${icon('file')}<code>${escape(e.path)}</code><span>${readableSize(e.size)}</span></div>`).join('')}${record.entries.length>150?'<p>Showing the first 150 files.</p>':''}</div><div class="privacy-note">${icon('info')}This application has not been deployed or tested.</div><div class="modal-actions"><button class="danger-button" id="remove-record">${icon('trash')}Remove</button><button class="primary-button" id="download-record">${icon('download')}${isDesktop?'Export package':'Download package'}</button></div><div id="delete-confirmation"></div>`);
+  const dialog=showModal(`<div class="modal-heading"><div><div class="eyebrow">SAVED APPLICATION</div><h2>${escape(record.name)}</h2></div><button class="icon-button" data-close aria-label="Close application details">${icon('close')}</button></div><div class="detail-meta"><span class="status-pill">${icon('check')}Saved locally</span><span>${record.environment==='ics'?'Industrial IT/OT':'Web / cloud'} · ${readableSize(record.size)}</span></div><p>${record.entries.length} files saved on ${new Intl.DateTimeFormat('en',{dateStyle:'medium',timeStyle:'short'}).format(record.createdAt)}.</p><div class="file-tree saved-tree">${record.entries.slice(0,150).map(e=>`<div>${icon('file')}<code>${escape(e.path)}</code><span>${readableSize(e.size)}</span></div>`).join('')}${record.entries.length>150?'<p>Showing the first 150 files.</p>':''}</div><div class="privacy-note">${icon('info')}This application has not been deployed or tested.</div><div class="modal-actions"><button class="danger-button" id="remove-record">${icon('trash')}Remove</button><button class="primary-button" id="download-record">${icon('download')}Export package</button></div><div id="delete-confirmation"></div>`);
   dialog.querySelector('#download-record').addEventListener('click',async()=>{
-    if(!isDesktop)return download(record.blob,record.filename);
+
     try {const result=await window.crucible.applications.export(record.id);if(!result.cancelled)toast('Application package exported.');} catch(error){toast(error.message);}
   });
   dialog.querySelector('#remove-record').addEventListener('click',()=>{
     const target=dialog.querySelector('#delete-confirmation');
-    target.innerHTML=`<div class="delete-confirmation"><p>Remove <strong>${escape(record.name)}</strong> and its saved files from ${isDesktop?'this computer':'this browser'}?</p><div><button class="secondary-button" id="cancel-delete">Keep application</button><button class="danger-button" id="confirm-delete">Yes, remove</button></div></div>`;
+    target.innerHTML=`<div class="delete-confirmation"><p>Remove <strong>${escape(record.name)}</strong> and its saved files from this computer?</p><div><button class="secondary-button" id="cancel-delete">Keep application</button><button class="danger-button" id="confirm-delete">Yes, remove</button></div></div>`;
     target.querySelector('#cancel-delete').addEventListener('click',()=>target.replaceChildren());
-    target.querySelector('#confirm-delete').addEventListener('click',async event=>{event.target.disabled=true;try{await removeApplication(id);records=await listApplications();dialog.close();shell();toast(`Application removed from ${isDesktop?'this computer':'this browser'}.`);}catch{toast('Could not remove this application. Please try again.');event.target.disabled=false;}});
+    target.querySelector('#confirm-delete').addEventListener('click',async event=>{event.target.disabled=true;try{await removeApplication(id);records=await listApplications();dialog.close();shell();toast(`Application removed from this computer.`);}catch{toast('Could not remove this application. Please try again.');event.target.disabled=false;}});
   });
 }
 
-shell();
-try {records=await listApplications();shell();}catch{storageError=isDesktop?'The local application library could not be read. Check access to your CRUCIBLE data folder.':'Browser storage is unavailable. You can review packages, but saving requires IndexedDB access.';shell();}
+if (!window.crucible?.desktop) {
+  app.innerHTML = '<main><h1>CRUCIBLE could not initialize.</h1><p>The desktop connection is unavailable. Close and reopen the application.</p></main>';
+} else {
+  shell();
+  try { records=await listApplications();shell(); }
+  catch { storageError='The local application library could not be read. Check access to your CRUCIBLE data folder.';shell(); }
+}

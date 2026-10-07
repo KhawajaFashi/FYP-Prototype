@@ -1,79 +1,43 @@
-# CRUCIBLE desktop application
+# CRUCIBLE Electron frontend
 
-CRUCIBLE runs as an Electron desktop app with a Node.js main process. The existing interface is its renderer. ZIP and folder intake, review, disk storage, export and removal are functional. Sandbox provisioning and the Python attack pipeline are future integrations.
+This folder contains CRUCIBLE's desktop interface, Electron main process, preload bridge and local package library. The interface is rendered with HTML, CSS and JavaScript inside an Electron window. Native file dialogs and disk storage are provided by Node.js through the preload IPC bridge.
 
-## Run the desktop app
+## Run
 
-Requires Node.js 22.12 or newer. Dependencies are already installed in this workspace. Electron downloads its runtime on the first launch if needed.
+From `C:\Users\ZBOOK\Documents\FYP\FYP-Prototype`:
 
 ```powershell
-cd "C:\Users\ZBOOK\Documents\FYP\FYP Prototype\frontend"
+npm --prefix frontend ci
 npm start
 ```
 
-After cloning onto another computer, run `npm ci` first. No localhost server is needed for the desktop app. `npm run dev` also launches Electron. Use Ctrl+Shift+I for developer tools and Ctrl+R to reload renderer changes. Restart Electron after changing main-process or preload code.
+The root launcher starts the Docker backend and MiniStack, then opens Electron. To work on the interface without starting containers:
 
-The app currently runs from source. A distributable installer has not been built.
-
-## Node.js backend integration
-
-- `electron/main.mjs` owns the desktop window, native dialogs, application lifecycle and IPC handlers.
-- `electron/preload.cjs` exposes specific operations to the UI through `window.crucible`.
-- `electron/services/application-store.mjs` validates and persists ZIPs plus JSON metadata. `ApplicationStore.archivePath(id)` gives Node.js services the package path for later provisioning.
-- `electron/services/file-intake.mjs` reads selected archives and folders with size, count and symbolic-link checks.
-- Add MiniStack/Docker orchestration under `electron/services/`, called through explicit IPC operations. Keep long-running work asynchronous and expose job state to the renderer.
-- Later, Node.js can call FastAPI for the Python AI planner and attack engine. The renderer should continue to use the preload API.
-
-See `docs/desktop-architecture.md` for the contracts and integration points.
-
-## Local storage
-
-On Windows, packages live under `%APPDATA%\CRUCIBLE\applications\<application-id>\`:
-
-```text
-metadata.json   Name, environment, file list, size and save date
-package.zip     Original ZIP, or ZIP generated from a selected folder
+```powershell
+npm --prefix frontend start
 ```
 
-Packages survive desktop app restarts and are independent of browser storage. Node.js derives metadata from the actual archive. A save is committed by renaming a completed temporary directory. Intake never extracts or executes the package. Keep originals as backups.
+There is no browser preview command or frontend Docker service. Electron loads packaged resources through `crucible://app/index.html`; a web server is not required for the interface.
 
-Previously saved browser-preview packages stay in that browser. Export them there and import the ZIP into the desktop app if needed.
+## Application intake
 
-## Upload format
+Use a ZIP archive for a portable application package, or select a project folder using the native folder picker. Both methods allow review before saving. The prototype supports packages up to 100 MB of uncompressed contents and 3,000 files.
 
-Use a ZIP containing Compose configuration, Dockerfiles, source and component folders. Folder selection provides an equivalent input. Accepted root manifests are `compose.yaml`, `compose.yml`, `docker-compose.yaml` and `docker-compose.yml`.
+Include `compose.yaml` or `docker-compose.yml` at the package root. Include Dockerfiles, source and configuration for local builds. Industrial IT/OT scenarios also require `topology.yaml` and `scenario.yaml`. Web/cloud packages are an application type accepted by the desktop intake interface.
 
-Industrial IT/OT scenarios also require `topology.yaml` and `scenario.yaml`. Their schemas will be finalized with the sandbox layer. The example in the guide is a static HMI packaging demonstration, not a complete PLC/SCADA testbed.
+The checks establish file presence and readable manifests. Deployment-specific schema validation and sandbox provisioning are not implemented. Nothing uploaded is executed by the current intake flow.
 
-Limits: 100 MB compressed, 100 MB reported unpacked size, 3,000 files and 1 MB per root manifest. Review checks file presence and readable, nonempty configuration, not YAML semantics or deployment compatibility. Credential filename warnings are advisory, not a secret scanner. Provisioning needs additional deployment-specific validation.
+## Persistence and backend integration
 
-Future inputs can include repositories pinned to a commit and registry images pinned to a digest, accompanied by Compose and scenario context.
+Saved packages are retained in `%APPDATA%\CRUCIBLE\applications`, each with `metadata.json` and `package.zip`. Restarting Electron preserves the library. Native export saves a copy to a location chosen by the user. Removing a saved application deletes the library copy.
+
+The renderer has no direct Node.js or filesystem access. Electron's main process validates uploads independently before writing them. The Docker backend is currently a health-check service; transferring packages to it and provisioning MiniStack will be added later. See [desktop architecture](docs/desktop-architecture.md).
 
 ## Verification
 
 ```powershell
-npm test
-npm run test:desktop
+npm --prefix frontend test
+npm --prefix frontend run test:desktop
 ```
 
-Tests cover package checks and Node.js disk storage. The desktop smoke test launches real Electron with isolated workspace data, stubs native dialog selections, and exercises actual IPC and filesystem operations, exports, removal, and persistence across a full app restart. Temporary test data is removed afterward. `docs/desktop-preview.png` is captured by this test.
-
-## Optional browser preview
-
-From the primary project directory, `docker compose up --build -d` starts the frontend container with the backend and MiniStack. The interface is available at http://localhost:5173. The container serves this browser interface; Electron runs on the host operating system. Use `npm run desktop` from the primary project directory to start Compose and then Electron together.
-
-For a standalone browser preview without Docker:
-
-```powershell
-npm run preview:web
-```
-
-Open http://127.0.0.1:5173. This mode is available for responsive UI work and uses its own IndexedDB storage instead of the desktop library.
-
-## Runtime boundaries
-
-The renderer has Node integration disabled, context isolation enabled and Chromium sandboxing enabled. The preload bridge exposes named operations instead of raw IPC. Main verifies the sender and serves only known UI files through `crucible://app`. A content security policy prevents remote script loading. No Docker execution, AI planning or attacks run yet.
-
-Electron reference: https://www.electronjs.org/docs/latest/tutorial/tutorial-preload
-
-JSZip is used on both sides of the intake flow. Its browser distribution and license are in `vendor/`. Exact Electron, Playwright and JSZip versions are recorded in `package-lock.json`.
+The smoke test uses an isolated temporary library and hidden Electron windows, verifies native archive/folder intake, disk persistence across a full restart, export and removal, then closes the app. Native dialog results are stubbed while the IPC and filesystem operations run for real. The test captures `docs/desktop-preview.png`.

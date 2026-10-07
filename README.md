@@ -1,59 +1,54 @@
-# CRUCIBLE FYP prototype
+# CRUCIBLE desktop prototype
 
-The primary project contains the Node.js backend, MiniStack, and the CRUCIBLE frontend under `frontend/`.
+CRUCIBLE uses an Electron desktop interface, Node.js services and a Docker-based MiniStack environment. The primary project folder is `C:\Users\ZBOOK\Documents\FYP\FYP-Prototype`.
 
-## Run all Compose services
+## Start the application
 
-From this project directory, with Docker Desktop running:
-
-```powershell
-docker compose up --build -d
-```
-
-Services:
-
-| Service | Address | Purpose |
-| --- | --- | --- |
-| Frontend | http://localhost:5173 | Browser version of the application intake interface |
-| Backend | http://localhost:5000/health | Node.js backend and HTTP health endpoint |
-| MiniStack | http://localhost:4566 | Local cloud emulation |
-
-The frontend waits for the backend health check. UI JavaScript, CSS, and HTML are mounted read-only for development; refresh the browser after editing. Rebuild for changes to the static server, Dockerfiles or dependency setup. No application upload or provisioning API has been connected yet. The browser frontend stores packages in IndexedDB.
+Install Node.js and Docker Desktop, with Docker Desktop running. On a fresh checkout, install both sets of dependencies:
 
 ```powershell
-docker compose ps
-docker compose logs -f
-docker compose down
-```
-
-## Run the Electron desktop app with the services
-
-Electron runs on the host operating system. The frontend container serves the browser interface; it does not create a Windows desktop window.
-
-After installing Node.js 22.12 or newer, install the frontend dependencies once if needed:
-
-```powershell
+cd "C:\Users\ZBOOK\Documents\FYP\FYP-Prototype"
+npm ci
 npm --prefix frontend ci
+npm start
 ```
 
-Start Compose and then open Electron with one command:
+`npm start` builds and starts the backend and MiniStack through Docker Compose, waits for the backend health check, then opens the native CRUCIBLE Electron window. `npm run dev` and `npm run desktop` use the same launcher.
+
+Electron runs on Windows. Compose runs the Node.js backend on port 5000 and MiniStack on port 4566. There is no browser frontend service or UI server on port 5173.
+
+Closing the desktop window leaves the service containers running. Stop them with:
 
 ```powershell
-npm run desktop
+npm run stack:down
 ```
 
-This leaves containers running when the desktop window closes. Use `npm run stack:down` to stop them. To open only Electron without changing the containers, run `npm --prefix frontend start`.
+## Develop individual components
 
-The desktop app retains its native file dialogs, IPC bridge and on-disk package library under `%APPDATA%\CRUCIBLE\applications`. Browser and desktop libraries are separate. Export and re-import a ZIP to move a package between them.
+| Command from the project root | Behavior |
+| --- | --- |
+| `npm start` | Start the container services, then open Electron |
+| `npm --prefix frontend start` | Open Electron alone for interface development |
+| `npm run stack:up` | Start only the backend and MiniStack containers |
+| `npm run dev:backend` | Run the Node.js backend locally with nodemon |
+| `npm run stack:down` | Stop and remove the project service containers |
 
-## Development and verification
+`docker compose up --build -d` starts the service containers. Use `npm start` when you also want the desktop window; Docker Compose cannot launch a native Windows desktop window from a Linux container.
 
-The existing `npm run dev` starts the backend with nodemon. `npm run stack:up` builds and starts all Compose services. `npm run stack:down` stops this stack.
+## Current functionality
+
+The desktop interface accepts a ZIP archive or a project folder through native file dialogs, reviews the package, and saves it using Electron's Node.js main process. ZIP drag-and-drop is also supported. Saved packages persist in `%APPDATA%\CRUCIBLE\applications` and can be viewed, exported or removed after restarting the app.
+
+The containerized backend currently exposes `/health`. Package transfer to that backend, sandbox provisioning and testing are future integration work. The planned Python FastAPI planner and attack engine will be called by the Node.js orchestration layer.
+
+See [frontend/README.md](frontend/README.md) for package requirements and [desktop architecture](frontend/docs/desktop-architecture.md) for the IPC and backend boundaries.
+
+## Verification
 
 ```powershell
-npm --prefix frontend test
+npm test
 npm --prefix frontend run test:desktop
-docker compose config --quiet
+docker compose config --services
 ```
 
-See `frontend/docs/desktop-architecture.md` for Node.js provisioning and future Python/FastAPI integration points. Docker/MiniStack provisioning of uploaded packages and the AI attack pipeline remain future work.
+The desktop smoke test opens a hidden Electron instance with temporary application data, checks intake and persistence, and closes it. It does not start the Docker services.

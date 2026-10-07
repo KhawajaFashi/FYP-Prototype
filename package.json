@@ -4,10 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon -L index.js",
+    "start": "node scripts/start-desktop.mjs",
+    "dev": "node scripts/start-desktop.mjs",
     "desktop": "node scripts/start-desktop.mjs",
-    "stack:up": "docker compose up --build -d",
-    "stack:down": "docker compose down"
+    "dev:backend": "nodemon -L index.js",
+    "stack:up": "docker compose up --build --detach --wait",
+    "stack:down": "docker compose down",
+    "test": "node --test scripts/*.test.mjs && npm --prefix frontend test"
   },
   "keywords": [],
   "author": "",

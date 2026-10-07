@@ -9,22 +9,34 @@ const requireFrontend = createRequire(path.join(frontend, 'package.json'));
 
 function run(executable, args, cwd, env = process.env) {
   return new Promise((resolve, reject) => {
-    const child = spawn(executable, args, {cwd, env, stdio: 'inherit', windowsHide: true});
+    const child = spawn(executable, args, {cwd, env, stdio: 'inherit'});
     child.once('error', reject);
-    child.once('exit', code => code === 0 ? resolve() : reject(new Error(`${executable} exited with code ${code}.`)));
+    child.once('exit', (code, signal) => code === 0 ? resolve() : reject(new Error(`${executable} stopped with ${signal || `exit code ${code}`}.`)));
   });
 }
 
-try {
-  // Resolve the Electron dependency before starting any services.
-  const executable = requireFrontend('electron');
-  await run(process.platform === 'win32' ? 'docker.exe' : 'docker', ['compose', 'up', '--build', '--detach', '--wait', '--wait-timeout', '120'], root);
-  const env = {...process.env};
-  delete env.ELECTRON_RUN_AS_NODE;
-  await run(executable, [frontend], frontend, env);
-  console.log('Desktop closed. Containers remain running; use npm run stack:down to stop them.');
-} catch (error) {
-  console.error(error.message);
-  console.error('Install desktop dependencies with: npm --prefix frontend ci');
-  process.exitCode = 1;
+export async function launchDesktop({execute = run, resolveElectron = () => requireFrontend('electron'), platform = process.platform, environment = process.env} = {}) {
+  let executable;
+  try { executable = resolveElectron(); }
+  catch (error) { throw new Error('Install desktop dependencies with: npm --prefix frontend ci', {cause: error}); }
+
+  console.log('Starting the Node.js backend and MiniStack with Docker Compose…');
+  await execute(platform === 'win32' ? 'docker.exe' : 'docker', [
+    'compose', 'up', '--build', '--detach', '--wait', '--wait-timeout', '120', '--remove-orphans'
+  ], root, environment);
+
+  const desktopEnvironment = {...environment};
+  delete desktopEnvironment.ELECTRON_RUN_AS_NODE;
+  console.log('Opening the CRUCIBLE desktop application…');
+  await execute(executable, [frontend], frontend, desktopEnvironment);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    await launchDesktop();
+    console.log('Desktop closed. Containers remain running; use npm run stack:down to stop them.');
+  } catch (error) {
+    console.error(`CRUCIBLE could not start: ${error.message}`);
+    process.exitCode = 1;
+  }
 }
