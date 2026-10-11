@@ -22,6 +22,7 @@ test('Node storage preserves archive bytes, survives a fresh store instance, and
   assert.deepEqual(await readFile(await store.archivePath(saved.id)),archiveBytes);
   const restarted=new ApplicationStore(directory);
   assert.equal((await restarted.list())[0].id,saved.id);
+  await assert.rejects(restarted.save({name:'demo',environment:'web',filename:'demo2.zip',archiveBytes}),/already saved/);
   await restarted.remove(saved.id);
   assert.deepEqual(await restarted.list(),[]);
 });
@@ -50,4 +51,39 @@ test('native folder importer preserves relative paths and content',async t=>{
   const file=result.files.find(file=>file.path.endsWith('/app/main.py'));
   assert.equal(Buffer.from(file.bytes).toString(),'print("hello")');
   assert.equal(result.files.length,2);
+});
+
+test('concurrent saves and renamed copies of the same files cannot create duplicate applications', async t => {
+  const store = new ApplicationStore(await temporary(t));
+  const archiveBytes = await zip({'compose.yaml': 'services: {}', 'app/index.html': 'Original'});
+  const results = await Promise.allSettled([
+    store.save({name: 'First', environment: 'web', archiveBytes}),
+    store.save({name: 'first', environment: 'web', archiveBytes}),
+    store.save({name: 'Different name', environment: 'web', archiveBytes})
+  ]);
+  assert.equal(results.filter(result => result.status === 'fulfilled').length, 1);
+  assert.equal((await store.list()).length, 1);
+  assert.match(results[1].reason.message, /already saved/);
+  assert.match(results[2].reason.message, /already saved/);
+});
+
+test('packages saved before fingerprints were introduced still reject a renamed duplicate', async t => {
+  const directory = await temporary(t), store = new ApplicationStore(directory);
+  const archiveBytes = await zip({'compose.yaml': 'services: {}'});
+  const saved = await store.save({name: 'Legacy', environment: 'web', archiveBytes});
+  delete saved.fingerprint;
+  await writeFile(path.join(directory, saved.id, 'metadata.json'), JSON.stringify(saved));
+  await assert.rejects(new ApplicationStore(directory).save({name: 'Renamed', environment: 'web', archiveBytes}), /already saved as "Legacy"/);
+  assert.equal((await store.list()).length, 1);
+});
+
+test('valid packages with many long Unicode filenames remain readable after saving', async t => {
+  const directory = await temporary(t), store = new ApplicationStore(directory);
+  const files = {'compose.yaml': 'services: {}'};
+  const prefix = Array.from({length: 6}, () => '测试'.repeat(35)).join('/') + '/';
+  for (let i = 0; i < 2400; i++) files[prefix + i + '.txt'] = '';
+  const saved = await store.save({name: 'Large file index', environment: 'web', archiveBytes: await zip(files)});
+  const metadata = await readFile(path.join(directory, saved.id, 'metadata.json'));
+  assert.ok(metadata.length > 2 * 1024 * 1024);
+  assert.equal((await new ApplicationStore(directory).list())[0].entries.length, 2401);
 });

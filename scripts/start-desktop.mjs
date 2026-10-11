@@ -9,7 +9,7 @@ const requireFrontend = createRequire(path.join(frontend, 'package.json'));
 
 function run(executable, args, cwd, env = process.env) {
   return new Promise((resolve, reject) => {
-    const child = spawn(executable, args, {cwd, env, stdio: 'inherit'});
+    const child = spawn(executable, args, {cwd, env, stdio: 'inherit', windowsHide: true});
     child.once('error', reject);
     child.once('exit', (code, signal) => code === 0 ? resolve() : reject(new Error(`${executable} stopped with ${signal || `exit code ${code}`}.`)));
   });

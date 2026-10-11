@@ -1,0 +1,13 @@
+{
+  "name": "sample-worker-service",
+  "version": "1.0.0",
+  "description": "Background processing worker service for heavy tasks",
+  "main": "worker.js",
+  "type": "module",
+  "scripts": {
+    "start": "node worker.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1146.0"
+  }
+}

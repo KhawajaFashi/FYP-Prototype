@@ -1,0 +1,6 @@
+{
+  "watch": ["index.js", "backend", "shared"],
+  "ignore": ["**/tests/**", "**/sandboxes/**", "**/.incoming-*/**"],
+  "ext": "js,mjs,cjs",
+  "delay": "300ms"
+}

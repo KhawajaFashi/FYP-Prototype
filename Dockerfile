@@ -9,4 +9,5 @@ WORKDIR /app
 COPY --from=builder_image /app/node_modules ./node_modules
 COPY . .
 EXPOSE 5000
+ENV HOST=0.0.0.0
 CMD ["npm", "run", "dev:backend"]

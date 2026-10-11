@@ -1,0 +1,22 @@
+version: '1.0'
+topology:
+  name: Crucible-MultiContainer-Topology
+  environment: industrial-cloud-hybrid
+  nodes:
+    - name: frontend-service
+      type: gateway
+      port: 8080
+    - name: api-service
+      type: backend-controller
+      port: 8081
+    - name: worker-service
+      type: async-processor
+    - name: postgres-db
+      type: storage-database
+      port: 5432
+    - name: ministack
+      type: aws-cloud-emulator
+      services:
+        - s3
+        - dynamodb
+        - lambda

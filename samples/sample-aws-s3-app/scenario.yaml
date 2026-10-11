@@ -1,0 +1,12 @@
+version: '1.0'
+scenario:
+  name: Crucible-Attack-Defense-Scenario
+  description: Evaluation scenario for multi-container microservices and MiniStack cloud emulation.
+  target_services:
+    - frontend-service
+    - api-service
+    - worker-service
+  objectives:
+    - verify_intake_persistence
+    - emulate_cloud_payload_execution
+    - trigger_lambda_subcontainers

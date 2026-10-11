@@ -1,0 +1,58 @@
+name: sample-aws-s3-app
+
+services:
+  frontend-service:
+    build:
+      context: ./frontend-service
+    container_name: Sample_Frontend_Service
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - API_SERVICE_URL=http://api-service:8081
+    depends_on:
+      - api-service
+
+  api-service:
+    build:
+      context: ./api-service
+    container_name: Sample_API_Service
+    ports:
+      - "8081:8081"
+    environment:
+      - PORT=8081
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_ENDPOINT_URL=http://ministack:4566
+      - DATABASE_URL=postgres://crucible:crucible_pass@postgres-db:5432/crucible_db
+    depends_on:
+      - postgres-db
+
+  worker-service:
+    build:
+      context: ./worker-service
+    container_name: Sample_Worker_Service
+    environment:
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_ENDPOINT_URL=http://ministack:4566
+      - API_SERVICE_URL=http://api-service:8081
+    depends_on:
+      - api-service
+
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: Sample_Postgres_DB
+    environment:
+      - POSTGRES_USER=crucible
+      - POSTGRES_PASSWORD=crucible_pass
+      - POSTGRES_DB=crucible_db
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crucible -d crucible_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

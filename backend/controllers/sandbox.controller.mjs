@@ -1,0 +1,37 @@
+import { MAX_BYTES } from '../../shared/package.js';
+import { PackageError } from '../../shared/archive.mjs';
+
+function readArchive(req) {
+  if (req.file) return req.file.buffer;
+  const encoded = req.body?.archiveBase64;
+  if (!encoded) throw new PackageError('Provide a package.zip file or archiveBase64 string.');
+  if (typeof encoded !== 'string' || encoded.length % 4 !== 0 || encoded.length > Math.ceil(MAX_BYTES / 3) * 4 || !/^[A-Za-z0-9+/]*={0,2}$/.test(encoded)) {
+    throw new PackageError('The base64 package is invalid or exceeds 100 MB.');
+  }
+  return Buffer.from(encoded, 'base64');
+}
+
+// Express 5 forwards rejected async handlers to the shared error middleware.
+export function createSandboxController(service) {
+  return {
+    async list(_req, res) {
+      res.json({sandboxes: await service.list()});
+    },
+    async stage(req, res) {
+      const result = await service.stage({
+        name: req.body?.name,
+        environment: req.body?.environment || 'web',
+        applicationId: req.body?.applicationId,
+        archiveBytes: readArchive(req),
+        acknowledgedSecrets: req.body?.acknowledgedSecrets === true || req.body?.acknowledgedSecrets === 'true'
+      });
+      res.status(result.alreadyStaged ? 200 : 201).json({
+        success: true, ...result,
+        message: result.alreadyStaged ? 'This package is already staged. The existing sandbox was returned.' : 'Package staged. Runtime provisioning is not connected.'
+      });
+    },
+    async remove(req, res) {
+      res.json({success: true, ...await service.remove(req.params.id)});
+    }
+  };
+}

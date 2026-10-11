@@ -7,6 +7,7 @@ This folder contains CRUCIBLE's desktop interface, Electron main process, preloa
 From `C:\Users\ZBOOK\Documents\FYP\FYP-Prototype`:
 
 ```powershell
+npm ci
 npm --prefix frontend ci
 npm start
 ```
@@ -31,7 +32,11 @@ The checks establish file presence and readable manifests. Deployment-specific s
 
 Saved packages are retained in `%APPDATA%\CRUCIBLE\applications`, each with `metadata.json` and `package.zip`. Restarting Electron preserves the library. Native export saves a copy to a location chosen by the user. Removing a saved application deletes the library copy.
 
-The renderer has no direct Node.js or filesystem access. Electron's main process validates uploads independently before writing them. The Docker backend is currently a health-check service; transferring packages to it and provisioning MiniStack will be added later. See [desktop architecture](docs/desktop-architecture.md).
+The renderer has no direct Node.js or filesystem access. Electron's main process and the backend share the same archive validation and content fingerprint implementation. Duplicate names are rejected in the local library, and matching file contents cannot be saved again under a different name. Checks are serialized with writes so rapid repeated requests cannot create duplicates within the current single-process prototype.
+
+The explicit **Stage package** action sends the saved ZIP to the backend through multipart HTTP. The Sandboxes view lists backend records, marks staged state accurately, and supports search, filtering, refresh and confirmed deletion. Removing a local application does not remove its backend copy; removing a staged sandbox does not remove the local application.
+
+The backend client checks HTTP errors and applies a timeout. Offline sandbox lists are visibly marked as the last known records. The interface remains usable for local intake when the backend is unavailable. Set `CRUCIBLE_BACKEND_URL` before launching Electron to use an alternate backend. See [desktop architecture](docs/desktop-architecture.md).
 
 ## Verification
 
@@ -40,4 +45,4 @@ npm --prefix frontend test
 npm --prefix frontend run test:desktop
 ```
 
-The smoke test uses an isolated temporary library and hidden Electron windows, verifies native archive/folder intake, disk persistence across a full restart, export and removal, then closes the app. Native dialog results are stubbed while the IPC and filesystem operations run for real. The test captures `docs/desktop-preview.png`.
+The smoke test uses an isolated library, temporary backend and hidden Electron windows. It verifies native archive/folder intake, persistence across full app and backend restarts, duplicate prevention, explicit staging, sandbox listing, search and filters, export, scoped removal, offline errors and the 800 px layout. Native dialog selections are stubbed; IPC, HTTP and filesystem operations run for real. Screenshots are written to `docs/desktop-preview.png`, `docs/sandboxes-preview.png` and `docs/desktop-compact-preview.png`.

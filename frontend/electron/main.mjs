@@ -1,16 +1,20 @@
 import { app, BrowserWindow, Menu, dialog, ipcMain, protocol, net } from 'electron';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { copyFile, writeFile } from 'node:fs/promises';
+import { copyFile, writeFile, readFile } from 'node:fs/promises';
 import { mkdirSync } from 'node:fs';
 import { ApplicationStore, archiveBuffer } from './services/application-store.mjs';
 import { readSelectedArchive, readSelectedFolder } from './services/file-intake.mjs';
+import { BackendClient } from './services/backend-client.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const startURL = 'crucible://app/index.html';
-const resources = new Set(['index.html', 'styles.css', 'favicon.svg', 'vendor/jszip.min.js', 'src/app.js', 'src/storage.js', 'src/package.js']);
+const resources = new Map(['index.html', 'styles.css', 'favicon.svg', 'vendor/jszip.min.js', 'src/app.js', 'src/storage.js', 'src/package.js', 'src/sandbox-state.js'].map(resource => [resource, path.join(root, resource)]));
+resources.set('shared/package.js', path.join(root, '..', 'shared', 'package.js'));
 let window;
 let store;
+const backend = new BackendClient();
+const staging = new Map();
 
 app.setName('CRUCIBLE');
 const dataDirectory = path.resolve(process.env.CRUCIBLE_DATA_DIR || path.join(app.getPath('appData'), 'CRUCIBLE'));
@@ -28,7 +32,7 @@ else {
       const url = new URL(request.url);
       const resource = url.pathname.replace(/^\//, '');
       if (url.hostname !== 'app' || !resources.has(resource)) return new Response('Not found', {status: 404});
-      return net.fetch(pathToFileURL(path.join(root, resource)).toString());
+      return net.fetch(pathToFileURL(resources.get(resource)).toString());
     });
     registerHandlers();
     Menu.setApplicationMenu(Menu.buildFromTemplate([
@@ -46,7 +50,7 @@ else {
 function createWindow() {
   window = new BrowserWindow({
     title: 'CRUCIBLE — Security workspace', icon: path.join(root, 'electron/icon.png'), width: 1440, height: 1000, minWidth: 800, minHeight: 650,
-    backgroundColor: '#f6f8fc', autoHideMenuBar: true, show: false,
+    backgroundColor: '#f7f8fa', autoHideMenuBar: true, show: false,
     webPreferences: {preload: path.join(root, 'electron/preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true}
   });
   window.webContents.setWindowOpenHandler(() => ({action: 'deny'}));
@@ -62,7 +66,7 @@ function handle(channel, operation) {
     try {
       if (!window || event.sender !== window.webContents || event.senderFrame !== window.webContents.mainFrame || event.senderFrame.url.split('#')[0] !== startURL) throw new Error('This operation is only available to the CRUCIBLE workspace.');
       return {ok: true, value: await operation(payload)};
-    } catch (error) { return {ok: false, error: error.message}; }
+    } catch (error) { return {ok: false, error: error.message, code: error.code || 'REQUEST_FAILED', status: error.status || null}; }
   });
 }
 
@@ -85,6 +89,22 @@ function registerHandlers() {
     if (path.resolve(destination).startsWith(path.resolve(app.getPath('userData')) + path.sep)) throw new Error('Export outside the internal application library.');
     await copyFile(archive, destination);
     return {cancelled: false};
+  });
+  handle('applications:stage', id => {
+    if (staging.has(id)) return staging.get(id);
+    const operation = (async () => {
+      const archive = await store.archivePath(id);
+      const record = (await store.list()).find(record => record.id === id);
+      if (!record) throw new Error('This application was not found.');
+      return backend.stage(record, await readFile(archive));
+    })();
+    staging.set(id, operation);
+    return operation.finally(() => staging.delete(id));
+  });
+  handle('sandboxes:list', () => backend.list());
+  handle('sandboxes:remove', id => {
+    store.location(id); // Validate the UUID before issuing a backend request.
+    return backend.remove(id);
   });
   handle('files:choose-archive', async () => {
     const result = await dialog.showOpenDialog(window, {title: 'Choose application archive', properties: ['openFile'], filters: [{name: 'ZIP archive', extensions: ['zip']}]});
