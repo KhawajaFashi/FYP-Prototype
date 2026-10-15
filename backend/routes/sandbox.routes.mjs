@@ -13,5 +13,8 @@ export function createSandboxRouter(service) {
   // Compatibility for older clients: deploy still only stages files.
   router.post('/packages/deploy', receivePackage, controller.stage);
   router.delete('/sandboxes/:id', controller.remove);
+  router.post('/sandboxes/:id/start', controller.start);
+  router.post('/sandboxes/:id/stop', controller.stop);
+  router.get('/sandboxes/:id/runtime', controller.runtime);
   return router;
 }

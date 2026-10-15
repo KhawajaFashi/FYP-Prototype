@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { SandboxModel, SANDBOX_ID } from '../models/sandbox.model.mjs';
+import { SandboxRuntimeService } from './sandbox-runtime.service.mjs';
 import { prepareArchive, validateIdentity, contentFingerprint, PackageError, SerialMutations } from '../../shared/archive.mjs';
 
 const nameKey = name => name.trim().normalize('NFC').toLowerCase();
@@ -8,15 +9,39 @@ const nameKey = name => name.trim().normalize('NFC').toLowerCase();
 export class SandboxService {
   constructor(directory) {
     this.model = new SandboxModel(directory);
+    this.runtime = new SandboxRuntimeService(this.model);
     // Operations run in order: no simultaneous duplicates or half-deleted reads.
     this.operations = new SerialMutations();
   }
 
   async init() { await this.model.init(); }
 
+  start(id, options) {
+    return this.runtime.start(id, options);
+  }
+
+  stop(id) {
+    return this.runtime.stop(id);
+  }
+
+  runtimeStatus(id) {
+    return this.runtime.status(id);
+  }
+
   async listRecords() {
     const records = await this.model.findAll();
     const fingerprints = new Map();
+    await Promise.all(records.map(async record => {
+      if (record.status === 'invalid') return;
+      try {
+        const live = await this.runtime.status(record.id);
+        record.runtimeStatus = live.runtimeStatus;
+        record.containers = live.containers || [];
+      } catch {
+        // Fallback to existing metadata if docker status query fails
+      }
+    }));
+
     for (const record of records) {
       if (record.status === 'invalid') continue;
       if (!record.fingerprint) {

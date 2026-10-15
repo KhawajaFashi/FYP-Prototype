@@ -29,7 +29,20 @@ export class SandboxModel {
     if (!metadataInfo.isFile() || metadataInfo.isSymbolicLink() || metadataInfo.size > MAX_METADATA_BYTES) throw new PackageError('This sandbox record is unreadable.');
     const metadata = JSON.parse(await readFile(metadataPath, 'utf8'));
     if (metadata.id !== id || typeof metadata.name !== 'string' || !Array.isArray(metadata.files) || metadata.files.length > 3000) throw new PackageError('This sandbox record is invalid.');
-    return {...metadata, status: 'staged', runtimeStatus: 'not_provisioned'};
+    return {
+      ...metadata,
+      status: metadata.status || 'staged',
+      runtimeStatus: metadata.runtimeStatus || 'not_provisioned'
+    };
+  }
+
+  async updateMetadata(id, updates) {
+    const directory = this.location(id);
+    const metadataPath = path.join(directory, 'sandbox-metadata.json');
+    const existing = JSON.parse(await readFile(metadataPath, 'utf8'));
+    const updated = { ...existing, ...updates };
+    await writeFile(metadataPath, JSON.stringify(updated, null, 2));
+    return updated;
   }
 
   async findAll() {
@@ -78,7 +91,18 @@ export class SandboxModel {
       }
       await writeFile(path.join(pending, 'sandbox-metadata.json'), JSON.stringify(sandbox, null, 2), {flag: 'wx'});
       // Publish only after every file has been written successfully.
-      await rename(pending, directory);
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          await rename(pending, directory);
+          break;
+        } catch (err) {
+          if ((err.code === 'EPERM' || err.code === 'EBUSY') && attempt < 4) {
+            await new Promise(r => setTimeout(r, 40 * (attempt + 1)));
+          } else {
+            throw err;
+          }
+        }
+      }
       return sandbox;
     } catch (error) {
       if (path.dirname(pending) === this.directory) await rm(pending, {recursive: true, force: true});

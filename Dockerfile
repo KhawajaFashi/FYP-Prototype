@@ -5,6 +5,7 @@ COPY package*.json ./
 RUN npm ci
 
 FROM node:22-alpine
+RUN apk add --no-cache docker-cli docker-cli-compose docker-cli-buildx
 WORKDIR /app
 COPY --from=builder_image /app/node_modules ./node_modules
 COPY . .

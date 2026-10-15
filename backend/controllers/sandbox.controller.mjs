@@ -32,6 +32,19 @@ export function createSandboxController(service) {
     },
     async remove(req, res) {
       res.json({success: true, ...await service.remove(req.params.id)});
+    },
+    async start(req, res) {
+      const headless = req.body?.headless !== false;
+      const result = await service.start(req.params.id, { headless });
+      res.json(result);
+    },
+    async stop(req, res) {
+      const result = await service.stop(req.params.id);
+      res.json(result);
+    },
+    async runtime(req, res) {
+      const result = await service.runtimeStatus(req.params.id);
+      res.json(result);
     }
   };
 }

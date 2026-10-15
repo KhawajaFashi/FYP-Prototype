@@ -56,7 +56,20 @@ export class ApplicationStore {
       try {
         await writeFile(path.join(pending, 'package.zip'), prepared.buffer, {flag: 'wx'});
         await writeFile(path.join(pending, 'metadata.json'), JSON.stringify(record, null, 2), {flag: 'wx'});
-        await rename(pending, this.location(id));
+        let renamed = false;
+        for (let attempt = 0; attempt < 5; attempt++) {
+          try {
+            await rename(pending, this.location(id));
+            renamed = true;
+            break;
+          } catch (err) {
+            if ((err.code === 'EPERM' || err.code === 'EBUSY') && attempt < 4) {
+              await new Promise(r => setTimeout(r, 40 * (attempt + 1)));
+            } else {
+              throw err;
+            }
+          }
+        }
         return record;
       } catch (error) {
         if (path.dirname(pending) === this.directory) await rm(pending, {recursive: true, force: true});

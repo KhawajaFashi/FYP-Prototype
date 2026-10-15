@@ -106,6 +106,19 @@ function registerHandlers() {
     store.location(id); // Validate the UUID before issuing a backend request.
     return backend.remove(id);
   });
+  handle('sandboxes:start', payload => {
+    const { id, options } = payload || {};
+    store.location(id);
+    return backend.start(id, options);
+  });
+  handle('sandboxes:stop', id => {
+    store.location(id);
+    return backend.stop(id);
+  });
+  handle('sandboxes:runtime', id => {
+    store.location(id);
+    return backend.runtime(id);
+  });
   handle('files:choose-archive', async () => {
     const result = await dialog.showOpenDialog(window, {title: 'Choose application archive', properties: ['openFile'], filters: [{name: 'ZIP archive', extensions: ['zip']}]});
     return result.canceled ? {cancelled: true} : {cancelled: false, ...await readSelectedArchive(result.filePaths[0])};

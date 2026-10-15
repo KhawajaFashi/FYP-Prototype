@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' http://localhost:5000 http://127.0.0.1:5000; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#101d33">
   <meta name="description" content="Prepare applications and industrial scenarios for CRUCIBLE security testing.">
   <title>CRUCIBLE — Application workspace</title>
@@ -13,6 +13,7 @@
 <body>
   <div id="app"></div>
   <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/src/web-bridge.js"></script>
   <script src="/vendor/jszip.min.js"></script>
   <script type="module" src="/src/app.js"></script>
 </body>

@@ -21,7 +21,10 @@ contextBridge.exposeInMainWorld('crucible', {
     // Return plain error details for the connection indicator. Electron drops
     // custom properties on thrown Error objects when crossing contextBridge.
     refresh: () => ipcRenderer.invoke('sandboxes:list'),
-    remove: id => invoke('sandboxes:remove', id)
+    remove: id => invoke('sandboxes:remove', id),
+    start: (id, options) => invoke('sandboxes:start', { id, options }),
+    stop: id => invoke('sandboxes:stop', id),
+    runtime: id => invoke('sandboxes:runtime', id)
   },
   files: {
     chooseArchive: () => invoke('files:choose-archive'),

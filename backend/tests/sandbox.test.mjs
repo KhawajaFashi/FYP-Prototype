@@ -160,3 +160,38 @@ test('a list waits for a deletion to finish instead of reading partially removed
   await removal;
   assert.deepEqual(await listing, []);
 });
+
+test('sandbox runtime endpoints report runtime state, allow stopping, and handle unknown sandbox identifiers', async t => {
+  const {app} = await createBackend({sandboxRoot: await temporary(t)});
+  const server = app.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const url = 'http://127.0.0.1:' + server.address().port;
+
+  const stageRes = await fetch(url + '/api/packages/stage', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({name: 'Runtime App', environment: 'web', archiveBase64: (await archive()).toString('base64')})
+  });
+  const staged = await stageRes.json();
+  const id = staged.sandbox.id;
+
+  // Runtime status query
+  const runtimeRes = await fetch(`${url}/api/sandboxes/${id}/runtime`);
+  assert.equal(runtimeRes.status, 200);
+  const runtimeData = await runtimeRes.json();
+  assert.equal(runtimeData.sandboxId, id);
+  assert.ok(['not_provisioned', 'stopped'].includes(runtimeData.runtimeStatus));
+
+  // Stop endpoint
+  const stopRes = await fetch(`${url}/api/sandboxes/${id}/stop`, { method: 'POST' });
+  assert.equal(stopRes.status, 200);
+  const stopData = await stopRes.json();
+  assert.equal(stopData.success, true);
+  assert.equal(stopData.runtimeStatus, 'stopped');
+
+  // Unknown ID returns 404 or 400
+  const unknownId = randomUUID();
+  const unknownRes = await fetch(`${url}/api/sandboxes/${unknownId}/runtime`);
+  assert.equal(unknownRes.status, 404);
+});

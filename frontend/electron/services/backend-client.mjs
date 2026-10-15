@@ -59,4 +59,22 @@ export class BackendClient {
   }
 
   remove(id) { return this.request('/api/sandboxes/' + encodeURIComponent(id), {method: 'DELETE'}); }
+
+  start(id, options = { headless: true }) {
+    return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/start', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(options)
+    });
+  }
+
+  stop(id) {
+    return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/stop', {
+      method: 'POST'
+    });
+  }
+
+  runtime(id) {
+    return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/runtime');
+  }
 }

@@ -8,6 +8,8 @@
     "dev": "node scripts/start-desktop.mjs",
     "desktop": "node scripts/start-desktop.mjs",
     "dev:backend": "nodemon --config nodemon.json -L index.js",
+    "dev:web": "npm --prefix frontend run dev:web",
+    "web": "npm --prefix frontend run dev:web",
     "stack:up": "docker compose up --build --detach --wait",
     "stack:down": "docker compose down",
     "test": "node --test scripts/*.test.mjs backend/tests/*.test.mjs && npm --prefix frontend test"
