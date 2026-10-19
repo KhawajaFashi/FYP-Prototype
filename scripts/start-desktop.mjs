@@ -20,9 +20,9 @@ export async function launchDesktop({execute = run, resolveElectron = () => requ
   try { executable = resolveElectron(); }
   catch (error) { throw new Error('Install desktop dependencies with: npm --prefix frontend ci', {cause: error}); }
 
-  console.log('Starting the Node.js backend and MiniStack with Docker Compose…');
+  console.log('Starting the Node.js backend with Docker Compose…');
   await execute(platform === 'win32' ? 'docker.exe' : 'docker', [
-    'compose', 'up', '--build', '--detach', '--wait', '--wait-timeout', '120', '--remove-orphans'
+    'compose', 'up', '--build', '--detach', '--wait', '--wait-timeout', '120', 'backend'
   ], root, environment);
 
   const desktopEnvironment = {...environment};

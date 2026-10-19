@@ -24,10 +24,10 @@ export function createSandboxController(service) {
         applicationId: req.body?.applicationId,
         archiveBytes: readArchive(req),
         acknowledgedSecrets: req.body?.acknowledgedSecrets === true || req.body?.acknowledgedSecrets === 'true'
-      });
+      }, {mode:'fixed-industrial'});
       res.status(result.alreadyStaged ? 200 : 201).json({
         success: true, ...result,
-        message: result.alreadyStaged ? 'This package is already staged. The existing sandbox was returned.' : 'Package staged. Runtime provisioning is not connected.'
+        message: result.alreadyStaged ? 'This package is already staged. The existing sandbox was returned.' : 'Application staged for the fixed industrial environment. Start the sandbox to deploy it.'
       });
     },
     async remove(req, res) {
@@ -45,6 +45,9 @@ export function createSandboxController(service) {
     async runtime(req, res) {
       const result = await service.runtimeStatus(req.params.id);
       res.json(result);
-    }
+    },
+    async reset(req, res) { res.json(await service.reset(req.params.id)); },
+    async logs(req, res) { res.json(await service.logs(req.params.id)); },
+    async verify(req,res) { res.json(await service.verify(req.params.id)); }
   };
 }

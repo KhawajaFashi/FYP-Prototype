@@ -1,0 +1,472 @@
+{
+  "at": "2026-11-26T06:37:35.687Z",
+  "checks": [
+    {
+      "name": "Phase 2 starts from a native uploaded FUXA with the seven-service Phase 1 layout",
+      "passed": true
+    },
+    {
+      "name": "Native discovery inventories owned assets and confirms real industrial endpoints",
+      "passed": true
+    },
+    {
+      "name": "Known FUXA lab asset, zone, endpoint, path and package-version accuracy matches independent ground truth",
+      "passed": true
+    },
+    {
+      "name": "Reachability evidence preserves blocked paths without inventing normal traffic",
+      "passed": true
+    },
+    {
+      "name": "Discovery does not change controller inputs, outputs or deployed service count",
+      "passed": true
+    },
+    {
+      "name": "Native JSON export excludes secrets and contains the recorded topology",
+      "passed": true
+    },
+    {
+      "name": "Application failure makes prior evidence stale and rediscovery records the failed asset",
+      "passed": true
+    },
+    {
+      "name": "Saved discovery survives a new backend service instance and records history",
+      "passed": true
+    },
+    {
+      "name": "Reset preserves historical evidence and marks the old topology as outdated",
+      "passed": true
+    },
+    {
+      "name": "Temporary probes finish without remaining containers or new network privileges",
+      "passed": true
+    }
+  ],
+  "sandboxId": "8ddbcbae-0226-4121-b084-ace35af51457",
+  "initial": {
+    "summary": {
+      "identifiedAssets": 7,
+      "versionedAssets": 7,
+      "applicationVersionedAssets": 1,
+      "assets": 7,
+      "industrialAssets": 5,
+      "running": 7,
+      "zones": 3,
+      "confirmedEndpoints": 9,
+      "testedPaths": 98,
+      "reachablePaths": 11,
+      "observedConnections": 4
+    },
+    "links": [
+      {
+        "id": "scada-conduit>uploaded-application:1881",
+        "source": "scada-conduit",
+        "target": "uploaded-application",
+        "port": 1881,
+        "protocol": "HTTP",
+        "evidence": [
+          {
+            "kind": "configuration",
+            "detail": "Managed gateway configuration"
+          },
+          {
+            "kind": "probe",
+            "origin": "scada-conduit",
+            "checkedAt": "2026-11-26T06:38:51.431Z",
+            "detail": "HTTP response"
+          },
+          {
+            "kind": "connection",
+            "origin": "scada-conduit",
+            "checkedAt": "2026-11-26T06:38:51.356Z",
+            "detail": "Established TCP socket observed before probing"
+          }
+        ],
+        "industrialPath": true,
+        "status": "observed_connection"
+      },
+      {
+        "id": "modbus-conduit>plc:502",
+        "source": "modbus-conduit",
+        "target": "plc",
+        "port": 502,
+        "protocol": "Modbus/TCP",
+        "evidence": [
+          {
+            "kind": "configuration",
+            "detail": "Managed gateway configuration"
+          },
+          {
+            "kind": "probe",
+            "origin": "modbus-conduit",
+            "checkedAt": "2026-11-26T06:38:50.108Z",
+            "detail": "Holding-register read response"
+          },
+          {
+            "kind": "connection",
+            "origin": "modbus-conduit",
+            "checkedAt": "2026-11-26T06:38:50.096Z",
+            "detail": "Established TCP socket observed before probing"
+          }
+        ],
+        "industrialPath": true,
+        "status": "observed_connection"
+      },
+      {
+        "id": "uploaded-application>modbus-conduit:502",
+        "source": "uploaded-application",
+        "target": "modbus-conduit",
+        "port": 502,
+        "protocol": "ModbusTCP",
+        "evidence": [
+          {
+            "kind": "probe",
+            "origin": "uploaded-application",
+            "checkedAt": "2026-11-26T06:38:45.261Z",
+            "detail": "Holding-register read response"
+          },
+          {
+            "kind": "configuration",
+            "detail": "Application device configuration"
+          },
+          {
+            "kind": "connection",
+            "origin": "uploaded-application",
+            "checkedAt": "2026-11-26T06:38:45.169Z",
+            "detail": "Established TCP socket observed before probing"
+          }
+        ],
+        "industrialPath": true,
+        "status": "observed_connection"
+      },
+      {
+        "id": "uploaded-application>scada-conduit:8080",
+        "source": "uploaded-application",
+        "target": "scada-conduit",
+        "port": 8080,
+        "protocol": "HTTP",
+        "evidence": [
+          {
+            "kind": "probe",
+            "origin": "uploaded-application",
+            "checkedAt": "2026-11-26T06:38:45.267Z",
+            "detail": "HTTP response"
+          }
+        ],
+        "industrialPath": false,
+        "status": "probe_confirmed"
+      },
+      {
+        "id": "plc>modbus-conduit:502",
+        "source": "plc",
+        "target": "modbus-conduit",
+        "port": 502,
+        "protocol": "Modbus/TCP",
+        "evidence": [
+          {
+            "kind": "probe",
+            "origin": "plc",
+            "checkedAt": "2026-11-26T06:38:46.936Z",
+            "detail": "Holding-register read response"
+          }
+        ],
+        "industrialPath": false,
+        "status": "probe_confirmed"
+      },
+      {
+        "id": "operations>scada-conduit:8080",
+        "source": "operations",
+        "target": "scada-conduit",
+        "port": 8080,
+        "protocol": "HTTP",
+        "evidence": [
+          {
+            "kind": "probe",
+            "origin": "operations",
+            "checkedAt": "2026-11-26T06:38:48.715Z",
+            "detail": "HTTP response"
+          },
+          {
+            "kind": "connection",
+            "origin": "operations",
+            "checkedAt": "2026-11-26T06:38:48.538Z",
+            "detail": "Established TCP socket observed before probing"
+          }
+        ],
+        "industrialPath": true,
+        "status": "observed_connection"
+      }
+    ],
+    "scope": {
+      "method": "Owned Docker inventory and installed metadata with bounded IPv4 TCP/HTTP and read-only Modbus probes",
+      "applicationService": "uploaded-application",
+      "arbitraryTargetsAllowed": false,
+      "limits": {
+        "maxOrigins": 12,
+        "maxEndpointsPerOrigin": 96,
+        "concurrency": 8,
+        "timeoutMs": 800
+      },
+      "origins": [
+        {
+          "service": "uploaded-application",
+          "fullMatrix": true,
+          "endpointCount": 32
+        },
+        {
+          "service": "plc",
+          "fullMatrix": true,
+          "endpointCount": 32
+        },
+        {
+          "service": "operations",
+          "fullMatrix": true,
+          "endpointCount": 32
+        },
+        {
+          "service": "modbus-conduit",
+          "fullMatrix": false,
+          "endpointCount": 1
+        },
+        {
+          "service": "scada-conduit",
+          "fullMatrix": false,
+          "endpointCount": 1
+        }
+      ],
+      "notes": [
+        "Role and Purdue assignments come from maintained configuration; addresses and membership come from runtime inspection.",
+        "A successful probe confirms reachability at capture time, not normal application traffic or authorization policy.",
+        "Closed, timed-out and unreachable checks are observations, not proof of a firewall rule.",
+        "Device project configuration is not a software-version fingerprint.",
+        "Version labels are image metadata; missing product versions remain unknown. Installed package metadata and HTTP headers remain separately attributed reported evidence.",
+        "Software collection reads fixed package manifests/distribution metadata and installed interpreter versions inside owned running containers; unsupported products remain unknown.",
+        "Established connections are a point-in-time IPv4 socket snapshot, not packet capture."
+      ]
+    }
+  },
+  "addressChecks": [
+    {
+      "asset": "ingress-operations-8080",
+      "network": "crucible-ingress",
+      "addressMatches": true
+    },
+    {
+      "asset": "ingress-operations-8080",
+      "network": "operations",
+      "addressMatches": true
+    },
+    {
+      "asset": "ingress-uploaded-application-1881",
+      "network": "crucible-ingress",
+      "addressMatches": true
+    },
+    {
+      "asset": "ingress-uploaded-application-1881",
+      "network": "uploaded-default",
+      "addressMatches": true
+    },
+    {
+      "asset": "modbus-conduit",
+      "network": "control",
+      "addressMatches": true
+    },
+    {
+      "asset": "modbus-conduit",
+      "network": "field",
+      "addressMatches": true
+    },
+    {
+      "asset": "operations",
+      "network": "operations",
+      "addressMatches": true
+    },
+    {
+      "asset": "plc",
+      "network": "field",
+      "addressMatches": true
+    },
+    {
+      "asset": "scada-conduit",
+      "network": "control",
+      "addressMatches": true
+    },
+    {
+      "asset": "scada-conduit",
+      "network": "operations",
+      "addressMatches": true
+    },
+    {
+      "asset": "uploaded-application",
+      "network": "control",
+      "addressMatches": true
+    },
+    {
+      "asset": "uploaded-application",
+      "network": "uploaded-default",
+      "addressMatches": true
+    }
+  ],
+  "accuracy": {
+    "oracle": "Prepared FUXA fixed environment, authored from scenario/assembler configuration and pinned package versions",
+    "metrics": {
+      "assets": {
+        "expected": 7,
+        "reported": 7,
+        "truePositives": 7,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "memberships": {
+        "expected": 8,
+        "reported": 8,
+        "truePositives": 8,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "endpoints": {
+        "expected": 6,
+        "reported": 6,
+        "truePositives": 6,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "verifiedScenarioLinks": {
+        "expected": 4,
+        "reported": 4,
+        "truePositives": 4,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "softwareIdentities": {
+        "expected": 2,
+        "reported": 2,
+        "truePositives": 2,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "pathChecks": [
+      {
+        "key": "uploaded-application|modbus-conduit|502",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "modbus-conduit|plc|502",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "scada-conduit|uploaded-application|1881",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "operations|scada-conduit|8080",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "operations|plc|502",
+        "reachable": false,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "operations|uploaded-application|1881",
+        "reachable": false,
+        "checked": true,
+        "matches": true
+      }
+    ],
+    "software": [
+      {
+        "asset": "uploaded-application",
+        "name": "FUXA",
+        "kind": "application",
+        "version": "1.3.6-3032",
+        "identified": true,
+        "versionMatches": true,
+        "reported": [
+          {
+            "name": "FUXA",
+            "version": "1.3.6-3032",
+            "source": "installed_package_metadata"
+          }
+        ]
+      },
+      {
+        "asset": "plc",
+        "name": "Pymodbus",
+        "kind": "library",
+        "version": "3.6.9",
+        "identified": true,
+        "versionMatches": true,
+        "reported": [
+          {
+            "name": "Pymodbus",
+            "version": "3.6.9",
+            "source": "installed_package_metadata"
+          }
+        ]
+      }
+    ],
+    "passed": true,
+    "limitations": [
+      "Metrics apply only to this authored scenario and candidate-port scope.",
+      "Software checks cover the explicitly expected components; unknown or unscored software is not counted as correct.",
+      "A closed or unreachable path is not proof of a particular firewall rule."
+    ]
+  },
+  "failedAssetSummary": {
+    "identifiedAssets": 6,
+    "versionedAssets": 6,
+    "applicationVersionedAssets": 0,
+    "assets": 7,
+    "industrialAssets": 5,
+    "running": 6,
+    "zones": 3,
+    "confirmedEndpoints": 5,
+    "testedPaths": 49,
+    "reachablePaths": 6,
+    "observedConnections": 0
+  },
+  "finalSummary": {
+    "identifiedAssets": 7,
+    "versionedAssets": 7,
+    "applicationVersionedAssets": 1,
+    "assets": 7,
+    "industrialAssets": 5,
+    "running": 7,
+    "zones": 3,
+    "confirmedEndpoints": 9,
+    "testedPaths": 98,
+    "reachablePaths": 11,
+    "observedConnections": 3
+  }
+}

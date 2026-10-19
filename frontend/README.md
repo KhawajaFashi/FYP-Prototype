@@ -12,7 +12,7 @@ npm --prefix frontend ci
 npm start
 ```
 
-The root launcher starts the Docker backend and MiniStack, then opens Electron. To work on the interface without starting containers:
+The root launcher starts the Docker backend, then opens Electron. To work on the interface without starting containers:
 
 ```powershell
 npm --prefix frontend start
@@ -24,9 +24,9 @@ There is no browser preview command or frontend Docker service. Electron loads p
 
 Use a ZIP archive for a portable application package, or select a project folder using the native folder picker. Both methods allow review before saving. The prototype supports packages up to 100 MB of uncompressed contents and 3,000 files.
 
-Include `compose.yaml` or `docker-compose.yml` at the package root. Include Dockerfiles, source and configuration for local builds. Industrial IT/OT scenarios also require `topology.yaml` and `scenario.yaml`. Web/cloud packages are an application type accepted by the desktop intake interface.
+Include `compose.yaml` or `docker-compose.yml` at the package root. Include Dockerfiles, source and configuration for local builds. CRUCIBLE supplies the fixed industrial infrastructure, so user packages do not need topology or scenario files.
 
-The checks establish file presence and readable manifests. Deployment-specific schema validation and sandbox provisioning are not implemented. Nothing uploaded is executed by the current intake flow.
+Saving validates and stores the package. Staging copies it to the backend; starting validates its deployment configuration and runs it together with the fixed industrial environment. The interface shows runtime health and a separate application communication result.
 
 ## Persistence and backend integration
 
@@ -46,3 +46,13 @@ npm --prefix frontend run test:desktop
 ```
 
 The smoke test uses an isolated library, temporary backend and hidden Electron windows. It verifies native archive/folder intake, persistence across full app and backend restarts, duplicate prevention, explicit staging, sandbox listing, search and filters, export, scoped removal, offline errors and the 800 px layout. Native dialog selections are stubbed; IPC, HTTP and filesystem operations run for real. Screenshots are written to `docs/desktop-preview.png`, `docs/sandboxes-preview.png` and `docs/desktop-compact-preview.png`.
+
+## Fixed industrial upload flow
+
+Upload application files and a Compose manifest; CRUCIBLE supplies the pipeline infrastructure. Topology and scenario files are no longer required from the user. Start the sandbox, then use Verify infrastructure connection. See [the upload guide](../docs/upload-into-fixed-environment.md) and [FYP-1 checklist](../docs/fyp1-current-checklist.md).
+
+For the prepared FUXA package, **Open process dashboard** displays readings from the uploaded application and provides pressure and pump inputs. See [the demonstration guide](../docs/fyp1-demonstration.md).
+
+## Discovery and topology
+
+Sandbox details provide **Discover assets** and **View topology**. Reports distinguish configured links, read-only probes and observed sockets. Native JSON export saves a timestamped structured report without exposing raw container environment or full application configuration. See [Phase 2 guide](../docs/phase2-implementation.md).

@@ -1,6 +1,14 @@
 node_modules/
+**/.upload-audit-*/
+**/.phase1-audit-*/
+**/sandboxes-runtime/
+**/sandboxes-runtime/**
 dist/
 .desktop-test-data*/
 *.log
 sandboxes/
 frontend/tests/.store-*/
+
+**/.phase2-audit-*/
+
+.knowledge-audit-*

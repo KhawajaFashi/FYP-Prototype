@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRUCIBLE · Process dashboard</title><link rel="stylesheet" href="/styles.css"><script src="/dashboard.js" defer></script></head>
+<body><main>
+<header><div><p class="eyebrow">CRUCIBLE / INDUSTRIAL ENVIRONMENT</p><h1>Process dashboard</h1><p class="intro">Change a simulated input. Follow its effect through FUXA to the controller.</p></div><span id="connection" class="badge waiting" role="status">Connecting…</span></header>
+<section class="source-strip" aria-label="Data source"><span>Data source <strong id="source">Checking…</strong></span><span id="updated">Waiting for fresh readings</span></section>
+<p class="notice" id="connection-error" role="alert" hidden></p>
+<section class="metrics" aria-label="Live process readings">
+<article class="metric"><h2>Pressure</h2><p><strong id="pressure">—</strong><span>kPa</span></p><small>Simulated sensor input</small></article>
+<article class="metric"><h2>Flow</h2><p><strong id="flow">—</strong><span>m³/h</span></p><small>Calculated by the controller</small></article>
+<article class="metric"><h2>Valve</h2><p><strong id="valve">—</strong></p><small>Calculated by the controller</small></article>
+<article class="metric"><h2>High-pressure alarm</h2><p><strong id="alarm">—</strong></p><small id="threshold">Waiting for threshold</small></article>
+</section>
+<section class="workbench" aria-label="Simulation controls"><div class="controls">
+<p class="eyebrow">SIMULATION INPUTS</p><h2>Try a process change</h2><p class="muted">Commands pass through the selected FUXA. Success is confirmed by fresh controller readback.</p>
+<form id="pressure-form"><label for="pressure-input">Pressure <span>(kPa)</span></label><div class="input-row"><input id="pressure-input" name="pressure" type="number" min="0" max="20000" step="1" value="5000" required><button id="apply-pressure" type="submit" disabled>Apply pressure</button></div><p class="hint">Whole numbers from 0 to 20,000. The starting pressure is 5,000.</p></form>
+<div class="pump-control"><div><h3>Pump demand</h3><p id="pump-state">Waiting for controller</p></div><div class="button-group"><button id="pump-on" type="button" class="secondary" disabled>Turn pump on</button><button id="pump-off" type="button" class="secondary" disabled>Turn pump off</button></div></div>
+<p id="command-result" role="status" class="command-result">Controls become available when fresh readings arrive.</p>
+</div><aside><h2>How to read this example</h2><ol><li>Set pressure below the threshold and turn the pump on: the valve opens and flow starts.</li><li>Set pressure to 9,000: the high-pressure alarm activates, the valve closes and flow stops.</li><li>Return pressure to 5,000: normal operation resumes if pump demand is on.</li></ol><p>This is a simple threshold simulation, not a model of pipeline physics.</p><p>The valve and flow are outputs. Changing their displayed numbers would bypass the controller’s logic.</p></aside></section>
+<footer><span>Controller scan <strong id="scan">—</strong> · advances once per second</span><span>Reset and logs are in CRUCIBLE → Maintenance</span></footer>
+</main></body></html>

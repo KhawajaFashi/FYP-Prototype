@@ -1,5 +1,10 @@
 # CRUCIBLE implementation review
 
+Historical review from 7 October. The later Phase 1 implementation and current
+acceptance evidence are documented in [phase1-implementation.md](phase1-implementation.md)
+and [phase1-checklist.md](phase1-checklist.md); the remaining-work statements below
+describe the earlier staging-only version.
+
 Reviewed on 7 October 2026. Scope: the Electron desktop frontend, Node.js intake backend, current sandbox records and the bundled AWS sample application. Existing uploaded files and sandbox directories were retained.
 
 ## Assessment

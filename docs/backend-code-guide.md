@@ -1,5 +1,10 @@
 # Understanding the CRUCIBLE backend
 
+Runtime provisioning, reset and log retrieval have since been added through
+`SandboxRuntimeService` and a separate Compose-policy helper. The MVC boundaries
+described here remain the same. See [the Phase 1 guide](phase1-implementation.md)
+for the current lifecycle, industrial scenario and acceptance checks.
+
 The backend is a normal Express web API. Electron changes the client, not the
 meaning of routes, controllers, services or models. There are no backend views:
 the Electron renderer is the view in this MVC arrangement.

@@ -108,6 +108,7 @@ test('HTTP multipart staging, idempotency, listing and scoped deletion use meani
     return fetch(url + '/api/packages/stage', {method: 'POST', body: form});
   }
   let response = await post(await archive());assert.equal(response.status, 201);const result = await response.json();
+  assert.equal(result.sandbox.deploymentMode,'fixed-industrial');
   response = await post(await archive(), 'Renamed');assert.equal(response.status, 200);assert.equal((await response.json()).sandbox.id, result.sandbox.id);
   response = await post(await archive({...files, 'app/index.html': 'Changed'}));assert.equal(response.status, 409);
   assert.equal((await (await fetch(url + '/api/sandboxes')).json()).sandboxes.length, 1);
@@ -117,7 +118,7 @@ test('HTTP multipart staging, idempotency, listing and scoped deletion use meani
   response = await fetch(url + '/api/sandboxes/' + result.sandbox.id, {method: 'DELETE'});assert.equal(response.status, 404);
   response = await fetch(url + '/api/packages/stage', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{broken'});assert.equal(response.status, 400);
   response = await fetch(url + '/api/sandboxes', {headers: {Origin: 'https://unrelated.example'}});assert.equal(response.status, 403);
-  assert.equal((await (await fetch(url + '/health')).json()).capabilities.provisioning, false);
+  assert.equal((await (await fetch(url + '/health')).json()).capabilities.provisioning, true);
 });
 
 test('base64 compatibility uses the same controller and async failures use the shared error handler', async t => {

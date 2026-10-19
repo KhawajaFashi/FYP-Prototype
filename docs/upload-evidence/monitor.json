@@ -1,0 +1,109 @@
+{
+  "at": "2026-11-26T04:13:57.572Z",
+  "checks": [
+    {
+      "name": "User uploads an application-only folder without topology or scenario files",
+      "passed": true
+    },
+    {
+      "name": "Desktop staging enforces the fixed industrial deployment mode",
+      "passed": true
+    },
+    {
+      "name": "Starting the upload provisions the application inside the fixed industrial lab",
+      "passed": true
+    },
+    {
+      "name": "The native application viewer displays readings fetched by the uploaded application",
+      "passed": true
+    },
+    {
+      "name": "Application containers join only their private network and the intended control zone",
+      "passed": true
+    },
+    {
+      "name": "Uploaded application cannot reach a controlled host-side target",
+      "passed": true
+    },
+    {
+      "name": "A real process change is reflected in the uploaded application",
+      "passed": true
+    },
+    {
+      "name": "A network-only success is not reported as application integration",
+      "passed": true
+    },
+    {
+      "name": "Losing the PLC connection makes the application fail and verification report failure",
+      "passed": true
+    },
+    {
+      "name": "The generic application runs without SCADA and reports application loss accurately",
+      "passed": true
+    },
+    {
+      "name": "The desktop can rerun and display infrastructure verification",
+      "passed": true
+    },
+    {
+      "name": "Reset recreates the fixed lab and reconnects the uploaded application at baseline",
+      "passed": true
+    },
+    {
+      "name": "Deleting the sandbox removes application and infrastructure but preserves the local upload",
+      "passed": true
+    }
+  ],
+  "sandboxId": "b382c353-ac50-43f7-ab87-c63bdd0a81b3",
+  "initialVerification": {
+    "checkedAt": "2026-11-26T04:14:42.990Z",
+    "source": {
+      "service": "uploaded-application",
+      "adapter": "contract"
+    },
+    "network": {
+      "modbus": {
+        "ok": true,
+        "readings": {
+          "pressureKpa": 5000,
+          "flowM3h": 600,
+          "tripKpa": 8000,
+          "scan": 19
+        }
+      }
+    },
+    "application": {
+      "status": "confirmed",
+      "response": {
+        "connected": true,
+        "modbus": {
+          "pressureKpa": 5000,
+          "flowM3h": 600,
+          "tripKpa": 8000,
+          "scan": 19
+        }
+      }
+    },
+    "networkPassed": true,
+    "status": "application_verified"
+  },
+  "disconnectedPLC": {
+    "checkedAt": "2026-11-26T04:15:10.410Z",
+    "source": {
+      "service": "uploaded-application",
+      "adapter": "contract"
+    },
+    "network": {
+      "modbus": {
+        "ok": false,
+        "error": "PLC response timed out."
+      }
+    },
+    "application": {
+      "status": "unconfirmed",
+      "error": "HTTP 503: {\"connected\":false,\"error\":\"PLC did not respond\"}"
+    },
+    "networkPassed": false,
+    "status": "failed"
+  }
+}

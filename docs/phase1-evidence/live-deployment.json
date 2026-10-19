@@ -1,0 +1,97 @@
+{
+  "success": true,
+  "sandboxId": "b7c52fdd-64e0-4046-a3df-e8ecf2a98e3d",
+  "runtimeStatus": "running",
+  "containers": [
+    {
+      "id": "235ae16e0fa156f7ae708bd41152640680eb9dabab577a5486a0799a4f66ec99",
+      "name": "crucible_sb_b7c52fdd64e04046a3dfe8ecf2a98e3d-ingress-operations-8080-1",
+      "service": "ingress-operations-8080",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0,
+      "exitCode": 0,
+      "publishers": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "32814"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2f34b329e262d94e38e2833a8ef6825f2b918f93f19a33509be845e9df913882",
+      "name": "crucible_sb_b7c52fdd64e04046a3dfe8ecf2a98e3d-operations-1",
+      "service": "operations",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0,
+      "exitCode": 0,
+      "publishers": {}
+    },
+    {
+      "id": "428a59d06b4613cd781a97d407b351390f177fc033d942f76f1b3053eefc5ebb",
+      "name": "crucible_sb_b7c52fdd64e04046a3dfe8ecf2a98e3d-ingress-fuxa-1881-1",
+      "service": "ingress-fuxa-1881",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0,
+      "exitCode": 0,
+      "publishers": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "32813"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7b3362d46f4f3ad41da95e8a4d03accbbeaa3d913406e0afc6355bcc38cc3659",
+      "name": "crucible_sb_b7c52fdd64e04046a3dfe8ecf2a98e3d-scada-conduit-1",
+      "service": "scada-conduit",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0,
+      "exitCode": 0,
+      "publishers": {}
+    },
+    {
+      "id": "7da7502166c5e4096db3f77a1532e9be190028e82aad946f268ec53559b0bb88",
+      "name": "crucible_sb_b7c52fdd64e04046a3dfe8ecf2a98e3d-fuxa-1",
+      "service": "fuxa",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0,
+      "exitCode": 0,
+      "publishers": {
+        "1881/tcp": null
+      }
+    },
+    {
+      "id": "e3a4d4787a06847f3dc3caf29609480afe3968f9b7c8ba1c55bed4a142b93f2c",
+      "name": "crucible_sb_b7c52fdd64e04046a3dfe8ecf2a98e3d-modbus-conduit-1",
+      "service": "modbus-conduit",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0,
+      "exitCode": 0,
+      "publishers": {}
+    },
+    {
+      "id": "8b7d331e716051668307618cf58b6ed38a000b13fe57eb6129872d95cf1a02da",
+      "name": "crucible_sb_b7c52fdd64e04046a3dfe8ecf2a98e3d-plc-1",
+      "service": "plc",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0,
+      "exitCode": 0,
+      "publishers": {}
+    }
+  ],
+  "startedAt": 1795552674183,
+  "runtimeError": null,
+  "backendRestartVerified": true,
+  "desktopOperationsVerified": true
+}

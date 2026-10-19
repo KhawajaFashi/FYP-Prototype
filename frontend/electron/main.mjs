@@ -9,7 +9,7 @@ import { BackendClient } from './services/backend-client.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const startURL = 'crucible://app/index.html';
-const resources = new Map(['index.html', 'styles.css', 'favicon.svg', 'vendor/jszip.min.js', 'src/app.js', 'src/storage.js', 'src/package.js', 'src/sandbox-state.js'].map(resource => [resource, path.join(root, resource)]));
+const resources = new Map(['index.html', 'styles.css', 'favicon.svg', 'vendor/jszip.min.js', 'src/app.js', 'src/storage.js', 'src/package.js', 'src/sandbox-state.js', 'src/discovery.js', 'src/knowledge.js'].map(resource => [resource, path.join(root, resource)]));
 resources.set('shared/package.js', path.join(root, '..', 'shared', 'package.js'));
 let window;
 let store;
@@ -102,6 +102,50 @@ function registerHandlers() {
     return operation.finally(() => staging.delete(id));
   });
   handle('sandboxes:list', () => backend.list());
+  handle('scenarios:stage-industrial', () => backend.stageIndustrial());
+  handle('sandboxes:open', async payload => {
+    store.location(payload?.id);
+    const live = await backend.runtime(payload.id);
+    const container = live.containers.find(item => item.service === payload.service && item.service.startsWith('ingress-'));
+    const binding = container && Object.values(container.publishers || {}).flat().find(item => item?.HostIp === '127.0.0.1');
+    const port = Number(binding?.HostPort);
+    if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('This service has no available local endpoint.');
+    const origin = `http://127.0.0.1:${port}`;
+    const target = new BrowserWindow({title: 'CRUCIBLE — Scenario application', parent: window, show: process.env.CRUCIBLE_TEST_HIDE !== '1', width: 1200, height: 850, webPreferences: {nodeIntegration:false,contextIsolation:true,sandbox:true,partition:`target-${payload.id}-${payload.service}`}});
+    target.webContents.setWindowOpenHandler(() => ({action:'deny'}));
+    target.webContents.session.setPermissionRequestHandler((_c,_p,callback) => callback(false));
+    target.webContents.session.webRequest.onBeforeRequest({urls:['<all_urls>']}, (details,callback) => {
+      try {const url=new URL(details.url);callback({cancel: !['data:','blob:'].includes(url.protocol) && url.origin.replace(/^ws/, 'http') !== origin});}
+      catch {callback({cancel:true});}
+    });
+    await target.loadURL(origin);
+    return {opened:true};
+  });
+  handle('sandboxes:reset', id => {store.location(id);return backend.reset(id);});
+  handle('sandboxes:logs', id => {store.location(id);return backend.logs(id);});
+  handle('sandboxes:discover',id=>{store.location(id);return backend.discover(id);});
+  handle('sandboxes:discovery',id=>{store.location(id);return backend.discovery(id);});
+  handle('sandboxes:export-discovery',async id=>{
+    store.location(id);const snapshot=await backend.discovery(id);
+    const choice=await dialog.showSaveDialog(window,{title:'Export discovery evidence',defaultPath:path.join(app.getPath('downloads'),'crucible-discovery-'+id.slice(0,8)+'.json'),filters:[{name:'Discovery JSON',extensions:['json']}]});
+    if(choice.canceled||!choice.filePath)return {cancelled:true};
+    const destination=path.resolve(choice.filePath),internal=path.resolve(app.getPath('userData'));
+    if(destination===internal||destination.startsWith(internal+path.sep))throw new Error('Export outside the internal application library.');
+    if(!destination.toLowerCase().endsWith('.json'))throw new Error('Save discovery evidence with a .json extension.');
+    await writeFile(destination,JSON.stringify(snapshot,null,2));return {cancelled:false};
+  });
+  handle('sandboxes:build-knowledge',id=>{store.location(id);return backend.buildKnowledge(id);});
+  handle('sandboxes:knowledge',id=>{store.location(id);return backend.knowledge(id);});
+  handle('sandboxes:export-knowledge',async id=>{
+    store.location(id);const report=await backend.knowledge(id);
+    const choice=await dialog.showSaveDialog(window,{title:'Export security context',defaultPath:path.join(app.getPath('downloads'),'crucible-context-'+id.slice(0,8)+'.json'),filters:[{name:'Security context JSON',extensions:['json']}]});
+    if(choice.canceled||!choice.filePath)return {cancelled:true};
+    const destination=path.resolve(choice.filePath),internal=path.resolve(app.getPath('userData'));
+    if(destination===internal||destination.startsWith(internal+path.sep))throw new Error('Export outside the internal application library.');
+    if(!destination.toLowerCase().endsWith('.json'))throw new Error('Save context with a .json extension.');
+    await writeFile(destination,JSON.stringify(report,null,2));return {cancelled:false};
+  });
+  handle('sandboxes:verify', id => {store.location(id);return backend.verify(id);});
   handle('sandboxes:remove', id => {
     store.location(id); // Validate the UUID before issuing a backend request.
     return backend.remove(id);

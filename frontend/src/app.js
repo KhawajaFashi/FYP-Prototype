@@ -1,6 +1,8 @@
+import {openKnowledge} from './knowledge.js';
 import { MAX_BYTES, MAX_FILES, normalizeEntries, inspectPackage, readableSize } from './package.js';
 import { listApplications, saveApplication, removeApplication } from './storage.js';
 import { SandboxState } from './sandbox-state.js';
+import {openDiscovery} from './discovery.js';
 
 const icons = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
@@ -60,7 +62,7 @@ const backendState = new SandboxState(() => window.crucible.sandboxes.refresh(),
 });
 const connectionLabel = () => ({online: 'Backend connected', checking: 'Checking backend', offline: 'Backend offline', unknown: 'Connection not confirmed'}[connection.status]);
 function initialState() { return {method: 'archive', step: 1, name: '', environment: 'ics', package: null, error: '', busy: false, acknowledged: false}; }
-const environmentName = value => value === 'ics' ? 'Industrial IT/OT' : value === 'web' ? 'Web / cloud' : 'Unknown';
+const environmentName = value => value === 'ics' ? 'Industrial IT/OT' : value === 'web' ? 'Application' : 'Unknown';
 const date = value => value && Number.isFinite(Number(value)) ? new Intl.DateTimeFormat('en', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}).format(Number(value)) : '—';
 const nameConflict = () => records.find(record => record.name.trim().normalize('NFC').toLowerCase() === state.name.trim().normalize('NFC').toLowerCase());
 const linkedSandbox = record => sandboxes.find(sandbox => sandbox.applicationId === record.id || (record.fingerprint && sandbox.fingerprint === record.fingerprint && sandbox.environment === record.environment));
@@ -81,7 +83,7 @@ function shell() {
     <div class="workspace">
       <header class="topbar"><span class="breadcrumb">Workspace <span>/</span> ${title}</span><button class="connection-status ${connection.status}" data-action="refresh" aria-label="Refresh backend status"><span class="status-dot"></span>${connectionLabel()}</button></header>
       <main>
-        <div class="page-heading"><div><h1>${title}</h1><p>${view === 'sandboxes' ? 'Backend packages and their provisioning state.' : view === 'add' ? 'Select your package, review its files, then save it locally.' : 'Your application packages, ready for the next step.'}</p></div><div class="heading-actions">${view === 'add' ? '<button class="secondary-button" data-view="applications" ' + (state.busy ? 'disabled' : '') + '>Cancel</button>' : view === 'sandboxes' ? '<button class="secondary-button" data-action="refresh" ' + (refreshing ? 'disabled' : '') + '>' + icon('clock') + (refreshing ? 'Refreshing…' : 'Refresh') + '</button>' : '<button class="primary-button" data-action="new">' + icon('plus') + 'Add application</button>'}</div></div>
+        <div class="page-heading"><div><h1>${title}</h1><p>${view === 'sandboxes' ? 'Backend packages and their provisioning state.' : view === 'add' ? 'Select your package, review its files, then save it locally.' : 'Your application packages, ready for the next step.'}</p></div><div class="heading-actions">${view === 'add' ? '<button class="secondary-button" data-view="applications" ' + (state.busy ? 'disabled' : '') + '>Cancel</button>' : view === 'sandboxes' ? '<button class="primary-button" data-action="industrial">Add FUXA demo</button><button class="secondary-button" data-action="refresh" ' + (refreshing ? 'disabled' : '') + '>' + icon('clock') + (refreshing ? 'Refreshing…' : 'Refresh') + '</button>' : '<button class="primary-button" data-action="new">' + icon('plus') + 'Add application</button>'}</div></div>
         ${view === 'add' ? intake() : collection()}
       </main>
     </div>`;
@@ -98,7 +100,8 @@ function intakeForm() {
   const duplicate = nameConflict();
   return `<div class="form-body"><div class="method-tabs" role="tablist" aria-label="Choose upload method"><button role="tab" aria-selected="${state.method === 'archive'}" data-method="archive" aria-controls="upload-panel">${icon('file')}ZIP archive</button><button role="tab" aria-selected="${state.method === 'folder'}" data-method="folder" aria-controls="upload-panel">${icon('folder')}Select folder</button></div>
     <div id="upload-panel" role="tabpanel" aria-label="${state.method === 'archive' ? 'Upload archive' : 'Select folder'}">${state.package ? `<div class="selected-package"><span class="package-icon">${icon('box')}</span><div><strong>${escape(state.package.filename)}</strong><span>${state.package.entries.length} files · ${readableSize(state.package.size)}</span></div><button class="icon-button" data-action="clear" aria-label="Remove selected package">${icon('close')}</button></div>` : `<div class="dropzone ${state.busy ? 'is-busy' : ''}" id="dropzone"><span class="upload-symbol">${icon(state.method === 'archive' ? 'upload' : 'folder')}</span><h3>${state.busy ? 'Reading package…' : state.method === 'archive' ? 'Drop a ZIP archive here' : 'Select your project folder'}</h3><p>Include your Compose manifest and application files.</p><button class="primary-button" data-action="browse" ${state.busy ? 'disabled' : ''}>${state.method === 'archive' ? 'Browse files' : 'Choose folder'}</button><small>Up to 100 MB · 3,000 files</small></div>`}</div>
-    <div class="form-grid"><div class="field"><label for="app-name">Application name</label><input id="app-name" maxlength="80" autocomplete="off" value="${escape(state.name)}" placeholder="e.g. Pipeline monitoring" aria-describedby="name-error" aria-invalid="${Boolean(duplicate)}"><small class="field-error" id="name-error">${duplicate ? 'This name is already in your library. Choose a unique name.' : ''}</small></div><div class="field"><label for="environment">Environment</label><select id="environment"><option value="ics" ${state.environment === 'ics' ? 'selected' : ''}>Industrial IT/OT</option><option value="web" ${state.environment === 'web' ? 'selected' : ''}>Web / cloud</option></select></div></div>
+    <div class="context-note">Your application will run inside CRUCIBLE’s fixed pipeline environment. PLC, FUXA and the network zones are provided for you.</div>
+    <div class="form-grid"><div class="field"><label for="app-name">Application name</label><input id="app-name" maxlength="80" autocomplete="off" value="${escape(state.name)}" placeholder="e.g. Pipeline monitoring" aria-describedby="name-error" aria-invalid="${Boolean(duplicate)}"><small class="field-error" id="name-error">${duplicate ? 'This name is already in your library. Choose a unique name.' : ''}</small></div><div class="field"><label for="environment">Package type</label><select id="environment"><option value="ics" ${state.environment === 'ics' ? 'selected' : ''}>Industrial application</option><option value="web" ${state.environment === 'web' ? 'selected' : ''}>General application</option></select></div></div>
     ${state.error ? `<div class="error-message" role="alert">${escape(state.error)}</div>` : ''}<div class="intake-help"><span>Saved locally. Services are not started.</span><button class="text-button" data-action="guide">Package requirements</button></div>
     </div><div class="card-actions"><button class="text-button" data-action="sample" ${state.busy ? 'disabled' : ''}>Try a sample package</button><button class="primary-button" data-action="review" ${!state.package || state.busy || duplicate ? 'disabled' : ''}>Review package</button></div>`;
 }
@@ -112,7 +115,7 @@ function reviewForm() {
 
 function collection() {
   return `${view === 'sandboxes' ? '<div class="context-note">Select an application sandbox below to launch its services and run security attack scenarios.</div>' : ''}${storageError && view === 'applications' ? '<div class="error-message" role="alert">' + escape(storageError) + '</div>' : ''}${view === 'sandboxes' && connection.error ? '<div class="error-message" role="alert">' + escape(connection.error) + (sandboxes.length ? ' Showing the last known records.' : '') + '</div>' : ''}
-    <div class="collection-toolbar"><div class="search-field">${icon('search')}<input type="search" id="search" placeholder="${view === 'sandboxes' ? 'Search sandboxes' : 'Search applications'}" aria-label="${view === 'sandboxes' ? 'Search sandboxes' : 'Search applications'}" value="${escape(query)}"></div>${view === 'applications' ? `<select id="environment-filter" aria-label="Filter applications by environment"><option value="all">All environments</option><option value="ics" ${environmentFilter === 'ics' ? 'selected' : ''}>Industrial IT/OT</option><option value="web" ${environmentFilter === 'web' ? 'selected' : ''}>Web / cloud</option></select>` : `<select id="sandbox-filter" aria-label="Filter sandboxes by status"><option value="all">All states</option><option value="running" ${sandboxFilter === 'running' ? 'selected' : ''}>Running (Attack Ready)</option><option value="staged" ${sandboxFilter === 'staged' ? 'selected' : ''}>Staged</option><option value="invalid" ${sandboxFilter === 'invalid' ? 'selected' : ''}>Needs attention</option></select>`}</div><section id="collection-list" aria-label="${view === 'sandboxes' ? 'Sandbox list' : 'Application library'}">${listMarkup()}</section><div class="collection-summary">${view === 'sandboxes' ? sandboxes.length + ' backend record' + (sandboxes.length === 1 ? '' : 's') + (connection.updatedAt ? ' · Updated ' + date(connection.updatedAt) : '') : records.length + ' saved application' + (records.length === 1 ? '' : 's') + ' · Stored on this computer'}</div>`;
+    <div class="collection-toolbar"><div class="search-field">${icon('search')}<input type="search" id="search" placeholder="${view === 'sandboxes' ? 'Search sandboxes' : 'Search applications'}" aria-label="${view === 'sandboxes' ? 'Search sandboxes' : 'Search applications'}" value="${escape(query)}"></div>${view === 'applications' ? `<select id="environment-filter" aria-label="Filter applications by environment"><option value="all">All environments</option><option value="ics" ${environmentFilter === 'ics' ? 'selected' : ''}>Industrial IT/OT</option><option value="web" ${environmentFilter === 'web' ? 'selected' : ''}>Application</option></select>` : `<select id="sandbox-filter" aria-label="Filter sandboxes by status"><option value="all">All states</option><option value="running" ${sandboxFilter === 'running' ? 'selected' : ''}>Healthy services</option><option value="staged" ${sandboxFilter === 'staged' ? 'selected' : ''}>Staged</option><option value="invalid" ${sandboxFilter === 'invalid' ? 'selected' : ''}>Needs attention</option></select>`}</div><section id="collection-list" aria-label="${view === 'sandboxes' ? 'Sandbox list' : 'Application library'}">${listMarkup()}</section><div class="collection-summary">${view === 'sandboxes' ? sandboxes.length + ' backend record' + (sandboxes.length === 1 ? '' : 's') + (connection.updatedAt ? ' · Updated ' + date(connection.updatedAt) : '') : records.length + ' saved application' + (records.length === 1 ? '' : 's') + ' · Stored on this computer'}</div>`;
 }
 
 function listMarkup() {
@@ -132,8 +135,12 @@ function listMarkup() {
 }
 
 function statusPill(status, runtimeStatus) {
+  if (['degraded','unknown','unverified','resetting','stopping'].includes(runtimeStatus)) {
+    const label = {degraded:'Needs attention',unknown:'Status unavailable',unverified:'Health unverified',resetting:'Resetting…',stopping:'Stopping…'}[runtimeStatus];
+    return `<span class="status-pill invalid"><span class="status-dot"></span>${label}</span>`;
+  }
   if (runtimeStatus === 'running') {
-    return `<span class="status-pill running"><span class="status-dot"></span>Running (Attack Ready)</span>`;
+    return `<span class="status-pill running"><span class="status-dot"></span>Healthy services</span>`;
   }
   if (runtimeStatus === 'provisioning') {
     return `<span class="status-pill provisioning"><span class="status-dot"></span>Starting…</span>`;
@@ -164,6 +171,7 @@ const actions = {
   save: saveCurrent,
   sample: () => { if (state.busy) return;view = 'add';return useSample(); },
   guide: openGuide,
+  industrial: async () => {try {const result = await window.crucible.scenarios.stageIndustrial();backendState.staged(result.sandbox);setView('sandboxes');openSandbox(result.sandbox.id);}catch(error){toast(error.message);}},
   refresh: refreshSandboxes
 };
 
@@ -279,10 +287,11 @@ async function saveCurrent() {
 }
 
 const sampleFiles = {
-  'compose.yaml': 'name: crucible-demo\nservices:\n  hmi:\n    build: ./components/hmi\n    ports:\n      - "8080:80"\n    networks:\n      - control\nnetworks:\n  control:\n    driver: bridge\n',
+  'compose.yaml': 'services:\n  hmi:\n    build: ./components/hmi\n    ports: [8080]\n    networks: [control]\n    healthcheck:\n      test: [CMD, node, -e, "fetch(\'http://127.0.0.1:8080\').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]\n      interval: 5s\n      timeout: 2s\n      retries: 5\nnetworks:\n  control: {internal: true}\n',
   'topology.yaml': 'schema_version: 1\nassets:\n  - id: hmi\n    role: HMI\n    zone: control\n    purdue_level: 2\n    service: hmi\n# Illustrative intake schema; final backend schema is pending.\n',
   'scenario.yaml': 'schema_version: 1\nname: Demo HMI scenario\nscope:\n  assets: [hmi]\npolicy:\n  destructive_actions: false\n# This is a packaging example, not a complete industrial testbed.\n',
-  'components/hmi/Dockerfile': 'FROM nginx:alpine\nCOPY index.html /usr/share/nginx/html/index.html\n',
+  'components/hmi/Dockerfile': 'FROM node:22-alpine\nWORKDIR /app\nCOPY index.html server.mjs ./\nUSER 1000:1000\nCMD ["node", "server.mjs"]\n',
+  'components/hmi/server.mjs': 'import http from "node:http";import {readFile} from "node:fs/promises";http.createServer(async(q,s)=>{s.setHeader("Content-Type","text/html");s.end(await readFile("/app/index.html"))}).listen(8080,"0.0.0.0");\n',
   'components/hmi/index.html': '<!doctype html><html lang="en"><title>Demo HMI</title><h1>CRUCIBLE packaging example</h1><p>A static demonstration, with no connected PLC or industrial process.</p></html>\n',
   'README.md': '# CRUCIBLE package example\nAn illustrative package for the frontend intake flow.\nThis is not a complete SCADA or PLC sandbox.\nTopology and scenario schemas are provisional.\n'
 };
@@ -307,7 +316,7 @@ function showModal(content) {
 }
 
 function openGuide() {
-  const dialog = showModal(`<div class="modal-heading"><h2>Package guide</h2><button class="icon-button" data-close aria-label="Close guide">${icon('close')}</button></div><p>Choose a ZIP archive or project folder. Keep these files at the package root:</p><ul class="guide-list"><li><strong>Compose manifest</strong><span>compose.yaml or docker-compose.yml</span></li><li><strong>Industrial scenarios</strong><span>topology.yaml and scenario.yaml</span></li><li><strong>Components</strong><span>Source, Dockerfiles and configuration for local builds.</span></li></ul><p>Use test credentials and leave out dependencies and build outputs. Maximum: 100 MB and 3,000 files.</p><div class="context-note">Saving keeps the package on this computer. Staging copies its files to the backend. Runtime provisioning is a separate step that is not connected yet.</div><div class="modal-actions"><button class="secondary-button" data-close>Close guide</button><button class="primary-button" id="save-example">Save example ZIP</button></div>`);
+  const dialog = showModal(`<div class="modal-heading"><h2>Package guide</h2><button class="icon-button" data-close aria-label="Close guide">${icon('close')}</button></div><p>Choose a ZIP archive or project folder. Upload the application files and a Compose manifest. CRUCIBLE supplies the fixed industrial infrastructure:</p><ul class="guide-list"><li><strong>Compose manifest</strong><span>compose.yaml or docker-compose.yml</span></li><li><strong>Connection settings</strong><span>CRUCIBLE provides PLC and SCADA addresses. Optional crucible.json identifies your application service and verification endpoint.</span></li><li><strong>Components</strong><span>Source, Dockerfiles and configuration for local builds.</span></li></ul><p>Use test credentials and leave out dependencies and build outputs. Maximum: 100 MB and 3,000 files.</p><div class="context-note">Saving keeps the package on this computer. Staging copies its files to the backend. Start a staged sandbox to deploy its services under the isolation policy.</div><div class="modal-actions"><button class="secondary-button" data-close>Close guide</button><button class="primary-button" id="save-example">Save example ZIP</button></div>`);
   dialog.querySelector('#save-example').addEventListener('click', async () => saveExamplePackage(await sampleBlob(), 'crucible-example.zip'));
 }
 
@@ -320,10 +329,10 @@ function openSuccess(record) {
 function openApplication(id) {
   const record = records.find(record => record.id === id);if (!record) return;
   const sandbox = linkedSandbox(record);
-  const dialog = showModal(`<div class="modal-heading"><div><h2>${escape(record.name)}</h2><p>${environmentName(record.environment)} · ${readableSize(record.size)}</p></div><button class="icon-button" data-close aria-label="Close application details">${icon('close')}</button></div><div class="detail-meta">${statusPill(sandbox ? 'staged' : 'saved')}<span>Saved ${date(record.createdAt)}</span></div>${fileDetails(record.entries.map(entry => entry.path))}<div id="operation-message" aria-live="polite"></div><div class="modal-actions"><button class="danger-button" id="remove-record">Remove</button><button class="secondary-button" id="export-record">Export package</button><button class="primary-button" id="stage-record" ${staging.has(id) ? 'disabled' : ''}>${staging.has(id) ? 'Staging…' : sandbox ? 'View sandbox' : 'Stage package'}</button></div><div id="delete-confirmation"></div>`);
+  const dialog = showModal(`<div class="modal-heading"><div><h2>${escape(record.name)}</h2><p>${environmentName(record.environment)} · ${readableSize(record.size)}</p></div><button class="icon-button" data-close aria-label="Close application details">${icon('close')}</button></div><div class="detail-meta">${statusPill(sandbox ? 'staged' : 'saved')}<span>Saved ${date(record.createdAt)}</span></div>${fileDetails(record.entries.map(entry => entry.path))}<div id="operation-message" aria-live="polite"></div><div class="modal-actions"><button class="danger-button" id="remove-record">Remove</button><button class="secondary-button" id="export-record">Export package</button><button class="primary-button" id="stage-record" ${staging.has(id) ? 'disabled' : ''}>${staging.has(id) ? 'Staging…' : sandbox?.deploymentMode === 'fixed-industrial' ? 'View sandbox' : 'Stage package'}</button></div><div id="delete-confirmation"></div>`);
   dialog.querySelector('#export-record').addEventListener('click', async () => {try {const result = await window.crucible.applications.export(id);if (!result.cancelled) toast('Application package exported.');} catch (error) {toast(error.message);}});
   dialog.querySelector('#stage-record').addEventListener('click', async event => {
-    if (sandbox) {dialog.close();setView('sandboxes');openSandbox(sandbox.id);return;}
+    if (sandbox?.deploymentMode === 'fixed-industrial') {dialog.close();setView('sandboxes');openSandbox(sandbox.id);return;}
     if (staging.has(id)) return;
     staging.add(id);event.target.disabled = true;event.target.textContent = 'Staging…';
     dialog.querySelector('#remove-record').disabled = true;
@@ -331,7 +340,7 @@ function openApplication(id) {
       const result = await window.crucible.applications.stage(id);
       backendState.staged(result.sandbox);
       dialog.close();setView('sandboxes');openSandbox(result.sandbox.id);
-      toast(result.alreadyStaged ? 'Package already staged. Opened the existing sandbox.' : 'Package staged. Runtime services have not been started.');
+      toast(result.alreadyStaged ? 'Package already staged. Opened the existing sandbox.' : 'Application staged. Start it to deploy the fixed industrial environment.');
     } catch (error) {
       if (dialog.isConnected) {dialog.querySelector('#operation-message').textContent = error.message;event.target.disabled = false;event.target.textContent = 'Stage package';dialog.querySelector('#remove-record').disabled = false;}
     } finally {staging.delete(id);}
@@ -415,198 +424,65 @@ function formatPorts(publishers) {
 }
 
 function renderSandboxModal(dialog, sandbox) {
-  const isRunning = sandbox.runtimeStatus === 'running';
-  const isStarting = sandbox.runtimeStatus === 'provisioning';
-  const runtimeLabel = isRunning ? 'Active & Attack Ready' : isStarting ? 'Starting…' : sandbox.runtimeStatus === 'failed' ? 'Failed' : sandbox.runtimeStatus === 'stopped' ? 'Stopped' : 'Not provisioned';
-
-  dialog.innerHTML = `
-    <div class="modal-heading">
-      <div>
-        <h2>${escape(sandbox.name)}</h2>
-        <p>${environmentName(sandbox.environment)}</p>
-      </div>
-      <button class="icon-button" data-close aria-label="Close sandbox details">${icon('close')}</button>
-    </div>
-    <div class="detail-meta">
-      ${statusPill(sandbox.status, sandbox.runtimeStatus)}
-      <span>Staged ${date(sandbox.stagedAt)}</span>
-      ${sandbox.startedAt ? `<span>Started ${date(sandbox.startedAt)}</span>` : ''}
-    </div>
-
-    <div class="runtime-panel">
-      <div class="runtime-panel-header">
-        <span class="runtime-panel-title">${icon('network')} Testing Sandbox Runtime</span>
-        <span class="status-pill ${isRunning ? 'running' : isStarting ? 'provisioning' : 'stopped'}">
-          <span class="status-dot"></span>${isRunning ? 'Attack Ready' : isStarting ? 'Starting…' : 'Idle'}
-        </span>
-      </div>
-
-      ${isStarting ? `
-        <p>Application containers are currently building and starting in the Docker engine…</p>
-        <div class="runtime-controls">
-          <button class="primary-button" id="start-runtime" disabled>
-            ${icon('box')} Starting containers…
-          </button>
-          <button class="danger-button" id="stop-runtime">
-            ${icon('close')} Stop / Cancel
-          </button>
-          <button class="secondary-button" id="refresh-runtime">
-            ${icon('clock')} Check status
-          </button>
-        </div>
-      ` : isRunning ? `
-        <p>Application is running inside an isolated sandbox container and ready for attack execution.</p>
-        ${(sandbox.containers && sandbox.containers.length) ? `
-          <ul class="container-list">
-            ${sandbox.containers.map(c => `
-              <li class="container-item">
-                <div>
-                  <span class="container-name">${escape(c.service || c.name)}</span>
-                  ${c.publishers ? `<span class="container-ports"> · ${escape(formatPorts(c.publishers))}</span>` : ''}
-                </div>
-                <span class="container-state">${escape(c.state || 'running')}</span>
-              </li>
-            `).join('')}
-          </ul>
-        ` : '<p class="row-meta">Containers active in Docker daemon.</p>'}
-        <div class="runtime-controls">
-          <button class="danger-button" id="stop-runtime">${icon('close')} Stop sandbox</button>
-          <button class="secondary-button" id="refresh-runtime">${icon('clock')} Check status</button>
-        </div>
-      ` : `
-        <p>Run this application in an isolated Docker sandbox to perform vulnerability testing and attack scenarios.</p>
-        ${sandbox.runtimeError ? `<div class="error-message" role="alert">Runtime error: ${escape(sandbox.runtimeError)}</div>` : ''}
-        <div class="runtime-controls">
-          <label class="headless-toggle">
-            <input type="checkbox" id="headless-checkbox" ${sandbox.headless !== false ? 'checked' : ''}>
-            Run headless (background container)
-          </label>
-          <button class="primary-button" id="start-runtime">
-            ${icon('box')} Run in sandbox
-          </button>
-        </div>
-      `}
-      <div id="runtime-error-msg"></div>
-    </div>
-
-    <dl class="sandbox-details">
-      <div><dt>Sandbox ID</dt><dd>${escape(sandbox.id)}</dd></div>
-      <div><dt>Runtime status</dt><dd>${escape(runtimeLabel)}</dd></div>
-      <div><dt>Package files</dt><dd>${sandbox.extractedFilesCount || 0}</dd></div>
-    </dl>
-
-    ${sandbox.duplicateOf ? '<div class="warning-message">This is an older duplicate of sandbox ' + escape(sandbox.duplicateOf.slice(0, 8)) + '. Existing files have been kept.</div>' : ''}
-    ${fileDetails(sandbox.files || [])}
-
-    <div class="context-note">Application sandboxes provide isolated network and process namespaces for security testing.</div>
-
-    <div class="modal-actions">
-      <button class="danger-button" id="remove-sandbox" ${sandbox.status === 'invalid' || isRunning ? 'disabled' : ''}>Remove sandbox</button>
-      <button class="secondary-button" data-close>Close</button>
-    </div>
-    <div id="delete-confirmation"></div>
-  `;
-
-  // Bind close buttons
+  // Background refreshes must not replace a confirmation or an in-flight action.
+  if (dialog.querySelector('#confirm-delete') || dialog.dataset.requestBusy === 'true') return;
+  const labels = {running: 'Healthy', unverified: 'Running · health unverified', degraded: 'Needs attention', unknown: 'Status unavailable', provisioning: 'Starting…', stopping: 'Stopping…', resetting: 'Resetting…', verifying:'Checking connection…', failed: 'Failed', stopped: 'Stopped', not_provisioned: 'Not provisioned'};
+  const busy = ['provisioning','stopping','resetting','removing','verifying','discovering','building_knowledge'].includes(sandbox.runtimeStatus);
+  dialog.innerHTML = `<div class="modal-heading"><div><h2>${escape(sandbox.name)}</h2><p>${environmentName(sandbox.environment)}</p></div><button class="icon-button" data-close aria-label="Close sandbox details">${icon('close')}</button></div>
+    <div class="detail-meta"><strong>${escape(labels[sandbox.runtimeStatus] || 'Status unavailable')}</strong><span>${date(sandbox.startedAt || sandbox.stagedAt)}</span></div>
+    <p>${sandbox.runtimeStatus === 'running' ? ((sandbox.containers || []).some(c=>c.service==='operations') ? 'All required services are healthy. Open the process dashboard to inspect readings and change simulation inputs.' : 'All required services are healthy. Open your application to inspect it.') : sandbox.runtimeStatus === 'degraded' ? 'One or more services need attention. Check their status or view the logs.' : sandbox.runtimeStatus === 'unverified' ? 'Services are running without health checks.' : sandbox.runtimeStatus === 'unknown' ? 'Runtime status could not be confirmed.' : 'Start the sandbox to run its services.'}</p>
+    ${sandbox.runtimeError ? `<p class="error-message" role="alert">${escape(sandbox.runtimeError)}</p>` : ''}
+    <ul class="container-list">${(sandbox.containers || []).filter(c => !c.service?.startsWith('ingress-')).map(c => `<li class="container-item"><span>${escape(c.service === sandbox.application?.service ? 'Your application' : ({plc:'Pipeline PLC',operations:'Operations portal','modbus-conduit':'Modbus link','scada-conduit':'SCADA link'})[c.service] || c.service || c.name)}</span><span>${escape(c.state)} · ${escape(c.health || 'No health check')}</span></li>`).join('')}</ul>
+    <div class="runtime-controls"><button class="primary-button" id="start-runtime" ${busy || ['running','unverified'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Start sandbox</button><button class="secondary-button" id="stop-runtime" ${busy || ['stopped','not_provisioned'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Stop sandbox</button><button class="secondary-button" id="refresh-runtime">Check status</button></div>
+    <div class="runtime-controls">${(sandbox.containers || []).filter(c => c.service?.startsWith('ingress-') && c.state === 'running').map(c => {const name=c.service.replace(/^ingress-(uploaded-)?/, '').replace(/-\d+$/, '');return `<button class="secondary-button" data-endpoint="${escape(c.service)}" ${busy ? 'disabled' : ''}>${escape(name==='operations'?'Open process dashboard':'Open '+name)}</button>`;}).join('')}</div>
+    ${sandbox.deploymentMode === 'fixed-industrial' || sandbox.application ? `<section class="context-note" aria-label="Infrastructure connection"><strong>Fixed industrial environment</strong><p>Your application connects to the simulated controller from the control zone.</p><p id="connection-result">${escape(({application_verified:'Application communication verified',network_verified:'Network path verified. Application integration is not confirmed.',failed:'Infrastructure connection failed.'})[sandbox.connectionVerification?.status] || 'Connection has not been checked for this run.')}</p>${sandbox.connectionVerification?.checkedAt ? `<small>Result from last check · ${date(Date.parse(sandbox.connectionVerification.checkedAt))}</small>` : ''}${sandbox.connectionVerification && sandbox.connectionVerification.status !== 'application_verified' ? `<details><summary>Connection details</summary><p>${escape(sandbox.connectionVerification.error || sandbox.connectionVerification.network?.modbus?.error || sandbox.connectionVerification.network?.scada?.error || sandbox.connectionVerification.application?.error || 'The application did not return matching process readings.')}</p></details>` : ''}<button class="secondary-button" id="verify-infrastructure" ${busy || !sandbox.application || !['running','unverified','degraded'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Verify infrastructure connection</button></section>` : ''}
+    <section class="context-note"><strong>Discovery and topology</strong><p>Inventory assets, inspect network zones and check read-only communication paths.</p><div class="runtime-controls"><button class="primary-button" id="discover-assets" ${busy || !['running','unverified','degraded'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Discover assets</button><button class="secondary-button" id="view-topology">View topology</button></div></section>
+    <section class="context-note"><strong>Security knowledge</strong><p>Match saved discovery facts to reviewed advisories and industrial security context.</p><button class="secondary-button" id="view-knowledge" ${busy?'disabled':''}>Security knowledge</button></section>
+    <details><summary>Maintenance</summary><p>Reset removes the scenario’s saved runtime data and restores its starting configuration. The uploaded package is kept.</p><button class="secondary-button" id="reset-runtime" ${busy ? 'disabled' : ''}>Reset to baseline</button><button class="secondary-button" id="logs-runtime">View logs</button><pre id="runtime-logs" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre></details>
+    ${fileDetails(sandbox.files || [])}<div id="runtime-error-msg" role="status"></div><div class="modal-actions"><button class="danger-button" id="remove-sandbox" ${busy || sandbox.status === 'invalid' ? 'disabled' : ''}>Remove sandbox</button><button class="secondary-button" data-close>Close</button></div><div id="delete-confirmation"></div>`;
   dialog.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
-
-  // Bind Start runtime
-  dialog.querySelector('#start-runtime')?.addEventListener('click', async event => {
-    const headless = dialog.querySelector('#headless-checkbox')?.checked ?? true;
-    sandbox.runtimeStatus = 'provisioning';
-    sandbox.runtimeError = null;
-    sandbox.headless = headless;
-    const inList = sandboxes.find(s => s.id === sandbox.id);
-    if (inList) {
-      inList.runtimeStatus = 'provisioning';
-      inList.headless = headless;
-    }
+  dialog.querySelector('#view-knowledge').addEventListener('click',()=>openKnowledge({sandbox,showModal}));
+  dialog.querySelector('#discover-assets').addEventListener('click',()=>openDiscovery({sandbox,showModal,runImmediately:true}));
+  dialog.querySelector('#view-topology').addEventListener('click',()=>openDiscovery({sandbox,showModal}));
+  dialog.querySelector('#verify-infrastructure')?.addEventListener('click', async event => {
+    dialog.dataset.requestBusy='true';
+    event.target.disabled=true;event.target.textContent='Checking connection…';
+    try {sandbox.connectionVerification=await window.crucible.sandboxes.verify(sandbox.id);delete dialog.dataset.requestBusy;if(dialog.isConnected)renderSandboxModal(dialog,sandbox);}
+    catch(error) {delete dialog.dataset.requestBusy;if(dialog.isConnected){dialog.querySelector('#connection-result').textContent=error.message;event.target.disabled=false;event.target.textContent='Verify infrastructure connection';}}
+  });
+  dialog.querySelectorAll('[data-endpoint]').forEach(button => button.addEventListener('click', async () => {
+    try {await window.crucible.sandboxes.open(sandbox.id, button.dataset.endpoint);}
+    catch(error) {dialog.querySelector('#runtime-error-msg').textContent = error.message;}
+  }));
+  async function lifecycle(action) {
+    if (action === 'reset' && !window.confirm('Reset all runtime data in this sandbox to its baseline?')) return;
+    sandbox.runtimeStatus = action === 'start' ? 'provisioning' : action === 'stop' ? 'stopping' : 'resetting';
     renderSandboxModal(dialog, sandbox);
-    const listElem = document.querySelector('#collection-list');
-    if (listElem && view === 'sandboxes') listElem.innerHTML = listMarkup();
-
-    startProvisioningWatcher(sandbox.id);
-
+    dialog.dataset.requestBusy='true';
     try {
-      const result = await window.crucible.sandboxes.start(sandbox.id, { headless });
-      sandbox.runtimeStatus = 'running';
-      sandbox.containers = result.containers || [];
-      sandbox.startedAt = result.startedAt || Date.now();
-      sandbox.runtimeError = null;
-      if (inList) {
-        inList.runtimeStatus = 'running';
-        inList.containers = sandbox.containers;
-        inList.startedAt = sandbox.startedAt;
-      }
-      toast('Sandbox running and ready for attack execution.');
-      backendState.refresh();
-      if (activeSandboxDialog && activeSandboxId === sandbox.id && activeSandboxDialog.isConnected) {
-        renderSandboxModal(activeSandboxDialog, sandbox);
-      }
-    } catch (err) {
-      sandbox.runtimeStatus = 'failed';
-      sandbox.runtimeError = err.message;
-      if (inList) {
-        inList.runtimeStatus = 'failed';
-        inList.runtimeError = err.message;
-      }
-      toast(`Start failed: ${err.message}`);
-      backendState.refresh();
-      if (activeSandboxDialog && activeSandboxId === sandbox.id && activeSandboxDialog.isConnected) {
-        renderSandboxModal(activeSandboxDialog, sandbox);
-      }
+      const result = await window.crucible.sandboxes[action](sandbox.id);
+      Object.assign(sandbox, result);
+      toast(action === 'reset' ? 'Sandbox restored to baseline.' : action === 'stop' ? 'Sandbox stopped.' : 'Sandbox started. Check its service health.');
+    } catch (error) {
+      sandbox.runtimeError = error.message;
+      sandbox.runtimeStatus = 'unknown';
     }
+    delete dialog.dataset.requestBusy;
+    if (dialog.isConnected) renderSandboxModal(dialog, sandbox);
+    backendState.refresh();
+  }
+  for (const action of ['start','stop','reset']) dialog.querySelector('#' + action + '-runtime').addEventListener('click', () => lifecycle(action));
+  dialog.querySelector('#refresh-runtime').addEventListener('click', async () => {
+    try {Object.assign(sandbox, await window.crucible.sandboxes.runtime(sandbox.id));renderSandboxModal(dialog, sandbox);}
+    catch (error) {dialog.querySelector('#runtime-error-msg').textContent = error.message;}
   });
-
-  // Bind Stop runtime
-  dialog.querySelector('#stop-runtime')?.addEventListener('click', async event => {
-    event.target.disabled = true;
-    event.target.textContent = 'Stopping containers…';
-    sandbox.runtimeStatus = 'stopping';
-    try {
-      await window.crucible.sandboxes.stop(sandbox.id);
-      sandbox.runtimeStatus = 'stopped';
-      sandbox.containers = [];
-      const inList = sandboxes.find(s => s.id === sandbox.id);
-      if (inList) {
-        inList.runtimeStatus = 'stopped';
-        inList.containers = [];
-      }
-      toast('Sandbox stopped.');
-      backendState.refresh();
-      if (dialog.isConnected) {
-        renderSandboxModal(dialog, sandbox);
-      }
-    } catch (err) {
-      toast(`Stop failed: ${err.message}`);
-      if (dialog.isConnected) {
-        event.target.disabled = false;
-        event.target.innerHTML = `${icon('close')} Stop sandbox`;
-      }
-    }
+  dialog.querySelector('#logs-runtime').addEventListener('click', async () => {
+    try {const data = await window.crucible.sandboxes.logs(sandbox.id);dialog.querySelector('#runtime-logs').textContent = data.entries.map(e => e.service + '\n' + e.stdout + e.stderr).join('\n');}
+    catch (error) {dialog.querySelector('#runtime-logs').textContent = error.message;}
   });
-
-  // Bind Refresh runtime
-  dialog.querySelector('#refresh-runtime')?.addEventListener('click', async () => {
-    try {
-      const result = await window.crucible.sandboxes.runtime(sandbox.id);
-      sandbox.runtimeStatus = result.runtimeStatus;
-      sandbox.containers = result.containers || [];
-      renderSandboxModal(dialog, sandbox);
-      toast('Status updated.');
-    } catch (err) {
-      toast(`Refresh failed: ${err.message}`);
-    }
-  });
-
-  // Bind Remove sandbox
-  dialog.querySelector('#remove-sandbox')?.addEventListener('click', () => {
-    confirmRemoval(dialog, sandbox.name, async () => {
-      await window.crucible.sandboxes.remove(sandbox.id);
-      backendState.removed(sandbox.id);
-      toast('Staged sandbox removed. The local application was kept.');
-    }, 'its staged files from the backend');
-  });
+  dialog.querySelector('#remove-sandbox').addEventListener('click', () => confirmRemoval(dialog, sandbox.name, async () => {
+    await window.crucible.sandboxes.remove(sandbox.id);backendState.removed(sandbox.id);toast('Staged sandbox removed. The local application was kept.');
+  }, 'its runtime, saved runtime data and staged files'));
 }
 
 function confirmRemoval(dialog, name, remove, description) {

@@ -1,6 +1,6 @@
 # CRUCIBLE desktop prototype
 
-CRUCIBLE uses an Electron desktop interface, Node.js services and a Docker-based MiniStack environment. The primary project folder is `C:\Users\ZBOOK\Documents\FYP\FYP-Prototype`.
+CRUCIBLE uses an Electron desktop interface, Node.js services and an isolated industrial Docker environment. The primary project folder is `C:\Users\ZBOOK\Documents\FYP\FYP-Prototype`.
 
 ## Start the application
 
@@ -13,9 +13,9 @@ npm --prefix frontend ci
 npm start
 ```
 
-`npm start` builds and starts the backend and MiniStack through Docker Compose, waits for the backend health check, then opens the native CRUCIBLE Electron window. `npm run dev` and `npm run desktop` use the same launcher.
+`npm start` builds and starts the backend through Docker Compose, waits for the backend health check, then opens the native CRUCIBLE Electron window. `npm run dev` and `npm run desktop` use the same launcher.
 
-Electron runs on Windows. Compose runs the Node.js backend on port 5000 and MiniStack on port 4566. There is no browser frontend service or UI server on port 5173.
+Electron runs on Windows. Compose runs the Node.js backend on port 5000. MiniStack is optional under the cloud profile and is not part of the industrial MVP. There is no browser frontend service or UI server on port 5173.
 
 Closing the desktop window leaves the service containers running. Stop them with:
 
@@ -29,7 +29,7 @@ npm run stack:down
 | --- | --- |
 | `npm start` | Start the container services, then open Electron |
 | `npm --prefix frontend start` | Open Electron alone for interface development |
-| `npm run stack:up` | Start only the backend and MiniStack containers |
+| `npm run stack:up` | Start the default backend service |
 | `npm run dev:backend` | Run the Node.js backend locally with nodemon |
 | `npm run stack:down` | Stop and remove the project service containers |
 
@@ -41,7 +41,7 @@ The desktop interface accepts a ZIP archive or a project folder through native f
 
 Applications and Sandboxes are separate views. The application library supports search, environment filters, duplicate-name warnings and content-based duplicate prevention. Saving retains a package locally; the explicit **Stage package** action transfers it to the backend through multipart HTTP. The sandbox view lists existing backend records, supports search, refresh, status filtering and confirmed removal, and marks older duplicate records.
 
-The backend extracts validated packages into `sandboxes/<id>` and records them as **staged**. It does not run Compose, start application containers or create MiniStack resources. Staged records must not be interpreted as running sandboxes. The planned provisioning worker and Python FastAPI planner remain future work.
+The backend first stages packages, then starts them through a restricted Compose policy. All required services and health checks determine runtime status. The FUXA demo uses exactly one uploaded SCADA application, a SCASS Modbus PLC and a process dashboard, across seven services. Start, stop, reset, log retrieval and ownership-checked runtime deletion are available. The Python FastAPI planner remains future work.
 
 Backend and MiniStack ports are bound to loopback for local desktop use. The backend rejects browser-origin requests, but this prototype does not implement authentication; keep its API local. Existing uploaded packages and staged directories are preserved. New duplicate staging requests return the existing sandbox instead of extracting another copy.
 
@@ -62,3 +62,23 @@ See [the implementation review](docs/approach-review.md) for the current archite
 See [the backend code guide](docs/backend-code-guide.md) for the MVC structure,
 request examples and how the Electron connection differs from a browser client.
 Nodemon watches backend source only; staging and deletion do not restart the API.
+
+## Industrial Phase 1
+
+New application uploads now receive the fixed industrial infrastructure automatically.
+Users supply an application Compose file and compatible image/source; topology and
+scenario files are provided by CRUCIBLE. See [the upload workflow](docs/upload-into-fixed-environment.md)
+and [the current FYP-1 checklist](docs/fyp1-current-checklist.md). Try the
+`samples/pipeline-monitor` or `samples/uploaded-fuxa` folder through Add application.
+
+See [Phase 1 implementation](docs/phase1-implementation.md) for the selected software, SCASS integration, isolation boundary, packaging recipes and run instructions. Run `npm run industrial:build` before starting the maintained pipeline scenario. Use `npm run test:phase1` for the live industrial acceptance test and recorded evidence.
+
+The FUXA process dashboard includes pressure/pump simulation inputs, confirmed controller readback, stale-data indicators and a clear uploaded-FUXA source label. See [the FYP-1 demonstration guide](docs/fyp1-demonstration.md).
+
+## Phase 2 discovery foundation
+
+Start an environment and choose **Discover assets** in its sandbox details. Review the topology, actual network inventory, read-only endpoint checks and configured device connections, then export JSON. **View topology** reopens saved evidence and flags it outdated when appropriate. See [Phase 2 implementation](docs/phase2-implementation.md) and [current checklist](docs/phase2-checklist.md). Run `npm run test:phase2` for the native end-to-end acceptance workflow. This milestone does not include AI attack planning or full product/version fingerprinting.
+
+## Security knowledge
+
+After discovering the environment, open **Security knowledge** in sandbox details and choose **Build security context**. The reviewed local catalog matches software versions, protocols and recorded industrial links, retains unknown prerequisites, and exports JSON for later phases. It does not plan or execute attacks. See [the guide](docs/security-knowledge.md) and [completion checklist](docs/security-knowledge-checklist.md).

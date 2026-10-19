@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-24T20:28:49.009Z",
+  "checks": [
+    {
+      "name": "Built-in SCASS scenario stages through the API",
+      "passed": true
+    },
+    {
+      "name": "Required services start and become healthy through the API",
+      "passed": true
+    },
+    {
+      "name": "FUXA reads actual Modbus pressure and flow",
+      "passed": true
+    },
+    {
+      "name": "Electron scenario controls open an isolated native SCADA viewer",
+      "passed": true
+    },
+    {
+      "name": "Modbus read/write function codes work",
+      "passed": true
+    },
+    {
+      "name": "Modbus traffic can be captured and stored outside the sandbox",
+      "passed": true
+    },
+    {
+      "name": "High pressure closes the valve and updates FUXA",
+      "passed": true
+    },
+    {
+      "name": "Operations can reach SCADA",
+      "passed": true
+    },
+    {
+      "name": "An unsupported Modbus function returns an exception",
+      "passed": true
+    },
+    {
+      "name": "Out-of-range Modbus registers return an address exception",
+      "passed": true
+    },
+    {
+      "name": "Level 3 direct access to the Level 1 PLC is blocked",
+      "passed": true
+    },
+    {
+      "name": "Unauthorized access to a controlled host-side service is blocked",
+      "passed": true
+    },
+    {
+      "name": "Containers have no Docker socket, host mounts or elevated privileges",
+      "passed": true
+    },
+    {
+      "name": "Stopping a required PLC is reported as degraded",
+      "passed": true
+    },
+    {
+      "name": "SCADA failure is detected and can recover",
+      "passed": true
+    },
+    {
+      "name": "A missing PLC network connection is detected and recovers",
+      "passed": true
+    },
+    {
+      "name": "Logs are retrievable and persisted outside disposable containers",
+      "passed": true
+    },
+    {
+      "name": "Reset restores initial process values and recreates the environment",
+      "passed": true
+    },
+    {
+      "name": "Stop and redeploy reproduce the same starting process",
+      "passed": true
+    },
+    {
+      "name": "Deletion stops and removes the owned runtime before package files",
+      "passed": true
+    },
+    {
+      "name": "A Node application without a Dockerfile can be packaged and run independently",
+      "passed": true
+    },
+    {
+      "name": "An application startup failure is reported and can be cleaned up",
+      "passed": true
+    }
+  ],
+  "temporary": "C:\\Users\\ZBOOK\\Documents\\FYP\\FYP Testing\\phase1-work\\project\\.phase1-audit-IMnEA1",
+  "sandboxId": "76a661e6-91f4-4ca3-ac7f-812293cf96b2",
+  "initialProcess": {
+    "pressure": 5000,
+    "flow": 600,
+    "scan": 19,
+    "valve": 1
+  },
+  "fuxaURL": "http://127.0.0.1:32806",
+  "packetCapture": "modbus.pcap",
+  "reset": {
+    "pressure_kpa": 5000,
+    "flow_m3h": 600,
+    "trip_kpa": 8000,
+    "scan": 19,
+    "pump": true,
+    "valve": true,
+    "alarm": false
+  }
+}

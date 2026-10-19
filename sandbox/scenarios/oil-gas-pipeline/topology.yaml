@@ -1,0 +1,17 @@
+schema_version: 1
+name: CRUCIBLE pipeline
+zones:
+  field: {purdue_level: 1, assets: [plc]}
+  control: {purdue_level: 2, assets: [uploaded-application]}
+  operations: {purdue_level: 3, assets: [operations]}
+allowed:
+  - {source: uploaded-application, destination: modbus-conduit, protocol: modbus-tcp, port: 502}
+  - {source: modbus-conduit, destination: plc, protocol: modbus-tcp, port: 502}
+  - {source: operations, destination: scada-conduit, protocol: http, port: 8080}
+  - {source: scada-conduit, destination: uploaded-application, protocol: http, port: 1881}
+prohibited:
+  - {source: operations, destination: plc}
+  - {source: any, destination: external-networks}
+
+# Default FUXA demo topology. Other selected application service names are resolved
+# by the assembler; the generated Compose manifest enforces actual membership.

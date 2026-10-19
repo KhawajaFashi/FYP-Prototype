@@ -46,6 +46,7 @@ if (typeof window !== 'undefined' && !window.crucible) {
   window.crucible = {
     desktop: true,
     isWebBrowser: true,
+    scenarios: {async stageIndustrial(){const response=await fetch(BACKEND_URL+'/api/scenarios/oil-gas-pipeline/stage',{method:'POST'});const result=await response.json();if(!response.ok)throw new Error(result.error);return result;}},
 
     applications: {
       async list() {
@@ -136,6 +137,10 @@ if (typeof window !== 'undefined' && !window.crucible) {
     },
 
     sandboxes: {
+      async verify(id){const r=await fetch(BACKEND_URL+'/api/sandboxes/'+encodeURIComponent(id)+'/verify',{method:'POST'});const d=await r.json();if(!r.ok)throw new Error(d.error);return d;},
+      async reset(id){const r=await fetch(BACKEND_URL+'/api/sandboxes/'+encodeURIComponent(id)+'/reset',{method:'POST'});const d=await r.json();if(!r.ok)throw new Error(d.error);return d;},
+      async logs(id){const r=await fetch(BACKEND_URL+'/api/sandboxes/'+encodeURIComponent(id)+'/logs');const d=await r.json();if(!r.ok)throw new Error(d.error);return d;},
+      async open(id,service){const r=await fetch(BACKEND_URL+'/api/sandboxes/'+encodeURIComponent(id)+'/runtime');const d=await r.json();const c=d.containers?.find(c=>c.service===service&&service.startsWith('ingress-'));const p=Object.values(c?.publishers||{}).flat().find(p=>p?.HostIp==='127.0.0.1');if(!p)throw new Error('No local endpoint available.');window.open('http://127.0.0.1:'+Number(p.HostPort),'_blank','noopener');},
       async list() {
         const response = await fetch(`${BACKEND_URL}/api/sandboxes`);
         if (!response.ok) {

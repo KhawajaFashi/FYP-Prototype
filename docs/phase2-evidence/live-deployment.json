@@ -1,0 +1,161 @@
+{
+  "at": "2026-11-26T05:33:13.906Z",
+  "sandboxId": "7a0860df-e293-4bca-ad0e-b86d361489d7",
+  "name": "Uploaded FUXA - fixed environment",
+  "runId": "bd029e69-9b64-4569-a29f-8692575b894f",
+  "status": "complete",
+  "summary": {
+    "assets": 7,
+    "industrialAssets": 5,
+    "running": 7,
+    "zones": 3,
+    "confirmedEndpoints": 9,
+    "testedPaths": 98,
+    "reachablePaths": 11,
+    "observedConnections": 4
+  },
+  "links": [
+    {
+      "id": "scada-conduit>uploaded-application:1881",
+      "source": "scada-conduit",
+      "target": "uploaded-application",
+      "port": 1881,
+      "protocol": "HTTP",
+      "evidence": [
+        {
+          "kind": "configuration",
+          "detail": "Managed gateway configuration"
+        },
+        {
+          "kind": "probe",
+          "origin": "scada-conduit",
+          "checkedAt": "2026-11-26T05:32:52.244Z",
+          "detail": "HTTP response"
+        },
+        {
+          "kind": "connection",
+          "origin": "scada-conduit",
+          "checkedAt": "2026-11-26T05:32:52.23Z",
+          "detail": "Established TCP socket observed before probing"
+        }
+      ],
+      "industrialPath": true,
+      "status": "observed_connection"
+    },
+    {
+      "id": "modbus-conduit>plc:502",
+      "source": "modbus-conduit",
+      "target": "plc",
+      "port": 502,
+      "protocol": "Modbus/TCP",
+      "evidence": [
+        {
+          "kind": "configuration",
+          "detail": "Managed gateway configuration"
+        },
+        {
+          "kind": "probe",
+          "origin": "modbus-conduit",
+          "checkedAt": "2026-11-26T05:32:50.87Z",
+          "detail": "Holding-register read response"
+        },
+        {
+          "kind": "connection",
+          "origin": "modbus-conduit",
+          "checkedAt": "2026-11-26T05:32:50.857Z",
+          "detail": "Established TCP socket observed before probing"
+        }
+      ],
+      "industrialPath": true,
+      "status": "observed_connection"
+    },
+    {
+      "id": "uploaded-application>modbus-conduit:502",
+      "source": "uploaded-application",
+      "target": "modbus-conduit",
+      "port": 502,
+      "protocol": "ModbusTCP",
+      "evidence": [
+        {
+          "kind": "probe",
+          "origin": "uploaded-application",
+          "checkedAt": "2026-11-26T05:32:46.096Z",
+          "detail": "Holding-register read response"
+        },
+        {
+          "kind": "configuration",
+          "detail": "Application device configuration"
+        },
+        {
+          "kind": "connection",
+          "origin": "uploaded-application",
+          "checkedAt": "2026-11-26T05:32:46.003Z",
+          "detail": "Established TCP socket observed before probing"
+        }
+      ],
+      "industrialPath": true,
+      "status": "observed_connection"
+    },
+    {
+      "id": "uploaded-application>scada-conduit:8080",
+      "source": "uploaded-application",
+      "target": "scada-conduit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "evidence": [
+        {
+          "kind": "probe",
+          "origin": "uploaded-application",
+          "checkedAt": "2026-11-26T05:32:46.103Z",
+          "detail": "HTTP response"
+        }
+      ],
+      "industrialPath": false,
+      "status": "probe_confirmed"
+    },
+    {
+      "id": "plc>modbus-conduit:502",
+      "source": "plc",
+      "target": "modbus-conduit",
+      "port": 502,
+      "protocol": "Modbus/TCP",
+      "evidence": [
+        {
+          "kind": "probe",
+          "origin": "plc",
+          "checkedAt": "2026-11-26T05:32:47.9Z",
+          "detail": "Holding-register read response"
+        }
+      ],
+      "industrialPath": false,
+      "status": "probe_confirmed"
+    },
+    {
+      "id": "operations>scada-conduit:8080",
+      "source": "operations",
+      "target": "scada-conduit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "evidence": [
+        {
+          "kind": "probe",
+          "origin": "operations",
+          "checkedAt": "2026-11-26T05:32:49.386Z",
+          "detail": "HTTP response"
+        },
+        {
+          "kind": "connection",
+          "origin": "operations",
+          "checkedAt": "2026-11-26T05:32:49.275Z",
+          "detail": "Established TCP socket observed before probing"
+        }
+      ],
+      "industrialPath": true,
+      "status": "observed_connection"
+    }
+  ],
+  "readonly": true,
+  "nativeViewVerified": true,
+  "nativeExportVerified": true,
+  "backendRestartPersistenceVerified": true
+}

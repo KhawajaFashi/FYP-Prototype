@@ -1,0 +1,5 @@
+{
+  "applicationService": "application",
+  "applicationPort": 1881,
+  "verificationAdapter": "fuxa"
+}

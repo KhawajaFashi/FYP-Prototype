@@ -1,0 +1,754 @@
+{
+  "at": "2026-11-26T07:06:13.819Z",
+  "checks": [
+    {
+      "name": "Fresh Phase 2 setup exists before security knowledge is built",
+      "passed": true
+    },
+    {
+      "name": "Knowledge links to the saved assets/topology and excludes the two older FUXA advisories",
+      "passed": true
+    },
+    {
+      "name": "Protocol and technique context retain unknown write/access prerequisites and valid citations",
+      "passed": true
+    },
+    {
+      "name": "Native Electron displays and builds sourced security context",
+      "passed": true
+    },
+    {
+      "name": "Native JSON export preserves evidence and phase boundaries",
+      "passed": true
+    },
+    {
+      "name": "A fresh evidence-store instance reads saved context/history without changing Phase 2",
+      "passed": true
+    },
+    {
+      "name": "Knowledge matching leaves process values and all seven deployed services unchanged",
+      "passed": true
+    }
+  ],
+  "note": "Uses the running prepared FUXA demo. Refreshes Phase 2 separately, then builds knowledge without planning or execution.",
+  "sandboxId": "7a0860df-e293-4bca-ad0e-b86d361489d7",
+  "discoveryRunId": "18b05700-236b-4aaf-9872-e14c3e7961db",
+  "processUnchanged": true,
+  "report": {
+    "runId": "02604515-fbe1-4ef0-90eb-5ebc86ff1736",
+    "discovery": {
+      "runId": "18b05700-236b-4aaf-9872-e14c3e7961db",
+      "capturedAt": "2026-11-26T07:06:20.547Z",
+      "inventoryFingerprint": "333030d5b56622cb98c663049c6439a2b0c0620e82880e85474a59a7d1816df1",
+      "status": "complete",
+      "isStale": false,
+      "staleReason": null
+    },
+    "catalog": {
+      "revision": "2026.11.26.1",
+      "hash": "c36bc59cbd1a6acf01e898a2c9c6b3650cb47fb80c175c96663a63ce8f384d49",
+      "reviewedAt": "2026-11-26",
+      "reviewAfterDays": 90
+    },
+    "summary": {
+      "records": 5,
+      "assets": 7,
+      "matches": 10,
+      "conditions_verified": 2,
+      "potentially_relevant": 6,
+      "not_applicable": 2,
+      "insufficient_information": 0,
+      "confirmedVulnerabilities": 0
+    },
+    "boundaries": {
+      "aiPlanning": false,
+      "attackExecution": false,
+      "networkProbing": false,
+      "arbitraryTargets": false,
+      "exhaustiveVulnerabilityCoverage": false
+    },
+    "results": [
+      {
+        "id": "5eba524920bddd4067ca17cb",
+        "recordId": "FUXA-SCHEDULER-25939",
+        "assetId": "uploaded-application",
+        "linkId": null,
+        "type": "advisory",
+        "title": "FUXA scheduler authorization advisory",
+        "identifiers": [
+          "GHSA-c869-jx4c-q5fc",
+          "CVE-2026-25939"
+        ],
+        "summary": "The vendor reports missing authorization for scheduler changes in FUXA 1.2.8 through 1.2.10, fixed in 1.2.11.",
+        "applicability": {
+          "kind": "product",
+          "names": [
+            "FUXA",
+            "fuxa-server"
+          ],
+          "softwareKind": "application",
+          "affected": {
+            "minInclusive": "1.2.8",
+            "maxExclusive": "1.2.11"
+          }
+        },
+        "status": "not_applicable",
+        "conditions": [
+          {
+            "id": "product_identity",
+            "label": "Installed product identity",
+            "status": "supported",
+            "evidence": [
+              {
+                "name": "FUXA",
+                "packageName": "fuxa-server",
+                "version": "1.3.6-3032",
+                "kind": "application",
+                "source": "installed_package_metadata",
+                "confidence": "reported",
+                "evidence": "/usr/src/app/FUXA/server/package.json"
+              }
+            ]
+          },
+          {
+            "id": "affected_version",
+            "label": "Vendor affected-version condition",
+            "status": "not_supported",
+            "evidence": [
+              {
+                "name": "FUXA",
+                "packageName": "fuxa-server",
+                "version": "1.3.6-3032",
+                "kind": "application",
+                "source": "installed_package_metadata",
+                "confidence": "reported",
+                "evidence": "/usr/src/app/FUXA/server/package.json"
+              }
+            ]
+          }
+        ],
+        "reasons": [
+          "The recorded installed version is outside this advisory's affected range. This does not establish that the application is free of other issues."
+        ],
+        "possibleConsequence": "Unauthorized scheduled actions could affect configured devices.",
+        "verification": "Review the installed version and vendor advisory; later testing must separately establish access and authorization behavior.",
+        "sourceIds": [
+          "fuxa-scheduler"
+        ],
+        "vulnerabilityConfirmed": false,
+        "assessment": "context_only",
+        "inputQualification": "recorded_current"
+      },
+      {
+        "id": "67f39696cdca5c30b57efd57",
+        "recordId": "FUXA-SCRIPT-TEST-MODE",
+        "assetId": "uploaded-application",
+        "linkId": null,
+        "type": "advisory",
+        "title": "FUXA script test-mode advisory",
+        "identifiers": [
+          "GHSA-rg3m-cfq7-g6h6"
+        ],
+        "summary": "The vendor identifies a script test-mode authorization issue in FUXA 1.3.0, fixed in 1.3.1 and later.",
+        "applicability": {
+          "kind": "product",
+          "names": [
+            "FUXA",
+            "fuxa-server"
+          ],
+          "softwareKind": "application",
+          "affected": {
+            "equal": "1.3.0"
+          }
+        },
+        "status": "not_applicable",
+        "conditions": [
+          {
+            "id": "product_identity",
+            "label": "Installed product identity",
+            "status": "supported",
+            "evidence": [
+              {
+                "name": "FUXA",
+                "packageName": "fuxa-server",
+                "version": "1.3.6-3032",
+                "kind": "application",
+                "source": "installed_package_metadata",
+                "confidence": "reported",
+                "evidence": "/usr/src/app/FUXA/server/package.json"
+              }
+            ]
+          },
+          {
+            "id": "affected_version",
+            "label": "Vendor affected-version condition",
+            "status": "not_supported",
+            "evidence": [
+              {
+                "name": "FUXA",
+                "packageName": "fuxa-server",
+                "version": "1.3.6-3032",
+                "kind": "application",
+                "source": "installed_package_metadata",
+                "confidence": "reported",
+                "evidence": "/usr/src/app/FUXA/server/package.json"
+              }
+            ]
+          }
+        ],
+        "reasons": [
+          "The recorded installed version is outside this advisory's affected range. This does not establish that the application is free of other issues."
+        ],
+        "possibleConsequence": "An affected configuration could permit unauthorized server-side code execution.",
+        "verification": "Review the vendor's version and configuration prerequisites; this phase does not call script-execution endpoints.",
+        "sourceIds": [
+          "fuxa-script"
+        ],
+        "vulnerabilityConfirmed": false,
+        "assessment": "context_only",
+        "inputQualification": "recorded_current"
+      },
+      {
+        "id": "aa59ebd5a471de8e83a93f43",
+        "recordId": "MODBUS-PROTOCOL-CONTEXT",
+        "assetId": "modbus-conduit",
+        "linkId": null,
+        "type": "protocol_context",
+        "title": "Modbus protocol and protection context",
+        "identifiers": [],
+        "summary": "Modbus specifications define function codes. Modbus Security adds TLS and certificate-based authentication as a separate protocol profile.",
+        "applicability": {
+          "kind": "protocol",
+          "protocol": "Modbus/TCP",
+          "candidatePort": 502
+        },
+        "status": "conditions_verified",
+        "conditions": [
+          {
+            "id": "protocol_response",
+            "label": "Actual Modbus protocol response",
+            "status": "supported",
+            "evidence": [
+              {
+                "endpointId": "172.28.0.1:502",
+                "address": "172.28.0.1",
+                "port": 502,
+                "protocol": "Modbus/TCP",
+                "functionCode": 3,
+                "exceptionCode": null,
+                "evidence": "Holding-register read response"
+              },
+              {
+                "endpointId": "172.26.0.2:502",
+                "address": "172.26.0.2",
+                "port": 502,
+                "protocol": "Modbus/TCP",
+                "functionCode": 3,
+                "exceptionCode": null,
+                "evidence": "Holding-register read response"
+              }
+            ]
+          }
+        ],
+        "reasons": [
+          "Modbus was identified by a protocol response. A register read or exception does not establish write support or unauthorized access."
+        ],
+        "possibleConsequence": "Protocol capability and access protection need separate assessment; identifying Modbus does not establish write permission or an authentication weakness.",
+        "verification": "Retain the observed read-only function evidence; do not infer all supported functions, TLS coverage or access controls from an open port.",
+        "sourceIds": [
+          "modbus-spec"
+        ],
+        "vulnerabilityConfirmed": false,
+        "assessment": "context_only",
+        "inputQualification": "recorded_current"
+      },
+      {
+        "id": "6f93be16e5465ee4208a65e7",
+        "recordId": "MODBUS-PROTOCOL-CONTEXT",
+        "assetId": "plc",
+        "linkId": null,
+        "type": "protocol_context",
+        "title": "Modbus protocol and protection context",
+        "identifiers": [],
+        "summary": "Modbus specifications define function codes. Modbus Security adds TLS and certificate-based authentication as a separate protocol profile.",
+        "applicability": {
+          "kind": "protocol",
+          "protocol": "Modbus/TCP",
+          "candidatePort": 502
+        },
+        "status": "conditions_verified",
+        "conditions": [
+          {
+            "id": "protocol_response",
+            "label": "Actual Modbus protocol response",
+            "status": "supported",
+            "evidence": [
+              {
+                "endpointId": "172.26.0.1:502",
+                "address": "172.26.0.1",
+                "port": 502,
+                "protocol": "Modbus/TCP",
+                "functionCode": 3,
+                "exceptionCode": null,
+                "evidence": "Holding-register read response"
+              }
+            ]
+          }
+        ],
+        "reasons": [
+          "Modbus was identified by a protocol response. A register read or exception does not establish write support or unauthorized access."
+        ],
+        "possibleConsequence": "Protocol capability and access protection need separate assessment; identifying Modbus does not establish write permission or an authentication weakness.",
+        "verification": "Retain the observed read-only function evidence; do not infer all supported functions, TLS coverage or access controls from an open port.",
+        "sourceIds": [
+          "modbus-spec"
+        ],
+        "vulnerabilityConfirmed": false,
+        "assessment": "context_only",
+        "inputQualification": "recorded_current"
+      },
+      {
+        "id": "e6d585f1fad996753412931a",
+        "recordId": "ICS-MODIFY-PARAMETER",
+        "assetId": "modbus-conduit",
+        "linkId": null,
+        "type": "technique_context",
+        "title": "Parameter modification context",
+        "identifiers": [
+          "T0836"
+        ],
+        "summary": "Parameter modification can alter control behavior. A Modbus read alone does not show whether unauthorized writes are possible.",
+        "applicability": {
+          "kind": "protocol",
+          "protocol": "Modbus/TCP",
+          "candidatePort": 502
+        },
+        "status": "potentially_relevant",
+        "conditions": [
+          {
+            "id": "protocol_response",
+            "label": "Actual Modbus protocol response",
+            "status": "supported",
+            "evidence": [
+              {
+                "endpointId": "172.28.0.1:502",
+                "address": "172.28.0.1",
+                "port": 502,
+                "protocol": "Modbus/TCP",
+                "functionCode": 3,
+                "exceptionCode": null,
+                "evidence": "Holding-register read response"
+              },
+              {
+                "endpointId": "172.26.0.2:502",
+                "address": "172.26.0.2",
+                "port": 502,
+                "protocol": "Modbus/TCP",
+                "functionCode": 3,
+                "exceptionCode": null,
+                "evidence": "Holding-register read response"
+              }
+            ]
+          },
+          {
+            "id": "write_support",
+            "label": "The endpoint supports the relevant write operation",
+            "status": "unknown",
+            "evidence": []
+          },
+          {
+            "id": "write_authorization",
+            "label": "An unauthorized actor can perform that write",
+            "status": "unknown",
+            "evidence": []
+          },
+          {
+            "id": "attacker_access",
+            "label": "Attacker access from a defined starting position",
+            "status": "unknown",
+            "evidence": []
+          }
+        ],
+        "reasons": [
+          "Modbus was identified by a protocol response. A register read or exception does not establish write support or unauthorized access."
+        ],
+        "possibleConsequence": "Unwanted changes could affect simulated process values; physical consequences are not predicted by this lab.",
+        "verification": "Later controlled testing must establish write support, permissions and process effect; this matcher sends no control requests.",
+        "sourceIds": [
+          "attack-parameter"
+        ],
+        "vulnerabilityConfirmed": false,
+        "assessment": "context_only",
+        "inputQualification": "recorded_current"
+      },
+      {
+        "id": "dd97f08eb2afe9fadc31812d",
+        "recordId": "ICS-MODIFY-PARAMETER",
+        "assetId": "plc",
+        "linkId": null,
+        "type": "technique_context",
+        "title": "Parameter modification context",
+        "identifiers": [
+          "T0836"
+        ],
+        "summary": "Parameter modification can alter control behavior. A Modbus read alone does not show whether unauthorized writes are possible.",
+        "applicability": {
+          "kind": "protocol",
+          "protocol": "Modbus/TCP",
+          "candidatePort": 502
+        },
+        "status": "potentially_relevant",
+        "conditions": [
+          {
+            "id": "protocol_response",
+            "label": "Actual Modbus protocol response",
+            "status": "supported",
+            "evidence": [
+              {
+                "endpointId": "172.26.0.1:502",
+                "address": "172.26.0.1",
+                "port": 502,
+                "protocol": "Modbus/TCP",
+                "functionCode": 3,
+                "exceptionCode": null,
+                "evidence": "Holding-register read response"
+              }
+            ]
+          },
+          {
+            "id": "write_support",
+            "label": "The endpoint supports the relevant write operation",
+            "status": "unknown",
+            "evidence": []
+          },
+          {
+            "id": "write_authorization",
+            "label": "An unauthorized actor can perform that write",
+            "status": "unknown",
+            "evidence": []
+          },
+          {
+            "id": "attacker_access",
+            "label": "Attacker access from a defined starting position",
+            "status": "unknown",
+            "evidence": []
+          }
+        ],
+        "reasons": [
+          "Modbus was identified by a protocol response. A register read or exception does not establish write support or unauthorized access."
+        ],
+        "possibleConsequence": "Unwanted changes could affect simulated process values; physical consequences are not predicted by this lab.",
+        "verification": "Later controlled testing must establish write support, permissions and process effect; this matcher sends no control requests.",
+        "sourceIds": [
+          "attack-parameter"
+        ],
+        "vulnerabilityConfirmed": false,
+        "assessment": "context_only",
+        "inputQualification": "recorded_current"
+      },
+      {
+        "id": "20a56ea8d4e8b286fb604a32",
+        "recordId": "ICS-COMMUNICATION-DEPENDENCY",
+        "assetId": "uploaded-application",
+        "linkId": "scada-conduit>uploaded-application:1881",
+        "type": "technique_context",
+        "title": "Industrial communication dependency",
+        "identifiers": [
+          "T1695"
+        ],
+        "summary": "Disrupted communication can prevent command or reporting messages from reaching their destinations.",
+        "applicability": {
+          "kind": "industrial_link"
+        },
+        "status": "potentially_relevant",
+        "conditions": [
+          {
+            "id": "industrial_link",
+            "label": "Recorded industrial communication link",
+            "status": "supported",
+            "evidence": [
+              {
+                "linkId": "scada-conduit>uploaded-application:1881",
+                "source": "scada-conduit",
+                "target": "uploaded-application",
+                "port": 1881,
+                "protocol": "HTTP",
+                "evidence": [
+                  {
+                    "kind": "configuration",
+                    "detail": "Managed gateway configuration"
+                  },
+                  {
+                    "kind": "probe",
+                    "origin": "scada-conduit",
+                    "checkedAt": "2026-11-26T07:06:18.470Z",
+                    "detail": "HTTP response"
+                  },
+                  {
+                    "kind": "connection",
+                    "origin": "scada-conduit",
+                    "checkedAt": "2026-11-26T07:06:18.465Z",
+                    "detail": "Established TCP socket observed before probing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "interruption_capability",
+            "label": "An actor has the access and capability required to interrupt this communication",
+            "status": "unknown",
+            "evidence": []
+          }
+        ],
+        "reasons": [
+          "Recorded link evidence makes communication-loss context relevant; interruption capability and its effects are not established."
+        ],
+        "possibleConsequence": "Loss of this link could interrupt the simulated application's readings or control communication; the exact effect is unverified.",
+        "verification": "Retain the recorded link evidence. Failure effects require separate controlled testing, not an assumption that reachability implies compromise.",
+        "sourceIds": [
+          "attack-communications"
+        ],
+        "vulnerabilityConfirmed": false,
+        "assessment": "context_only",
+        "inputQualification": "recorded_current"
+      },
+      {
+        "id": "e169543dbc94fa102621fa6a",
+        "recordId": "ICS-COMMUNICATION-DEPENDENCY",
+        "assetId": "plc",
+        "linkId": "modbus-conduit>plc:502",
+        "type": "technique_context",
+        "title": "Industrial communication dependency",
+        "identifiers": [
+          "T1695"
+        ],
+        "summary": "Disrupted communication can prevent command or reporting messages from reaching their destinations.",
+        "applicability": {
+          "kind": "industrial_link"
+        },
+        "status": "potentially_relevant",
+        "conditions": [
+          {
+            "id": "industrial_link",
+            "label": "Recorded industrial communication link",
+            "status": "supported",
+            "evidence": [
+              {
+                "linkId": "modbus-conduit>plc:502",
+                "source": "modbus-conduit",
+                "target": "plc",
+                "port": 502,
+                "protocol": "Modbus/TCP",
+                "evidence": [
+                  {
+                    "kind": "configuration",
+                    "detail": "Managed gateway configuration"
+                  },
+                  {
+                    "kind": "probe",
+                    "origin": "modbus-conduit",
+                    "checkedAt": "2026-11-26T07:06:17.776Z",
+                    "detail": "Holding-register read response"
+                  },
+                  {
+                    "kind": "connection",
+                    "origin": "modbus-conduit",
+                    "checkedAt": "2026-11-26T07:06:17.765Z",
+                    "detail": "Established TCP socket observed before probing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "interruption_capability",
+            "label": "An actor has the access and capability required to interrupt this communication",
+            "status": "unknown",
+            "evidence": []
+          }
+        ],
+        "reasons": [
+          "Recorded link evidence makes communication-loss context relevant; interruption capability and its effects are not established."
+        ],
+        "possibleConsequence": "Loss of this link could interrupt the simulated application's readings or control communication; the exact effect is unverified.",
+        "verification": "Retain the recorded link evidence. Failure effects require separate controlled testing, not an assumption that reachability implies compromise.",
+        "sourceIds": [
+          "attack-communications"
+        ],
+        "vulnerabilityConfirmed": false,
+        "assessment": "context_only",
+        "inputQualification": "recorded_current"
+      },
+      {
+        "id": "d0cc6b7f5b2a64566cb4ec0b",
+        "recordId": "ICS-COMMUNICATION-DEPENDENCY",
+        "assetId": "modbus-conduit",
+        "linkId": "uploaded-application>modbus-conduit:502",
+        "type": "technique_context",
+        "title": "Industrial communication dependency",
+        "identifiers": [
+          "T1695"
+        ],
+        "summary": "Disrupted communication can prevent command or reporting messages from reaching their destinations.",
+        "applicability": {
+          "kind": "industrial_link"
+        },
+        "status": "potentially_relevant",
+        "conditions": [
+          {
+            "id": "industrial_link",
+            "label": "Recorded industrial communication link",
+            "status": "supported",
+            "evidence": [
+              {
+                "linkId": "uploaded-application>modbus-conduit:502",
+                "source": "uploaded-application",
+                "target": "modbus-conduit",
+                "port": 502,
+                "protocol": "ModbusTCP",
+                "evidence": [
+                  {
+                    "kind": "probe",
+                    "origin": "uploaded-application",
+                    "checkedAt": "2026-11-26T07:06:15.646Z",
+                    "detail": "Holding-register read response"
+                  },
+                  {
+                    "kind": "configuration",
+                    "detail": "Application device configuration"
+                  },
+                  {
+                    "kind": "connection",
+                    "origin": "uploaded-application",
+                    "checkedAt": "2026-11-26T07:06:15.568Z",
+                    "detail": "Established TCP socket observed before probing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "interruption_capability",
+            "label": "An actor has the access and capability required to interrupt this communication",
+            "status": "unknown",
+            "evidence": []
+          }
+        ],
+        "reasons": [
+          "Recorded link evidence makes communication-loss context relevant; interruption capability and its effects are not established."
+        ],
+        "possibleConsequence": "Loss of this link could interrupt the simulated application's readings or control communication; the exact effect is unverified.",
+        "verification": "Retain the recorded link evidence. Failure effects require separate controlled testing, not an assumption that reachability implies compromise.",
+        "sourceIds": [
+          "attack-communications"
+        ],
+        "vulnerabilityConfirmed": false,
+        "assessment": "context_only",
+        "inputQualification": "recorded_current"
+      },
+      {
+        "id": "74e2a2a744d9cc1f0e094d9d",
+        "recordId": "ICS-COMMUNICATION-DEPENDENCY",
+        "assetId": "scada-conduit",
+        "linkId": "operations>scada-conduit:8080",
+        "type": "technique_context",
+        "title": "Industrial communication dependency",
+        "identifiers": [
+          "T1695"
+        ],
+        "summary": "Disrupted communication can prevent command or reporting messages from reaching their destinations.",
+        "applicability": {
+          "kind": "industrial_link"
+        },
+        "status": "potentially_relevant",
+        "conditions": [
+          {
+            "id": "industrial_link",
+            "label": "Recorded industrial communication link",
+            "status": "supported",
+            "evidence": [
+              {
+                "linkId": "operations>scada-conduit:8080",
+                "source": "operations",
+                "target": "scada-conduit",
+                "port": 8080,
+                "protocol": "HTTP",
+                "evidence": [
+                  {
+                    "kind": "probe",
+                    "origin": "operations",
+                    "checkedAt": "2026-11-26T07:06:17.074Z",
+                    "detail": "HTTP response"
+                  },
+                  {
+                    "kind": "connection",
+                    "origin": "operations",
+                    "checkedAt": "2026-11-26T07:06:17.058Z",
+                    "detail": "Established TCP socket observed before probing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "interruption_capability",
+            "label": "An actor has the access and capability required to interrupt this communication",
+            "status": "unknown",
+            "evidence": []
+          }
+        ],
+        "reasons": [
+          "Recorded link evidence makes communication-loss context relevant; interruption capability and its effects are not established."
+        ],
+        "possibleConsequence": "Loss of this link could interrupt the simulated application's readings or control communication; the exact effect is unverified.",
+        "verification": "Retain the recorded link evidence. Failure effects require separate controlled testing, not an assumption that reachability implies compromise.",
+        "sourceIds": [
+          "attack-communications"
+        ],
+        "vulnerabilityConfirmed": false,
+        "assessment": "context_only",
+        "inputQualification": "recorded_current"
+      }
+    ],
+    "sources": [
+      {
+        "id": "fuxa-scheduler",
+        "publisher": "frangoteam/FUXA",
+        "title": "Unauthenticated Remote Arbitrary Scheduler Write",
+        "url": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-c869-jx4c-q5fc",
+        "reviewedAt": "2026-11-26"
+      },
+      {
+        "id": "fuxa-script",
+        "publisher": "frangoteam/FUXA",
+        "title": "Script Test Mode Authorization Bypass",
+        "url": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-rg3m-cfq7-g6h6",
+        "reviewedAt": "2026-11-26"
+      },
+      {
+        "id": "modbus-spec",
+        "publisher": "Modbus Organization",
+        "title": "Modbus Specifications and Implementation Guides",
+        "url": "https://www.modbus.org/modbus-specifications",
+        "reviewedAt": "2026-11-26"
+      },
+      {
+        "id": "attack-parameter",
+        "publisher": "MITRE ATT&CK",
+        "title": "Modify Parameter, T0836",
+        "url": "https://attack.mitre.org/techniques/T0836/",
+        "sourceVersion": "1.3",
+        "reviewedAt": "2026-11-26"
+      },
+      {
+        "id": "attack-communications",
+        "publisher": "MITRE ATT&CK",
+        "title": "Block Communications, T1695",
+        "url": "https://attack.mitre.org/techniques/T1695/",
+        "sourceVersion": "1.0",
+        "reviewedAt": "2026-11-26"
+      }
+    ]
+  }
+}

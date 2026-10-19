@@ -1,0 +1,12 @@
+schema_version: 1
+name: Pipeline monitoring and high pressure shutdown
+required_services: [plc, operations, modbus-conduit, scada-conduit]
+software_under_test: {source: uploaded_package, role: scada, default_service: uploaded-application}
+process:
+  pressure_kpa: {initial: 5000, trip: 8000, register: 0}
+  flow_m3h: {normal: 600, stopped: 0, register: 1}
+  pump_demand: {coil: 0, initial: true}
+  valve_open: {coil: 1, normal: true}
+  high_pressure_alarm: {coil: 2, normal: false}
+reset: remove scenario volumes and recreate from versioned images
+scope: fully emulated software process with no physical device integration

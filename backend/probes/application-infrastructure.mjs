@@ -1,0 +1,72 @@
+import net from 'node:net';
+import {setTimeout as delay} from 'node:timers/promises';
+
+const settings = JSON.parse(process.env.CRUCIBLE_PROBE_SETTINGS);
+async function readModbus() {
+  return new Promise((resolve,reject) => {
+    const socket = net.connect({host:'modbus-conduit',port:502});
+    let buffer = Buffer.alloc(0);
+    const fail = error => {socket.destroy();reject(error);};
+    socket.setTimeout(3500, () => fail(new Error('PLC response timed out.')));
+    socket.on('error', fail);
+    socket.on('connect', () => socket.write(Buffer.from([0x43,0x52,0,0,0,6,1,3,0,0,0,4])));
+    socket.on('data', chunk => {
+      buffer = Buffer.concat([buffer,chunk]);
+      if (buffer.length > 260) return fail(new Error('Invalid Modbus response length.'));
+      if (buffer.length < 7 || buffer.length < buffer.readUInt16BE(4)+6) return;
+      socket.destroy();
+      if (buffer.readUInt16BE(0)!==0x4352 || buffer[7]!==3 || buffer[8]!==8 || buffer.length!==17) return reject(new Error('The PLC rejected the register read.'));
+      resolve({pressureKpa:buffer.readUInt16BE(9),flowM3h:buffer.readUInt16BE(11),tripKpa:buffer.readUInt16BE(13),scan:buffer.readUInt16BE(15)});
+    });
+    socket.on('end', () => {if (buffer.length < 17) fail(new Error('PLC connection closed before a complete response.'));});
+  });
+}
+async function requestJSON(url) {
+  const response = await fetch(url,{signal:AbortSignal.timeout(4000)});
+  const chunks=[];let size=0;
+  for await (const chunk of response.body) {
+    size+=chunk.length;if(size>65536) throw new Error('Verification response exceeds 64 KB.');chunks.push(chunk);
+  }
+  const text=Buffer.concat(chunks).toString('utf8');
+  if(!response.ok) throw new Error(`HTTP ${response.status}: ${text.slice(0,150)}`);
+  return JSON.parse(text);
+}
+// A healthy FUXA can need more than one PLC polling cycle at startup. Allow
+// bounded settling time while still requiring an advancing controller scan.
+async function readFreshTags(endpoint) {
+  const map=tags=>Object.fromEntries(tags.map(tag=>[tag.id,tag.value]));
+  const first=map(await requestJSON(endpoint));
+  const deadline=Date.now()+6500;
+  while(Date.now()<deadline) {
+    await delay(750);
+    const readings=map(await requestJSON(endpoint));
+    if(!Number.isFinite(readings.pressure)||!Number.isFinite(readings.flow)||!Number.isFinite(readings.scan)) throw new Error('SCADA has no usable process readings.');
+    if(readings.scan!==first.scan)return readings;
+  }
+  throw new Error('SCADA process readings are stale: the PLC scan counter did not advance.');
+}
+const result={checkedAt:new Date().toISOString(),source:{service:settings.service,adapter:settings.verificationAdapter},network:{},application:{status:'not_configured'}};
+try {result.network.modbus={ok:true,readings:await readModbus()};}
+catch(error) {result.network.modbus={ok:false,error:error.message};}
+if(settings.port) {
+  try {
+    const base=`http://${settings.service}:${settings.port}`;
+    let body;
+    if(settings.verificationAdapter==='fuxa') {
+      const endpoint=base+'/api/getTagValue?ids=%5B%22pressure%22,%22flow%22,%22scan%22%5D';
+      const tags=await readFreshTags(endpoint);
+      result.network.scada={ok:true,service:settings.service,readings:tags};
+      const consistent=result.network.modbus.ok && Number.isFinite(tags.scan)
+        && tags.pressure===result.network.modbus.readings.pressureKpa && tags.flow===result.network.modbus.readings.flowM3h;
+      body={connected:consistent,modbus:{pressureKpa:tags.pressure,flowM3h:tags.flow},scada:{pressureKpa:tags.pressure},adapter:'fuxa',scan:tags.scan};
+    } else body=await requestJSON(base+settings.verificationPath);
+    const consistent=body.connected===true && result.network.modbus.ok
+      && body.modbus?.pressureKpa===result.network.modbus.readings.pressureKpa
+      && body.modbus?.flowM3h===result.network.modbus.readings.flowM3h;
+    result.application={status:consistent?'confirmed':'unconfirmed',response:body};
+  } catch(error) {if(settings.verificationAdapter==='fuxa')result.network.scada={ok:false,service:settings.service,error:error.message};result.application={status:'unconfirmed',error:error.message};}
+}
+result.networkPassed=result.network.modbus.ok && (settings.verificationAdapter!=='fuxa' || result.network.scada?.ok===true);
+result.status=!result.networkPassed?'failed':result.application.status==='confirmed'?'application_verified':'network_verified';
+console.log(JSON.stringify(result));
+process.exit(0);

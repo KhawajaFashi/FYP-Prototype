@@ -39,9 +39,11 @@ export class SandboxModel {
   async updateMetadata(id, updates) {
     const directory = this.location(id);
     const metadataPath = path.join(directory, 'sandbox-metadata.json');
-    const existing = JSON.parse(await readFile(metadataPath, 'utf8'));
+    const existing = await this.findById(id);
     const updated = { ...existing, ...updates };
-    await writeFile(metadataPath, JSON.stringify(updated, null, 2));
+    const temporary = metadataPath + '.' + Date.now() + '-' + Math.random().toString(16).slice(2) + '.tmp';
+    await writeFile(temporary, JSON.stringify(updated, null, 2), {flag: 'wx'});
+    await rename(temporary, metadataPath);
     return updated;
   }
 

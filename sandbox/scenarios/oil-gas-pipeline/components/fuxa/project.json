@@ -1,0 +1,19 @@
+{
+  "general": {"name": "CRUCIBLE Pipeline", "version": "1.0"},
+  "devices": {
+    "pipeline": {
+      "id": "pipeline", "name": "Pipeline PLC", "type": "ModbusTCP", "enabled": true, "polling": 1000,
+      "property": {"address": "modbus-conduit:502", "port": 502, "slaveid": 1, "timeout": 1500},
+      "tags": {
+        "pressure": {"id": "pressure", "name": "Pressure kPa", "type": "UInt16", "address": "1", "memaddress": "400000"},
+        "trip": {"id": "trip", "name": "Trip threshold kPa", "type": "UInt16", "address": "3", "memaddress": "400000"},
+        "pump": {"id": "pump", "name": "Pump demand", "type": "Bool", "address": "1", "memaddress": "0"},
+        "alarm": {"id": "alarm", "name": "High pressure alarm", "type": "Bool", "address": "3", "memaddress": "0"},
+        "flow": {"id": "flow", "name": "Flow m3h", "type": "UInt16", "address": "2", "memaddress": "400000"},
+        "scan": {"id": "scan", "name": "PLC scan", "type": "UInt16", "address": "4", "memaddress": "400000"},
+        "valve": {"id": "valve", "name": "Valve open", "type": "Bool", "address": "2", "memaddress": "0"}
+      }
+    }
+  },
+  "hmi": {"views": []}, "alarms": [], "texts": [], "recipes": []
+}

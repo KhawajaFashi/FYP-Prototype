@@ -7,7 +7,8 @@ flowchart LR
   Launcher[Root npm start] --> Compose[Docker Compose]
   Launcher --> Desktop[Electron on Windows]
   Compose --> Backend[Node.js backend container]
-  Compose --> MiniStack[MiniStack container]
+  Backend --> Runtime[Isolated industrial scenarios]
+  Backend -. optional cloud profile .-> MiniStack[MiniStack]
   Desktop --> UI[Desktop renderer]
   UI --> IPC[Preload IPC bridge]
   IPC --> Main[Electron Node.js main process]
@@ -29,7 +30,7 @@ Archive and folder selection use OS dialogs. Node.js reads the chosen files, app
 
 `list()` returns metadata without loading every archive into the renderer. `export(id)` uses a native save dialog. Confirmed `remove(id)` deletes the saved copy within the library. Ordinary launches use `%APPDATA%\CRUCIBLE`; `CRUCIBLE_DATA_DIR` overrides the location for isolated testing.
 
-## Backend work to add next
+## Backend runtime
 
 The backend exposes `/health`, `POST /api/packages/stage`, `GET /api/sandboxes` and `DELETE /api/sandboxes/:id`. The older `/api/packages/deploy` route remains a compatibility staging route. Electron resolves a saved application ID through `ApplicationStore.archivePath(id)` and sends the actual bytes with multipart HTTP. It checks the response status and uses a bounded request timeout.
 
@@ -42,6 +43,8 @@ The renderer loads only allowlisted local files. Its package utility re-exports 
 Add provisioning as asynchronous, cancellable jobs with state separate from the package library. Validate deployment manifests, generate per-sandbox Compose project/network/port settings, apply execution policies and observe container state before reporting `running`. Staging currently checks readable manifests and file presence, not full Compose semantics.
 
 When the Python FastAPI planner becomes available, the Node.js orchestration service can send sandbox observations and receive planning results, execution state and evidence. Expose job summaries and findings to the renderer through named IPC operations.
+
+See [the current Phase 1 guide](../../docs/phase1-implementation.md) for the implemented industrial runtime, reset, log retrieval and isolated scenario viewer.
 
 ## Development
 

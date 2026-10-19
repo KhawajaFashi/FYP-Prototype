@@ -37,7 +37,6 @@ test('required manifests and sensitive file review are independently checked in 
   for(const [files,environment,pattern] of [
     [{'Dockerfile':'FROM alpine'},'web',/Required package files/],
     [{'compose.yaml':' '},'web',/readable configuration/],
-    [{'compose.yaml':'services: {}'},'ics',/Required package files/],
     [{'compose.yaml':'services: {}','.env':'TOKEN=test'},'web',/sensitive-file/]
   ]) await assert.rejects(store.save({name:'Demo',environment,archiveBytes:await zip(files)}),pattern);
   await assert.rejects(store.save({name:'Demo',environment:'web',archiveBytes:Buffer.from('invalid')}),/valid, unencrypted ZIP/);

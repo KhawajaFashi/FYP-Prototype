@@ -16,8 +16,9 @@ export class BackendClient {
   }
 
   async request(route, options = {}) {
+    const {timeout = this.timeout, ...fetchOptions} = options;
     let response;
-    try { response = await this.fetch(this.url + route, {...options, signal: AbortSignal.timeout(this.timeout)}); }
+    try { response = await this.fetch(this.url + route, {...fetchOptions, signal: AbortSignal.timeout(timeout)}); }
     catch (error) {
       if (error.name === 'TimeoutError' || error.name === 'AbortError') throw new BackendError('The backend request timed out. Refresh the sandbox list before retrying.', 'BACKEND_TIMEOUT');
       throw new BackendError('The backend is unavailable. Start the backend service and try again.', 'BACKEND_UNAVAILABLE');
@@ -58,11 +59,12 @@ export class BackendClient {
     return result;
   }
 
-  remove(id) { return this.request('/api/sandboxes/' + encodeURIComponent(id), {method: 'DELETE'}); }
+  remove(id) { return this.request('/api/sandboxes/' + encodeURIComponent(id), {method: 'DELETE', timeout:180000}); }
 
   start(id, options = { headless: true }) {
     return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/start', {
       method: 'POST',
+      timeout: 180000,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(options)
     });
@@ -70,11 +72,21 @@ export class BackendClient {
 
   stop(id) {
     return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/stop', {
-      method: 'POST'
+      method: 'POST', timeout:180000
     });
   }
 
   runtime(id) {
     return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/runtime');
   }
+  reset(id) {return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/reset', {method: 'POST', timeout: 180000});}
+  logs(id) {return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/logs');}
+  stageIndustrial() {return this.request('/api/scenarios/oil-gas-pipeline/stage', {method: 'POST'});}
+  discover(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/discovery',{method:'POST',timeout:240000});}
+  discovery(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/discovery/latest');}
+  buildKnowledge(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/knowledge',{method:'POST',timeout:30000});}
+  knowledge(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/knowledge/latest');}
+  knowledgeHistory(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/knowledge/history');}
+  discoveryHistory(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/discovery/history');}
+  verify(id) {return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/verify', {method:'POST',timeout:50000});}
 }

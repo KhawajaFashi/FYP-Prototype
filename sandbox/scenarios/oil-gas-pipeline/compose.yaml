@@ -1,0 +1,46 @@
+services:
+  plc:
+    image: crucible-pipeline-plc:phase1
+    networks: [field]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000').read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+  operations:
+    image: crucible-pipeline-operations:phase1
+    networks: [operations]
+    ports: [8080]
+    depends_on:
+      scada-conduit: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+  modbus-conduit:
+    image: crucible-pipeline-gateway:phase1
+    networks: [field, control]
+    environment: {UPSTREAM: 'tcp://plc:502', LISTEN_PORT: '502'}
+    depends_on:
+      plc: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "const n=require('net');const s=n.connect(502,'127.0.0.1',()=>{s.destroy();process.exit(0)});s.on('error',()=>process.exit(1))"]
+      interval: 3s
+      timeout: 2s
+      retries: 3
+  scada-conduit:
+    image: crucible-pipeline-gateway:phase1
+    networks: [control, operations]
+    # The assembler sets this to the uploaded FUXA service and port.
+    environment: {UPSTREAM: 'http://uploaded-application:1881'}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8080/api/project').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 2s
+      retries: 3
+networks:
+  field: {internal: true}
+  control: {internal: true}
+  operations: {internal: true}
+volumes: {}

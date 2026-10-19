@@ -1,0 +1,87 @@
+{
+  "at": "2026-11-26T04:22:17.654Z",
+  "sandboxId": "7a0860df-e293-4bca-ad0e-b86d361489d7",
+  "name": "Uploaded FUXA - fixed environment",
+  "runtimeStatus": "running",
+  "services": [
+    {
+      "service": "uploaded-application",
+      "health": "healthy"
+    },
+    {
+      "service": "operations",
+      "health": "healthy"
+    },
+    {
+      "service": "ingress-operations-8080",
+      "health": "healthy"
+    },
+    {
+      "service": "scada-conduit",
+      "health": "healthy"
+    },
+    {
+      "service": "ingress-uploaded-application-1881",
+      "health": "healthy"
+    },
+    {
+      "service": "modbus-conduit",
+      "health": "healthy"
+    },
+    {
+      "service": "plc",
+      "health": "healthy"
+    }
+  ],
+  "verification": {
+    "checkedAt": "2026-11-26T04:22:15.839Z",
+    "source": {
+      "service": "uploaded-application",
+      "adapter": "fuxa"
+    },
+    "network": {
+      "modbus": {
+        "ok": true,
+        "readings": {
+          "pressureKpa": 5000,
+          "flowM3h": 600,
+          "tripKpa": 8000,
+          "scan": 225
+        }
+      },
+      "scada": {
+        "ok": true,
+        "service": "uploaded-application",
+        "readings": {
+          "pressure": 5000,
+          "flow": 600,
+          "scan": 226
+        }
+      }
+    },
+    "application": {
+      "status": "confirmed",
+      "response": {
+        "connected": true,
+        "modbus": {
+          "pressureKpa": 5000,
+          "flowM3h": 600
+        },
+        "scada": {
+          "pressureKpa": 5000
+        },
+        "adapter": "fuxa",
+        "scan": 226
+      }
+    },
+    "networkPassed": true,
+    "status": "application_verified"
+  },
+  "dashboard": {
+    "source": "uploaded",
+    "pressureCommandTested": 9000,
+    "tripObserved": true,
+    "restoredPressure": 5000,
+    "pumpDemand": true
+  }
+}

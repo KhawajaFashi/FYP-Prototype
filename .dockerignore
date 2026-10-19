@@ -1,7 +1,16 @@
 node_modules
+**/.upload-audit-*
 frontend
 .git
 .env
 *.log
 sandboxes
-samples
+**/.phase1-audit-*
+**/sandboxes-runtime
+samples/*
+!samples/uploaded-fuxa/
+!samples/uploaded-fuxa/**
+
+**/.phase2-audit-*
+
+.knowledge-audit-*

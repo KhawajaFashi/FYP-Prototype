@@ -1,0 +1,83 @@
+{
+  "name": "Prepared FUXA fixed environment, authored from scenario/assembler configuration and pinned package versions",
+  "sources": [
+    "sandbox/scenarios/oil-gas-pipeline/compose.yaml",
+    "sandbox/scenarios/oil-gas-pipeline/topology.yaml",
+    "samples/uploaded-fuxa/compose.yaml",
+    "sandbox/scenarios/oil-gas-pipeline/components/plc/Dockerfile",
+    "FUXA server installed package.json (1.3.6-3032)"
+  ],
+  "assets": [
+    "plc",
+    "modbus-conduit",
+    "uploaded-application",
+    "scada-conduit",
+    "operations",
+    "ingress-operations-8080",
+    "ingress-uploaded-application-1881"
+  ],
+  "memberships": [
+    "plc|field",
+    "modbus-conduit|field",
+    "modbus-conduit|control",
+    "uploaded-application|control",
+    "scada-conduit|control",
+    "scada-conduit|operations",
+    "operations|operations",
+    "ingress-operations-8080|operations"
+  ],
+  "endpoints": [
+    "plc|502|Modbus/TCP",
+    "plc|9000|HTTP",
+    "modbus-conduit|502|Modbus/TCP",
+    "uploaded-application|1881|HTTP",
+    "scada-conduit|8080|HTTP",
+    "operations|8080|HTTP"
+  ],
+  "paths": [
+    {
+      "key": "uploaded-application|modbus-conduit|502",
+      "reachable": true
+    },
+    {
+      "key": "modbus-conduit|plc|502",
+      "reachable": true
+    },
+    {
+      "key": "scada-conduit|uploaded-application|1881",
+      "reachable": true
+    },
+    {
+      "key": "operations|scada-conduit|8080",
+      "reachable": true
+    },
+    {
+      "key": "operations|plc|502",
+      "reachable": false
+    },
+    {
+      "key": "operations|uploaded-application|1881",
+      "reachable": false
+    }
+  ],
+  "software": [
+    {
+      "asset": "uploaded-application",
+      "name": "FUXA",
+      "kind": "application",
+      "version": "1.3.6-3032"
+    },
+    {
+      "asset": "plc",
+      "name": "Pymodbus",
+      "kind": "library",
+      "version": "3.6.9"
+    }
+  ],
+  "links": [
+    "uploaded-application|modbus-conduit|502",
+    "modbus-conduit|plc|502",
+    "scada-conduit|uploaded-application|1881",
+    "operations|scada-conduit|8080"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/NS-unina/SCASS",
+  "component": "General-PLC/code/modbus_server.py",
+  "sha256": "99ea82d468a309390ac1eb96a707f5d1646d73b6b23cbfdc34c2a98afca5c590",
+  "adaptations": [
+    "separate coil/register data blocks",
+    "pipeline process loop",
+    "HTTP health endpoint",
+    "non-root container"
+  ],
+  "protocol": "Modbus/TCP",
+  "port": 502
+}

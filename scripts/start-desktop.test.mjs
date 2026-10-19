@@ -11,7 +11,7 @@ test('waits for the container stack before opening native Electron', async () =>
   });
   assert.equal(calls.length, 2);
   assert.equal(calls[0][0], 'docker.exe');
-  assert.deepEqual(calls[0][1], ['compose', 'up', '--build', '--detach', '--wait', '--wait-timeout', '120', '--remove-orphans']);
+  assert.deepEqual(calls[0][1], ['compose', 'up', '--build', '--detach', '--wait', '--wait-timeout', '120', 'backend']);
   assert.equal(calls[1][0], 'electron.exe');
   assert.deepEqual(calls[1][1], [calls[1][2]]);
   assert.equal(calls[1][3].ELECTRON_RUN_AS_NODE, undefined);
