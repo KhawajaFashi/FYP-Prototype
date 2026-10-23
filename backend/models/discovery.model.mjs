@@ -4,14 +4,14 @@ import {randomUUID} from 'node:crypto';
 import {PackageError} from '../../shared/archive.mjs';
 const RUN=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 export class DiscoveryModel {
- constructor(sandboxModel,{collection='discovery'}={}){if(!['discovery','knowledge'].includes(collection))throw new Error('Unsupported evidence collection.');this.collection=collection;this.sandboxes=sandboxModel;this.root=sandboxModel.directory+'-runtime';}
- errorCode(code){return this.collection==='knowledge'?code.replace('DISCOVERY','KNOWLEDGE'):code;}
+ constructor(sandboxModel,{collection='discovery'}={}){if(!['discovery','knowledge','planning'].includes(collection))throw new Error('Unsupported evidence collection.');this.collection=collection;this.sandboxes=sandboxModel;this.root=sandboxModel.directory+'-runtime';}
+ errorCode(code){return this.collection==='discovery'?code:code.replace('DISCOVERY',this.collection.toUpperCase());}
  async directory(id,create=false){
   await this.sandboxes.findById(id);this.sandboxes.location(id);
   const steps=[this.root,path.join(this.root,id),path.join(this.root,id,this.collection)];
   for(const directory of steps){
    if(create)await mkdir(directory).catch(error=>{if(error.code!=='EEXIST')throw error;});
-   const info=await lstat(directory).catch(error=>{if(error.code==='ENOENT')throw new PackageError(`No ${this.collection==='knowledge'?'security knowledge':'discovery'} results have been recorded for this environment.`,404,this.errorCode('NO_DISCOVERY'));throw error;});
+   const info=await lstat(directory).catch(error=>{if(error.code==='ENOENT')throw new PackageError(`No ${this.collection==='knowledge'?'security knowledge':this.collection==='planning'?'AI planning':'discovery'} results have been recorded for this environment.`,404,this.errorCode('NO_DISCOVERY'));throw error;});
    if(!info.isDirectory()||info.isSymbolicLink())throw new PackageError('Unsupported discovery storage directory.',409,this.errorCode('DISCOVERY_UNREADABLE'));
   }
   return steps[2];
@@ -31,7 +31,7 @@ export class DiscoveryModel {
  }
  async latest(id){
   const directory=await this.directory(id);let pointer;
-  try{pointer=await this.readJSON(path.join(directory,'latest.json'),4096);}catch(error){if(error.code==='ENOENT')throw new PackageError(`No ${this.collection==='knowledge'?'security knowledge':'discovery'} results have been recorded for this environment.`,404,this.errorCode('NO_DISCOVERY'));throw error;}
+  try{pointer=await this.readJSON(path.join(directory,'latest.json'),4096);}catch(error){if(error.code==='ENOENT')throw new PackageError(`No ${this.collection==='knowledge'?'security knowledge':this.collection==='planning'?'AI planning':'discovery'} results have been recorded for this environment.`,404,this.errorCode('NO_DISCOVERY'));throw error;}
   if(!pointer||!RUN.test(pointer.runId))throw new PackageError('Saved discovery reference is invalid.',409,this.errorCode('DISCOVERY_UNREADABLE'));
   const snapshot=await this.readJSON(path.join(directory,'run-'+pointer.runId+'.json'),2*1024*1024);
   if(!snapshot||!Number.isFinite(Date.parse(snapshot.capturedAt))||snapshot.runId!==pointer.runId||snapshot.sandboxId!==id||snapshot.schemaVersion!==1||!Array.isArray(snapshot.assets)||!Array.isArray(snapshot.links))throw new PackageError('Saved discovery evidence is invalid.',409,this.errorCode('DISCOVERY_UNREADABLE'));

@@ -25,7 +25,7 @@ export async function createBackend({sandboxRoot, logError = console.error} = {}
     return next(new PackageError('Browser-origin requests are not accepted by this local API.', 403, 'ORIGIN_REJECTED'));
   });
   app.use(express.json({limit: '140mb'}));
-  app.get('/health', (_req, res) => res.json({status: 'ok', service: 'crucible-backend', capabilities: {staging: true, provisioning: true, reset: true, logs: true, fixedInfrastructureUploads:true, connectionVerification:true, discovery:true, topology:true, securityKnowledge:true, aiPlanning:false, attackExecution:false, industrialScenario: 'oil-gas-pipeline'}, timestamp: new Date().toISOString()}));
+  app.get('/health', (_req, res) => res.json({status: 'ok', service: 'crucible-backend', capabilities: {staging: true, provisioning: true, reset: true, logs: true, fixedInfrastructureUploads:true, connectionVerification:true, discovery:true, topology:true, securityKnowledge:true, aiPlanning:true, attackExecution:false, industrialScenario: 'oil-gas-pipeline'}, timestamp: new Date().toISOString()}));
   app.use('/api', createSandboxRouter(service));
   app.use(createErrorHandler(logError));
   // Preserve the existing factory API used by integrations.

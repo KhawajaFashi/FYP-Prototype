@@ -12,3 +12,7 @@ frontend/tests/.store-*/
 **/.phase2-audit-*/
 
 .knowledge-audit-*
+
+.phase4-audit-*
+**/__pycache__/
+**/.venv/

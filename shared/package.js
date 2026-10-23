@@ -24,8 +24,8 @@ export function inspectPackage(entries, environment) {
   const scenario = ['scenario.yaml', 'scenario.yml'].find(n => paths.includes(n));
   const checks = [
     {label: 'Docker Compose manifest', detail: compose || 'Add compose.yaml or docker-compose.yml at the package root.', ok: Boolean(compose), required: true},
-    {label: 'Topology definition', detail: topology || 'Provided by CRUCIBLE’s fixed industrial environment.', ok: Boolean(topology), required: false},
-    {label: 'Scenario definition', detail: scenario || 'Provided by CRUCIBLE’s fixed industrial environment.', ok: Boolean(scenario), required: false},
+    {label: 'Topology definition', detail: topology ? topology + ' · Extra project information.' : 'Optional extra project information.', ok: Boolean(topology), required: false},
+    {label: 'Scenario definition', detail: scenario ? scenario + ' · Extra project information.' : 'Optional extra project information.', ok: Boolean(scenario), required: false},
     {label: 'Application components', detail: paths.some(n => n.includes('/')) ? 'Component folders included.' : 'Include source files if Compose builds local images.', ok: paths.some(n => n.includes('/')), required: false}
   ];
   const secretPaths = paths.filter(n => /(^|\/)(\.env(\..+)?|id_rsa|id_ed25519)$|\.(pem|key)$/i.test(n) && !/\.env\.(example|sample|template)$/i.test(n));

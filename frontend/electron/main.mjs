@@ -9,7 +9,7 @@ import { BackendClient } from './services/backend-client.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const startURL = 'crucible://app/index.html';
-const resources = new Map(['index.html', 'styles.css', 'favicon.svg', 'vendor/jszip.min.js', 'src/app.js', 'src/storage.js', 'src/package.js', 'src/sandbox-state.js', 'src/discovery.js', 'src/knowledge.js'].map(resource => [resource, path.join(root, resource)]));
+const resources = new Map(['index.html', 'styles.css', 'favicon.svg', 'vendor/jszip.min.js', 'src/app.js', 'src/storage.js', 'src/package.js', 'src/sandbox-state.js', 'src/discovery.js', 'src/knowledge.js', 'src/planning.js'].map(resource => [resource, path.join(root, resource)]));
 resources.set('shared/package.js', path.join(root, '..', 'shared', 'package.js'));
 let window;
 let store;
@@ -133,6 +133,18 @@ function registerHandlers() {
     if(destination===internal||destination.startsWith(internal+path.sep))throw new Error('Export outside the internal application library.');
     if(!destination.toLowerCase().endsWith('.json'))throw new Error('Save discovery evidence with a .json extension.');
     await writeFile(destination,JSON.stringify(snapshot,null,2));return {cancelled:false};
+  });
+  handle('planner:status',()=>backend.plannerStatus());
+  handle('sandboxes:generate-plan',payload=>{store.location(payload?.id);return backend.generatePlan(payload.id,payload.request);});
+  handle('sandboxes:plan',id=>{store.location(id);return backend.plan(id);});
+  handle('sandboxes:export-plan',async id=>{
+    store.location(id);const report=await backend.plan(id);
+    const choice=await dialog.showSaveDialog(window,{title:'Export AI plan',defaultPath:path.join(app.getPath('downloads'),'crucible-plan-'+id.slice(0,8)+'.json'),filters:[{name:'AI plan JSON',extensions:['json']}]});
+    if(choice.canceled||!choice.filePath)return {cancelled:true};
+    const destination=path.resolve(choice.filePath),internal=path.resolve(app.getPath('userData'));
+    if(destination===internal||destination.startsWith(internal+path.sep))throw new Error('Export outside the internal application library.');
+    if(!destination.toLowerCase().endsWith('.json'))throw new Error('Save plans with a .json extension.');
+    await writeFile(destination,JSON.stringify(report,null,2));return {cancelled:false};
   });
   handle('sandboxes:build-knowledge',id=>{store.location(id);return backend.buildKnowledge(id);});
   handle('sandboxes:knowledge',id=>{store.location(id);return backend.knowledge(id);});

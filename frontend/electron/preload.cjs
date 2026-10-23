@@ -8,6 +8,7 @@ async function invoke(channel, payload) {
 }
 contextBridge.exposeInMainWorld('crucible', {
   desktop: true,
+  planner: {status: () => invoke('planner:status')},
   scenarios: {stageIndustrial: () => invoke('scenarios:stage-industrial')},
   applications: {
     list: () => invoke('applications:list'),
@@ -30,6 +31,9 @@ contextBridge.exposeInMainWorld('crucible', {
     discover: id => invoke('sandboxes:discover',id),
     discovery: id => invoke('sandboxes:discovery',id),
     exportDiscovery: id => invoke('sandboxes:export-discovery',id),
+    generatePlan: (id,request) => invoke('sandboxes:generate-plan',{id,request}),
+    plan: id => invoke('sandboxes:plan',id),
+    exportPlan: id => invoke('sandboxes:export-plan',id),
     buildKnowledge: id => invoke('sandboxes:build-knowledge',id),
     knowledge: id => invoke('sandboxes:knowledge',id),
     exportKnowledge: id => invoke('sandboxes:export-knowledge',id),

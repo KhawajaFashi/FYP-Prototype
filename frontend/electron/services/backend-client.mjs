@@ -84,6 +84,9 @@ export class BackendClient {
   stageIndustrial() {return this.request('/api/scenarios/oil-gas-pipeline/stage', {method: 'POST'});}
   discover(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/discovery',{method:'POST',timeout:240000});}
   discovery(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/discovery/latest');}
+  plannerStatus() {return this.request('/api/planner/status');}
+  generatePlan(id,request) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/plans',{method:'POST',timeout:300000,headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});}
+  plan(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/plans/latest');}
   buildKnowledge(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/knowledge',{method:'POST',timeout:30000});}
   knowledge(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/knowledge/latest');}
   knowledgeHistory(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/knowledge/history');}

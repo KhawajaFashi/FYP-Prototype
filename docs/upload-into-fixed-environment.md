@@ -36,8 +36,10 @@ policy requires non-root, Linux-compatible applications, read-only root storage
 and offline builds. Dependencies must be available in an image or packaged for
 offline installation. General Node/Python packaging recipes remain available.
 
-Users do not need topology.yaml or scenario.yaml: CRUCIBLE provides them. Supplied
-topology/scenario files are retained as package files but do not replace the fixed
+The Compose manifest is the only required intake manifest. `topology.yaml` and
+`scenario.yaml` (also `.yml`) are optional extra project information. Packages can
+be saved and staged with neither file, either one, or both. The review screen labels
+them optional when included. Supplied files are retained but do not replace the fixed
 infrastructure or override its network policy. Package type is descriptive metadata
 and does not select a different infrastructure.
 

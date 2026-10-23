@@ -1,3 +1,4 @@
+import {PlanningService} from './planning.service.mjs';
 import { randomUUID } from 'node:crypto';
 import { SandboxModel, SANDBOX_ID } from '../models/sandbox.model.mjs';
 import { SandboxRuntimeService } from './sandbox-runtime.service.mjs';
@@ -14,6 +15,7 @@ export class SandboxService {
     this.runtime = new SandboxRuntimeService(this.model);
     this.discovery = new DiscoveryService(this.model,this.runtime);
     this.knowledge = new KnowledgeService(this.model,this.runtime,this.discovery);
+    this.planning = new PlanningService(this.model,this.runtime,this.knowledge);
     // Operations run in order: no simultaneous duplicates or half-deleted reads.
     this.operations = new SerialMutations();
   }

@@ -13,8 +13,14 @@ test('web package accepts supported Compose filenames without ICS manifests',()=
   assert.equal(inspectPackage([entry('Dockerfile')],'web').valid,false);
 });
 test('industrial application uses the infrastructure definitions supplied by CRUCIBLE',()=>{
-  assert.equal(inspectPackage([entry('compose.yaml')],'ics').valid,true);
-  assert.equal(inspectPackage([entry('compose.yaml'),entry('topology.yaml'),entry('nested/scenario.yaml')],'ics').valid,true);
+  for (const compose of ['compose.yaml','compose.yml','docker-compose.yaml','docker-compose.yml']) {
+    for (const extras of [[],['topology.yaml'],['scenario.yaml'],['topology.yml','scenario.yml']]) {
+      const report=inspectPackage([compose,...extras].map(entry),'ics');
+      assert.equal(report.valid,true);
+      assert.deepEqual(report.checks.filter(c=>c.required).map(c=>c.label),['Docker Compose manifest']);
+    }
+  }
+  assert.equal(inspectPackage(['topology.yaml','scenario.yaml'].map(entry),'ics').valid,false);
 });
 test('archive traversal, absolute and duplicate paths are rejected',()=>{
   for(const path of ['../compose.yaml','project/../compose.yaml','/compose.yaml','C:/compose.yaml','project\\compose.yaml','./compose.yaml'])assert.throws(()=>normalizeEntries([entry(path)]),/unsafe file path/);

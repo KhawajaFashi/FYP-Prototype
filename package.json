@@ -19,7 +19,9 @@
     "stack:down": "docker compose down",
     "test": "node --test scripts/*.test.mjs backend/tests/*.test.mjs && npm --prefix frontend test",
     "test:phase2:accuracy": "node scripts/verify-phase2-accuracy.mjs",
-    "test:knowledge": "node scripts/verify-knowledge.mjs"
+    "test:knowledge": "node scripts/verify-knowledge.mjs",
+    "test:planning": "node scripts/verify-planning.mjs",
+    "test:planner": "docker compose exec -T planner python -m unittest -v test_app.py"
   },
   "keywords": [],
   "author": "",

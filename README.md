@@ -82,3 +82,7 @@ Start an environment and choose **Discover assets** in its sandbox details. Revi
 ## Security knowledge
 
 After discovering the environment, open **Security knowledge** in sandbox details and choose **Build security context**. The reviewed local catalog matches software versions, protocols and recorded industrial links, retains unknown prerequisites, and exports JSON for later phases. It does not plan or execute attacks. See [the guide](docs/security-knowledge.md) and [completion checklist](docs/security-knowledge-checklist.md).
+
+## Phase 4 local AI planning
+
+Start local Ollama with the installed model, then use **AI attack planning** in sandbox details after fresh discovery and security-context generation. Electron selects the objective/origin/scope; a Python/FastAPI service requests a structured local-model proposal; Node validates and stores it. No attack executor is connected. See [the guide](docs/phase4-ai-planning.md) and [checklist](docs/phase4-checklist.md).

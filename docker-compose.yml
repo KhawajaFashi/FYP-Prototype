@@ -10,15 +10,39 @@ services:
       - "./:/app"
       - "/app/node_modules"
       - "/var/run/docker.sock:/var/run/docker.sock"
+    depends_on:
+      planner: {condition: service_healthy}
     env_file:
       - ./.env
     command: npm run dev:backend
     environment:
+      CRUCIBLE_PLANNER_URL: http://planner:8001
       CHOKIDAR_USEPOLLING: "true"
       PORT: "5000"
       HOST: "0.0.0.0"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  planner:
+    image: crucible-ai-planner:phase4
+    build: ./planner
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      CRUCIBLE_OLLAMA_URL: ${CRUCIBLE_OLLAMA_URL:-http://host.docker.internal:11434}
+      CRUCIBLE_PLANNER_MODEL: ${CRUCIBLE_PLANNER_MODEL:-gemma4:12b}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    tmpfs: [/tmp:size=32m]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2).read()"]
       interval: 10s
       timeout: 3s
       retries: 5

@@ -1,3 +1,4 @@
+import {createPlanningController} from '../controllers/planning.controller.mjs';
 import {createKnowledgeController} from '../controllers/knowledge.controller.mjs';
 import { Router } from 'express';
 import {createDiscoveryController} from '../controllers/discovery.controller.mjs';
@@ -11,6 +12,7 @@ export function createSandboxRouter(service) {
   const controller = createSandboxController(service);
   const discovery = createDiscoveryController(service);
   const knowledge = createKnowledgeController(service);
+  const planning = createPlanningController(service);
   const upload = multer({storage: multer.memoryStorage(), limits: {fileSize: MAX_BYTES, files: 1, fields: 6, fieldSize: 1024}});
   const receivePackage = upload.single('package');
   router.get('/scenarios', (_req, res) => res.json({scenarios}));
@@ -35,5 +37,9 @@ export function createSandboxRouter(service) {
   router.post('/sandboxes/:id/knowledge',knowledge.build);
   router.get('/sandboxes/:id/knowledge/latest',knowledge.latest);
   router.get('/sandboxes/:id/knowledge/history',knowledge.history);
+  router.get('/planner/status',planning.status);
+  router.post('/sandboxes/:id/plans',planning.generate);
+  router.get('/sandboxes/:id/plans/latest',planning.latest);
+  router.get('/sandboxes/:id/plans/history',planning.history);
   return router;
 }
