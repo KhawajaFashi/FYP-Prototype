@@ -16,3 +16,5 @@ frontend/tests/.store-*/
 .phase4-audit-*
 **/__pycache__/
 **/.venv/
+
+.tank-audit-*

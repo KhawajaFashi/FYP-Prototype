@@ -7,7 +7,7 @@
     "industrial:build": "node scripts/build-industrial.mjs",
     "package:app": "node scripts/package-application.mjs",
     "test:phase2": "node scripts/verify-phase2.mjs",
-    "test:phase1": "node scripts/verify-phase1.mjs",
+    "test:phase1": "node scripts/verify-tank.mjs",
     "test:upload": "node scripts/verify-upload-flow.mjs",
     "start": "node scripts/start-desktop.mjs",
     "dev": "node scripts/start-desktop.mjs",
@@ -21,7 +21,12 @@
     "test:phase2:accuracy": "node scripts/verify-phase2-accuracy.mjs",
     "test:knowledge": "node scripts/verify-knowledge.mjs",
     "test:planning": "node scripts/verify-planning.mjs",
-    "test:planner": "docker compose exec -T planner python -m unittest -v test_app.py"
+    "test:planner": "docker compose exec -T planner python -m unittest -v test_app.py",
+    "tank:build": "node scripts/build-tank.mjs",
+    "test:tank": "node scripts/verify-tank.mjs",
+    "test:tank:model": "node scripts/test-tank-model.mjs",
+    "tank:project": "node scripts/create-tank-project.mjs",
+    "test:phase1:legacy": "node scripts/verify-phase1.mjs"
   },
   "keywords": [],
   "author": "",

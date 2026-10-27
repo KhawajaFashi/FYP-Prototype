@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-02T09:46:23.190Z",
+  "regressionChecks": 136,
+  "modelChecks": 7,
+  "nativeWorkflowChecks": 11,
+  "workflowPassed": true,
+  "discoveryAccuracyPassed": true,
+  "installedPumpChecks": [
+    {
+      "name": "Native FUXA receipt click changes independently read process inventory",
+      "passed": true,
+      "beforeVolume": 10000,
+      "afterVolume": 10812.32
+    },
+    {
+      "name": "Native FUXA transfer click lowers real simulated inventory",
+      "passed": true
+    },
+    {
+      "name": "Reset restores native project and known starting inventory",
+      "passed": true
+    },
+    {
+      "name": "All eight services retain restricted runtime settings and only managed ingress publishes ports",
+      "passed": true
+    }
+  ],
+  "finalGatewayProbeVerified": true,
+  "pinnedBuildCommandSucceeded": true,
+  "observedLiveState": {
+    "level": 20.55,
+    "inflow": 0,
+    "outflow": 0,
+    "trip": 1,
+    "fillDemand": 1,
+    "drawDemand": 0
+  },
+  "stateNote": "The persistent demo can be operated independently; reset to 50 percent was verified earlier. Current operator state was not overwritten.",
+  "sourceHashes": {
+    "sandbox/scenarios/petroleum-tank/components/plc/tank-config.json": "3fc8f95ff508f98ce0a80858f38ced7b407c8fc1b5b82b2fab093807e648c166",
+    "sandbox/scenarios/petroleum-tank/components/plc/tank_model.py": "0fc249fb0c88a0d39b626b73a7eb75ff072d12de2b3f4fc2d47385bfd6513487",
+    "sandbox/scenarios/petroleum-tank/components/plc/process.py": "ff8bb9714c966f352c7867a092fd71216720bea2a0340746d17ba92ecf84e2c0",
+    "sandbox/scenarios/petroleum-tank/components/fuxa/project.json": "851ae3044cf7e8442e532115ec8db08c0b6506871f35341102c860e176f3a578"
+  }
+}

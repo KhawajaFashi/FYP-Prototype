@@ -1,5 +1,7 @@
 # CRUCIBLE: research-backed FYP-1 scenario recommendation
 
+> Superseded for the new prepared demonstration on 2 December 2026: use the [petroleum terminal scenario](petroleum-tank-scenario.md) and [current demonstration guide](petroleum-tank-demonstration.md). The text below is preserved as historical proposal/demo context.
+
 Date: 1 December 2026. Status: researched proposal, not an implemented replacement.
 
 ## Recommendation

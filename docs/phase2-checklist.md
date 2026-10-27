@@ -1,5 +1,7 @@
 # Phase 2: asset discovery and topology context
 
+> December 2026 scenario update: the new default prepared demo is the petroleum terminal tank, with native FUXA controls and a separate process service (eight services). See [current tank design](petroleum-tank-scenario.md), [demonstration](petroleum-tank-demonstration.md) and [tank acceptance checklist](petroleum-tank-checklist.md). The pipeline-specific counts and readings below describe the retained historical demo; they do not describe the new tank.
+
 Scope: describe what exists and how it connects, as factual input for the next
 phase. Security knowledge, MITRE ATT&CK mapping, vulnerabilities and AI reasoning
 belong to the next phase, not this checklist.

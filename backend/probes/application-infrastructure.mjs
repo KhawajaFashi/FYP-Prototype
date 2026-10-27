@@ -2,6 +2,7 @@ import net from 'node:net';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const settings = JSON.parse(process.env.CRUCIBLE_PROBE_SETTINGS);
+const tank=settings.verificationAdapter==='fuxa-tank';
 async function readModbus() {
   return new Promise((resolve,reject) => {
     const socket = net.connect({host:'modbus-conduit',port:502});
@@ -16,7 +17,7 @@ async function readModbus() {
       if (buffer.length < 7 || buffer.length < buffer.readUInt16BE(4)+6) return;
       socket.destroy();
       if (buffer.readUInt16BE(0)!==0x4352 || buffer[7]!==3 || buffer[8]!==8 || buffer.length!==17) return reject(new Error('The PLC rejected the register read.'));
-      resolve({pressureKpa:buffer.readUInt16BE(9),flowM3h:buffer.readUInt16BE(11),tripKpa:buffer.readUInt16BE(13),scan:buffer.readUInt16BE(15)});
+      resolve(tank?{levelPct:buffer.readUInt16BE(9)/100,inflow:buffer.readUInt16BE(11),outflow:buffer.readUInt16BE(13),scan:buffer.readUInt16BE(15)}:{pressureKpa:buffer.readUInt16BE(9),flowM3h:buffer.readUInt16BE(11),tripKpa:buffer.readUInt16BE(13),scan:buffer.readUInt16BE(15)});
     });
     socket.on('end', () => {if (buffer.length < 17) fail(new Error('PLC connection closed before a complete response.'));});
   });
@@ -40,7 +41,7 @@ async function readFreshTags(endpoint) {
   while(Date.now()<deadline) {
     await delay(750);
     const readings=map(await requestJSON(endpoint));
-    if(!Number.isFinite(readings.pressure)||!Number.isFinite(readings.flow)||!Number.isFinite(readings.scan)) throw new Error('SCADA has no usable process readings.');
+    if(!(tank?Number.isFinite(readings.level)&&Number.isFinite(readings.inflow):Number.isFinite(readings.pressure)&&Number.isFinite(readings.flow))||!Number.isFinite(readings.scan)) throw new Error('SCADA has no usable process readings.');
     if(readings.scan!==first.scan)return readings;
   }
   throw new Error('SCADA process readings are stale: the PLC scan counter did not advance.');
@@ -52,10 +53,19 @@ if(settings.port) {
   try {
     const base=`http://${settings.service}:${settings.port}`;
     let body;
-    if(settings.verificationAdapter==='fuxa') {
-      const endpoint=base+'/api/getTagValue?ids=%5B%22pressure%22,%22flow%22,%22scan%22%5D';
+    if(settings.verificationAdapter.startsWith('fuxa')) {
+      const endpoint=base+'/api/getTagValue?ids='+encodeURIComponent(JSON.stringify(tank?['level','inflow','outflow','scan','plantOnline']:['pressure','flow','scan']));
       const tags=await readFreshTags(endpoint);
       result.network.scada={ok:true,service:settings.service,readings:tags};
+      if(tank){
+        const after=await readModbus();
+        const before=result.network.modbus.readings;
+        const consistent=result.network.modbus.ok&&(tags.plantOnline===true||tags.plantOnline===1)&&Number.isFinite(tags.scan)&&tags.level>=Math.min(before.levelPct,after.levelPct)-.05&&tags.level<=Math.max(before.levelPct,after.levelPct)+.05;
+        result.application={status:consistent?'confirmed':'unconfirmed',response:{connected:consistent,adapter:'fuxa-tank',tank:tags}};
+        result.networkPassed=result.network.modbus.ok&&result.network.scada.ok;
+        result.status=consistent?'application_verified':result.networkPassed?'network_verified':'failed';
+        console.log(JSON.stringify(result));process.exit(0);
+      }
       const consistent=result.network.modbus.ok && Number.isFinite(tags.scan)
         && tags.pressure===result.network.modbus.readings.pressureKpa && tags.flow===result.network.modbus.readings.flowM3h;
       body={connected:consistent,modbus:{pressureKpa:tags.pressure,flowM3h:tags.flow},scada:{pressureKpa:tags.pressure},adapter:'fuxa',scan:tags.scan};
@@ -64,9 +74,9 @@ if(settings.port) {
       && body.modbus?.pressureKpa===result.network.modbus.readings.pressureKpa
       && body.modbus?.flowM3h===result.network.modbus.readings.flowM3h;
     result.application={status:consistent?'confirmed':'unconfirmed',response:body};
-  } catch(error) {if(settings.verificationAdapter==='fuxa')result.network.scada={ok:false,service:settings.service,error:error.message};result.application={status:'unconfirmed',error:error.message};}
+  } catch(error) {if(settings.verificationAdapter.startsWith('fuxa'))result.network.scada={ok:false,service:settings.service,error:error.message};result.application={status:'unconfirmed',error:error.message};}
 }
-result.networkPassed=result.network.modbus.ok && (settings.verificationAdapter!=='fuxa' || result.network.scada?.ok===true);
+result.networkPassed=result.network.modbus.ok && (!settings.verificationAdapter.startsWith('fuxa') || result.network.scada?.ok===true);
 result.status=!result.networkPassed?'failed':result.application.status==='confirmed'?'application_verified':'network_verified';
 console.log(JSON.stringify(result));
 process.exit(0);

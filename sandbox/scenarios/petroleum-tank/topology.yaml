@@ -1,0 +1,17 @@
+schema_version: 2
+name: Petroleum terminal tank
+zones:
+  field: {purdue_level: 1, assets: [plc, tank-process]}
+  control: {purdue_level: 2, assets: [uploaded-application]}
+  operations: {purdue_level: 3, assets: [operations]}
+process_role: {service: tank-process, logical_level: 0, note: Software process shares isolated field network; no physical sensor bus}
+allowed:
+  - {source: plc, destination: tank-process, protocol: http, port: 9001}
+  - {source: uploaded-application, destination: modbus-conduit, protocol: modbus-tcp, port: 502}
+  - {source: modbus-conduit, destination: plc, protocol: modbus-tcp, port: 502}
+  - {source: operations, destination: scada-conduit, protocol: http, port: 8080}
+  - {source: scada-conduit, destination: uploaded-application, protocol: http, port: 1881}
+prohibited:
+  - {source: operations, destination: plc}
+  - {source: uploaded-application, destination: tank-process}
+  - {source: any, destination: external-networks}

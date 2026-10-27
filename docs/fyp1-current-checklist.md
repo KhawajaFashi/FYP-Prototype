@@ -1,5 +1,7 @@
 # FYP-1 current implementation checklist
 
+> December 2026 scenario update: the new default prepared demo is the petroleum terminal tank, with native FUXA controls and a separate process service (eight services). See [current tank design](petroleum-tank-scenario.md), [demonstration](petroleum-tank-demonstration.md) and [tank acceptance checklist](petroleum-tank-checklist.md). The pipeline-specific counts and readings below describe the retained historical demo; they do not describe the new tank.
+
 Scope: deploy a supported application into one fixed, isolated software industrial
 environment, establish real protocol communication, demonstrate process effects,
 and restore the environment reproducibly. The process uses simple threshold

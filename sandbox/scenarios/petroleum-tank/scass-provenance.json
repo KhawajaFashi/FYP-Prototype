@@ -1,0 +1,14 @@
+{
+  "upstream": "https://github.com/NS-unina/SCASS",
+  "component": "General-PLC/code/modbus_server.py",
+  "sha256": "99ea82d468a309390ac1eb96a707f5d1646d73b6b23cbfdc34c2a98afca5c590",
+  "adaptations": [
+    "separate command and telemetry map",
+    "separate petroleum inventory process",
+    "software interlocks and actuator watchdog",
+    "native FUXA Modbus project",
+    "non-root containers"
+  ],
+  "protocol": "Modbus/TCP",
+  "port": 502
+}

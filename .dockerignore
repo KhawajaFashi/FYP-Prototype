@@ -18,3 +18,5 @@ samples/*
 .phase4-audit-*
 **/__pycache__/
 **/.venv/
+
+.tank-audit-*

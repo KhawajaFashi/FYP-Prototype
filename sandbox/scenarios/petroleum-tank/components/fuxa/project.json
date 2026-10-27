@@ -1,0 +1,960 @@
+{
+  "general": {
+    "name": "CRUCIBLE Petroleum Terminal",
+    "version": "2.0"
+  },
+  "server": {
+    "id": "0",
+    "name": "FUXA Server",
+    "type": "FuxaServer",
+    "property": {}
+  },
+  "devices": {
+    "0": {
+      "id": "0",
+      "name": "FUXA Server",
+      "type": "FuxaServer",
+      "enabled": true,
+      "property": {},
+      "tags": {
+        "plcLink": {
+          "id": "plcLink",
+          "name": "PLC Modbus connection status",
+          "type": "number",
+          "memaddress": "tank",
+          "sysType": 1,
+          "init": "0",
+          "value": 0
+        }
+      }
+    },
+    "tank": {
+      "id": "tank",
+      "name": "PLC-101 Tank controller",
+      "type": "ModbusTCP",
+      "enabled": true,
+      "polling": 500,
+      "property": {
+        "address": "modbus-conduit:502",
+        "port": 502,
+        "slaveid": 1,
+        "timeout": 1200
+      },
+      "tags": {
+        "level": {
+          "id": "level",
+          "name": "LT-101 Tank level %",
+          "type": "UInt16",
+          "address": "1",
+          "memaddress": "400000",
+          "divisor": 100
+        },
+        "inflow": {
+          "id": "inflow",
+          "name": "FI-101 Receipt flow L/s",
+          "type": "UInt16",
+          "address": "2",
+          "memaddress": "400000",
+          "divisor": 1
+        },
+        "outflow": {
+          "id": "outflow",
+          "name": "FI-102 Transfer flow L/s",
+          "type": "UInt16",
+          "address": "3",
+          "memaddress": "400000",
+          "divisor": 1
+        },
+        "scan": {
+          "id": "scan",
+          "name": "PLC scan",
+          "type": "UInt16",
+          "address": "4",
+          "memaddress": "400000",
+          "divisor": 1
+        },
+        "low": {
+          "id": "low",
+          "name": "Automatic low setpoint %",
+          "type": "UInt16",
+          "address": "5",
+          "memaddress": "400000",
+          "divisor": 100
+        },
+        "high": {
+          "id": "high",
+          "name": "Automatic high setpoint %",
+          "type": "UInt16",
+          "address": "6",
+          "memaddress": "400000",
+          "divisor": 100
+        },
+        "highAlarmSetpoint": {
+          "id": "highAlarmSetpoint",
+          "name": "High alarm %",
+          "type": "UInt16",
+          "address": "7",
+          "memaddress": "400000",
+          "divisor": 100
+        },
+        "tripSetpoint": {
+          "id": "tripSetpoint",
+          "name": "High-high trip %",
+          "type": "UInt16",
+          "address": "8",
+          "memaddress": "400000",
+          "divisor": 100
+        },
+        "volume": {
+          "id": "volume",
+          "name": "Tank inventory L",
+          "type": "UInt16",
+          "address": "9",
+          "memaddress": "400000",
+          "divisor": 1
+        },
+        "capacity": {
+          "id": "capacity",
+          "name": "Tank capacity L",
+          "type": "UInt16",
+          "address": "10",
+          "memaddress": "400000",
+          "divisor": 1
+        },
+        "plantTick": {
+          "id": "plantTick",
+          "name": "Process tick",
+          "type": "UInt16",
+          "address": "11",
+          "memaddress": "400000",
+          "divisor": 1
+        },
+        "schema": {
+          "id": "schema",
+          "name": "Scenario map version",
+          "type": "UInt16",
+          "address": "12",
+          "memaddress": "400000",
+          "divisor": 1
+        },
+        "fillDemand": {
+          "id": "fillDemand",
+          "name": "P-101 receipt request",
+          "type": "Bool",
+          "address": "1",
+          "memaddress": "0"
+        },
+        "drawDemand": {
+          "id": "drawDemand",
+          "name": "P-102 transfer request",
+          "type": "Bool",
+          "address": "2",
+          "memaddress": "0"
+        },
+        "automatic": {
+          "id": "automatic",
+          "name": "Automatic inventory cycle",
+          "type": "Bool",
+          "address": "3",
+          "memaddress": "0"
+        },
+        "resetTrip": {
+          "id": "resetTrip",
+          "name": "Trip reset request",
+          "type": "Bool",
+          "address": "4",
+          "memaddress": "0"
+        },
+        "fillRunning": {
+          "id": "fillRunning",
+          "name": "P-101 running",
+          "type": "Bool",
+          "address": "9",
+          "memaddress": "0"
+        },
+        "drawRunning": {
+          "id": "drawRunning",
+          "name": "P-102 running",
+          "type": "Bool",
+          "address": "10",
+          "memaddress": "0"
+        },
+        "inletOpen": {
+          "id": "inletOpen",
+          "name": "XV-101 inlet open",
+          "type": "Bool",
+          "address": "11",
+          "memaddress": "0"
+        },
+        "outletOpen": {
+          "id": "outletOpen",
+          "name": "XV-102 outlet open",
+          "type": "Bool",
+          "address": "12",
+          "memaddress": "0"
+        },
+        "highAlarm": {
+          "id": "highAlarm",
+          "name": "LAH-101 high level",
+          "type": "Bool",
+          "address": "13",
+          "memaddress": "0"
+        },
+        "trip": {
+          "id": "trip",
+          "name": "Simulated high-high trip latched",
+          "type": "Bool",
+          "address": "14",
+          "memaddress": "0"
+        },
+        "lowAlarm": {
+          "id": "lowAlarm",
+          "name": "LAL-101 low level",
+          "type": "Bool",
+          "address": "15",
+          "memaddress": "0"
+        },
+        "plantOnline": {
+          "id": "plantOnline",
+          "name": "Process link online",
+          "type": "Bool",
+          "address": "16",
+          "memaddress": "0"
+        },
+        "invalidSettings": {
+          "id": "invalidSettings",
+          "name": "Invalid setpoints",
+          "type": "Bool",
+          "address": "17",
+          "memaddress": "0"
+        }
+      }
+    }
+  },
+  "hmi": {
+    "layout": {
+      "start": "petroleum-terminal",
+      "autoresize": true,
+      "hidenavigation": false,
+      "showdev": true,
+      "inputdialog": "false",
+      "show_connection_error": true,
+      "navigation": {
+        "items": [
+          {
+            "id": "petroleum-terminal",
+            "type": "view",
+            "name": "Petroleum terminal",
+            "view": "petroleum-terminal"
+          }
+        ]
+      },
+      "header": {
+        "items": []
+      }
+    },
+    "views": [
+      {
+        "id": "petroleum-terminal",
+        "name": "Petroleum terminal",
+        "type": "svg",
+        "profile": {
+          "width": 1200,
+          "height": 800,
+          "bkcolor": "#f3f6fa",
+          "margin": 0,
+          "align": "topCenter"
+        },
+        "items": {
+          "link-lamp": {
+            "id": "link-lamp",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "link-lamp",
+            "property": {
+              "variableId": "plcLink",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 4,
+                  "color": "#dc2626"
+                },
+                {
+                  "min": 5,
+                  "max": 5,
+                  "color": "#0d9488"
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "link-value": {
+            "id": "link-value",
+            "type": "svg-ext-value",
+            "name": "link-value",
+            "property": {
+              "variableId": "plcLink",
+              "ranges": [
+                {
+                  "min": -99999,
+                  "max": 99999,
+                  "text": "",
+                  "type": 1,
+                  "fractionDigits": 0
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "tank-level": {
+            "id": "tank-level",
+            "type": "svg-ext-gauge_progress",
+            "name": "tank-level",
+            "property": {
+              "variableId": "level",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 100,
+                  "color": "#14b8a6",
+                  "text": "%",
+                  "style": [
+                    false,
+                    false
+                  ]
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "level-value": {
+            "id": "level-value",
+            "type": "svg-ext-value",
+            "name": "level-value",
+            "property": {
+              "variableId": "level",
+              "ranges": [
+                {
+                  "min": -99999,
+                  "max": 99999,
+                  "text": "%",
+                  "type": 1,
+                  "fractionDigits": 1
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "fill-lamp": {
+            "id": "fill-lamp",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "fill-lamp",
+            "property": {
+              "variableId": "fillRunning",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#cbd5e1"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#0d9488"
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "inflow-value": {
+            "id": "inflow-value",
+            "type": "svg-ext-value",
+            "name": "inflow-value",
+            "property": {
+              "variableId": "inflow",
+              "ranges": [
+                {
+                  "min": -99999,
+                  "max": 99999,
+                  "text": "L/s",
+                  "type": 1,
+                  "fractionDigits": 0
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "fill-start": {
+            "id": "fill-start",
+            "type": "svg-ext-shapes",
+            "name": "Start receipt",
+            "property": {
+              "variableId": "fillDemand",
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1",
+                  "actoptions": {
+                    "variable": {
+                      "variableId": "fillDemand"
+                    }
+                  }
+                }
+              ],
+              "actions": [],
+              "ranges": []
+            }
+          },
+          "fill-stop": {
+            "id": "fill-stop",
+            "type": "svg-ext-shapes",
+            "name": "Stop receipt",
+            "property": {
+              "variableId": "fillDemand",
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "0",
+                  "actoptions": {
+                    "variable": {
+                      "variableId": "fillDemand"
+                    }
+                  }
+                }
+              ],
+              "actions": [],
+              "ranges": []
+            }
+          },
+          "draw-lamp": {
+            "id": "draw-lamp",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "draw-lamp",
+            "property": {
+              "variableId": "drawRunning",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#cbd5e1"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#0d9488"
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "outflow-value": {
+            "id": "outflow-value",
+            "type": "svg-ext-value",
+            "name": "outflow-value",
+            "property": {
+              "variableId": "outflow",
+              "ranges": [
+                {
+                  "min": -99999,
+                  "max": 99999,
+                  "text": "L/s",
+                  "type": 1,
+                  "fractionDigits": 0
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "draw-start": {
+            "id": "draw-start",
+            "type": "svg-ext-shapes",
+            "name": "Start transfer",
+            "property": {
+              "variableId": "drawDemand",
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1",
+                  "actoptions": {
+                    "variable": {
+                      "variableId": "drawDemand"
+                    }
+                  }
+                }
+              ],
+              "actions": [],
+              "ranges": []
+            }
+          },
+          "draw-stop": {
+            "id": "draw-stop",
+            "type": "svg-ext-shapes",
+            "name": "Stop transfer",
+            "property": {
+              "variableId": "drawDemand",
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "0",
+                  "actoptions": {
+                    "variable": {
+                      "variableId": "drawDemand"
+                    }
+                  }
+                }
+              ],
+              "actions": [],
+              "ranges": []
+            }
+          },
+          "inlet-lamp": {
+            "id": "inlet-lamp",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "inlet-lamp",
+            "property": {
+              "variableId": "inletOpen",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#cbd5e1"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#0d9488"
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "outlet-lamp": {
+            "id": "outlet-lamp",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "outlet-lamp",
+            "property": {
+              "variableId": "outletOpen",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#cbd5e1"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#0d9488"
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "low-value": {
+            "id": "low-value",
+            "type": "svg-ext-value",
+            "name": "low-value",
+            "property": {
+              "variableId": "low",
+              "ranges": [
+                {
+                  "min": -99999,
+                  "max": 99999,
+                  "text": "%",
+                  "type": 1,
+                  "fractionDigits": 1
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "high-value": {
+            "id": "high-value",
+            "type": "svg-ext-value",
+            "name": "high-value",
+            "property": {
+              "variableId": "high",
+              "ranges": [
+                {
+                  "min": -99999,
+                  "max": 99999,
+                  "text": "%",
+                  "type": 1,
+                  "fractionDigits": 1
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "auto-start": {
+            "id": "auto-start",
+            "type": "svg-ext-shapes",
+            "name": "Automatic cycle",
+            "property": {
+              "variableId": "automatic",
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1",
+                  "actoptions": {
+                    "variable": {
+                      "variableId": "automatic"
+                    }
+                  }
+                }
+              ],
+              "actions": [],
+              "ranges": []
+            }
+          },
+          "auto-stop": {
+            "id": "auto-stop",
+            "type": "svg-ext-shapes",
+            "name": "Manual mode",
+            "property": {
+              "variableId": "automatic",
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "0",
+                  "actoptions": {
+                    "variable": {
+                      "variableId": "automatic"
+                    }
+                  }
+                }
+              ],
+              "actions": [],
+              "ranges": []
+            }
+          },
+          "auto-lamp": {
+            "id": "auto-lamp",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "auto-lamp",
+            "property": {
+              "variableId": "automatic",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#cbd5e1"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#0d9488"
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "plant-lamp": {
+            "id": "plant-lamp",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "plant-lamp",
+            "property": {
+              "variableId": "plantOnline",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#dc2626"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#0d9488"
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "high-lamp": {
+            "id": "high-lamp",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "high-lamp",
+            "property": {
+              "variableId": "highAlarm",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#cbd5e1"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#dc2626"
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "trip-lamp": {
+            "id": "trip-lamp",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "trip-lamp",
+            "property": {
+              "variableId": "trip",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#cbd5e1"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#dc2626"
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "low-lamp": {
+            "id": "low-lamp",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "low-lamp",
+            "property": {
+              "variableId": "lowAlarm",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#cbd5e1"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#dc2626"
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "trip-reset": {
+            "id": "trip-reset",
+            "type": "svg-ext-shapes",
+            "name": "Reset trip",
+            "property": {
+              "variableId": "resetTrip",
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1",
+                  "actoptions": {
+                    "variable": {
+                      "variableId": "resetTrip"
+                    }
+                  }
+                }
+              ],
+              "actions": [],
+              "ranges": []
+            }
+          },
+          "scan-value": {
+            "id": "scan-value",
+            "type": "svg-ext-value",
+            "name": "scan-value",
+            "property": {
+              "variableId": "scan",
+              "ranges": [
+                {
+                  "min": -99999,
+                  "max": 99999,
+                  "text": "",
+                  "type": 1,
+                  "fractionDigits": 0
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          },
+          "volume-value": {
+            "id": "volume-value",
+            "type": "svg-ext-value",
+            "name": "volume-value",
+            "property": {
+              "variableId": "volume",
+              "ranges": [
+                {
+                  "min": -99999,
+                  "max": 99999,
+                  "text": "",
+                  "type": 1,
+                  "fractionDigits": 0
+                }
+              ],
+              "events": [],
+              "actions": []
+            }
+          }
+        },
+        "variables": {
+          "level": {
+            "id": "level",
+            "name": "LT-101 Tank level %",
+            "source": "tank"
+          },
+          "inflow": {
+            "id": "inflow",
+            "name": "FI-101 Receipt flow L/s",
+            "source": "tank"
+          },
+          "outflow": {
+            "id": "outflow",
+            "name": "FI-102 Transfer flow L/s",
+            "source": "tank"
+          },
+          "scan": {
+            "id": "scan",
+            "name": "PLC scan",
+            "source": "tank"
+          },
+          "low": {
+            "id": "low",
+            "name": "Automatic low setpoint %",
+            "source": "tank"
+          },
+          "high": {
+            "id": "high",
+            "name": "Automatic high setpoint %",
+            "source": "tank"
+          },
+          "highAlarmSetpoint": {
+            "id": "highAlarmSetpoint",
+            "name": "High alarm %",
+            "source": "tank"
+          },
+          "tripSetpoint": {
+            "id": "tripSetpoint",
+            "name": "High-high trip %",
+            "source": "tank"
+          },
+          "volume": {
+            "id": "volume",
+            "name": "Tank inventory L",
+            "source": "tank"
+          },
+          "capacity": {
+            "id": "capacity",
+            "name": "Tank capacity L",
+            "source": "tank"
+          },
+          "plantTick": {
+            "id": "plantTick",
+            "name": "Process tick",
+            "source": "tank"
+          },
+          "schema": {
+            "id": "schema",
+            "name": "Scenario map version",
+            "source": "tank"
+          },
+          "fillDemand": {
+            "id": "fillDemand",
+            "name": "P-101 receipt request",
+            "source": "tank"
+          },
+          "drawDemand": {
+            "id": "drawDemand",
+            "name": "P-102 transfer request",
+            "source": "tank"
+          },
+          "automatic": {
+            "id": "automatic",
+            "name": "Automatic inventory cycle",
+            "source": "tank"
+          },
+          "resetTrip": {
+            "id": "resetTrip",
+            "name": "Trip reset request",
+            "source": "tank"
+          },
+          "fillRunning": {
+            "id": "fillRunning",
+            "name": "P-101 running",
+            "source": "tank"
+          },
+          "drawRunning": {
+            "id": "drawRunning",
+            "name": "P-102 running",
+            "source": "tank"
+          },
+          "inletOpen": {
+            "id": "inletOpen",
+            "name": "XV-101 inlet open",
+            "source": "tank"
+          },
+          "outletOpen": {
+            "id": "outletOpen",
+            "name": "XV-102 outlet open",
+            "source": "tank"
+          },
+          "highAlarm": {
+            "id": "highAlarm",
+            "name": "LAH-101 high level",
+            "source": "tank"
+          },
+          "trip": {
+            "id": "trip",
+            "name": "Simulated high-high trip latched",
+            "source": "tank"
+          },
+          "lowAlarm": {
+            "id": "lowAlarm",
+            "name": "LAL-101 low level",
+            "source": "tank"
+          },
+          "plantOnline": {
+            "id": "plantOnline",
+            "name": "Process link online",
+            "source": "tank"
+          },
+          "invalidSettings": {
+            "id": "invalidSettings",
+            "name": "Invalid setpoints",
+            "source": "tank"
+          },
+          "plcLink": {
+            "id": "plcLink",
+            "name": "PLC Modbus connection status",
+            "source": "0"
+          }
+        },
+        "svgcontent": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1200\" height=\"800\" viewBox=\"0 0 1200 800\"><rect width=\"1200\" height=\"800\" fill=\"#f3f6fa\"/><rect x=\"24\" y=\"24\" width=\"1152\" height=\"120\" rx=\"16\" fill=\"#fff\"/><text x=\"48\" y=\"56\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#0f766e\">CRUCIBLE / TERMINAL OPERATIONS</text><text x=\"48\" y=\"92\" font-family=\"Arial,sans-serif\" font-size=\"29\" fill=\"#10243a\">TK-101 · Petroleum receipt & transfer</text><text x=\"48\" y=\"124\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#64748b\">Live controller data · Real Modbus/TCP · Software-emulated inventory</text><text x=\"916\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">MODBUS LINK</text><g id=\"link-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"930\" cy=\"87\" r=\"9\" fill=\"#cbd5e1\"/></g><text x=\"950\" y=\"92\" font-family=\"Arial,sans-serif\" font-size=\"14\" fill=\"#64748b\">5 = online · 0/3 = stale</text><g id=\"link-value\" type=\"svg-ext-value\"><text x=\"1125\" y=\"92\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"600\" fill=\"#10243a\">—</text></g><rect x=\"24\" y=\"166\" width=\"1152\" height=\"418\" rx=\"16\" fill=\"#fff\"/><g id=\"tank-level\" type=\"svg-ext-gauge_progress\"><rect id=\"A-GXP_tank\" x=\"458\" y=\"235\" width=\"284\" height=\"270\" rx=\"18\" fill=\"#edf4f6\"/><rect id=\"B-GXP_tank\" x=\"458\" y=\"505\" width=\"284\" height=\"0\" fill=\"#14b8a6\"/><rect x=\"458\" y=\"235\" width=\"284\" height=\"270\" rx=\"18\" fill=\"none\" stroke=\"#547286\" stroke-width=\"3\"/></g><text x=\"480\" y=\"208\" font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#10243a\">TK-101 · Atmospheric storage</text><text x=\"538\" y=\"550\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">LT-101</text><g id=\"level-value\" type=\"svg-ext-value\"><text x=\"610\" y=\"553\" font-family=\"Arial,sans-serif\" font-size=\"27\" font-weight=\"600\" fill=\"#10243a\">—</text></g><path d=\"M 230 290 H 454 M 746 449 H 970\" fill=\"none\" stroke=\"#90a8b8\" stroke-width=\"9\"/><circle cx=\"237\" cy=\"290\" r=\"26\" fill=\"#e6f3f3\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M 226 278 L 252 290 L 226 302 Z\" fill=\"#0f766e\"/><circle cx=\"967\" cy=\"449\" r=\"26\" fill=\"#e6f3f3\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M 955 437 L 981 449 L 955 461 Z\" fill=\"#0f766e\"/><text x=\"72\" y=\"211\" font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#10243a\">RECEIPT · P-101</text><text x=\"102\" y=\"246\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Actual pump state</text><g id=\"fill-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"80\" cy=\"241\" r=\"7\" fill=\"#94a3b8\"/></g><g id=\"inflow-value\" type=\"svg-ext-value\"><text x=\"83\" y=\"340\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"600\" fill=\"#10243a\">—</text></g><g id=\"fill-start\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Start receipt\" style=\"cursor:pointer\"><rect x=\"72\" y=\"370\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"152\" y=\"396\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Start receipt</text></g><g id=\"fill-stop\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Stop receipt\" style=\"cursor:pointer\"><rect x=\"246\" y=\"370\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#fff1f2\" stroke=\"#fecdd3\"/><text x=\"326\" y=\"396\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#9f1239\">Stop receipt</text></g><text x=\"795\" y=\"232\" font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#10243a\">TRANSFER · P-102</text><text x=\"825\" y=\"267\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Actual pump state</text><g id=\"draw-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"803\" cy=\"262\" r=\"7\" fill=\"#94a3b8\"/></g><g id=\"outflow-value\" type=\"svg-ext-value\"><text x=\"810\" y=\"315\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"600\" fill=\"#10243a\">—</text></g><g id=\"draw-start\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Start transfer\" style=\"cursor:pointer\"><rect x=\"795\" y=\"341\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"875\" y=\"367\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Start transfer</text></g><g id=\"draw-stop\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Stop transfer\" style=\"cursor:pointer\"><rect x=\"969\" y=\"341\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#fff1f2\" stroke=\"#fecdd3\"/><text x=\"1049\" y=\"367\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#9f1239\">Stop transfer</text></g><text x=\"102\" y=\"480\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">XV-101 inlet valve</text><g id=\"inlet-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"80\" cy=\"475\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"825\" y=\"525\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">XV-102 outlet valve</text><g id=\"outlet-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"803\" cy=\"520\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"76\" y=\"518\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">Manual buttons apply in manual mode.</text><text x=\"76\" y=\"543\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">The controller enforces interlocks.</text><rect x=\"24\" y=\"604\" width=\"1152\" height=\"146\" rx=\"16\" fill=\"#fff\"/><text x=\"48\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">CONTROL MODE</text><text x=\"193\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">Auto band</text><g id=\"low-value\" type=\"svg-ext-value\"><text x=\"264\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#10243a\">—</text></g><text x=\"313\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">to</text><g id=\"high-value\" type=\"svg-ext-value\"><text x=\"340\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#10243a\">—</text></g><g id=\"auto-start\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Automatic cycle\" style=\"cursor:pointer\"><rect x=\"48\" y=\"652\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"128\" y=\"678\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Automatic cycle</text></g><g id=\"auto-stop\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Manual mode\" style=\"cursor:pointer\"><rect x=\"222\" y=\"652\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"302\" y=\"678\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Manual mode</text></g><text x=\"79\" y=\"729\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Auto enabled</text><g id=\"auto-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"57\" cy=\"724\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"282\" y=\"729\" font-family=\"Arial,sans-serif\" font-size=\"14\" fill=\"#64748b\">Process link</text><g id=\"plant-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"263\" cy=\"724\" r=\"7\" fill=\"#cbd5e1\"/></g><text x=\"485\" y=\"638\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">High level ≥ 80%</text><g id=\"high-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"463\" cy=\"633\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"485\" y=\"676\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">HH trip ≥ 90%</text><g id=\"trip-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"463\" cy=\"671\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"485\" y=\"714\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Low level ≤ 10%</text><g id=\"low-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"463\" cy=\"709\" r=\"7\" fill=\"#94a3b8\"/></g><g id=\"trip-reset\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Reset trip\" style=\"cursor:pointer\"><rect x=\"795\" y=\"625\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"875\" y=\"651\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Reset trip</text></g><text x=\"795\" y=\"690\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">Reset: manual, receipt OFF, level ≤ 85%.</text><text x=\"795\" y=\"723\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">PLC scan</text><g id=\"scan-value\" type=\"svg-ext-value\"><text x=\"870\" y=\"725\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"600\" fill=\"#10243a\">—</text></g><text x=\"1000\" y=\"723\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">Inventory L</text><g id=\"volume-value\" type=\"svg-ext-value\"><text x=\"1080\" y=\"725\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"600\" fill=\"#10243a\">—</text></g><text x=\"32\" y=\"779\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">Research/industry-informed lab model · Demo parameters · Not API-certified or a physical safety system</text></svg>",
+        "property": {
+          "events": []
+        }
+      }
+    ]
+  },
+  "alarms": [],
+  "texts": [],
+  "recipes": []
+}

@@ -36,7 +36,7 @@ export function buildDiscoverySnapshot({id,runId,startedAt,inventory,plan,result
   }
   for(const connection of result.connections||[]){
    const candidates=assets.filter(a=>a.interfaces.some(i=>i.ipv4===connection.address));if(candidates.length!==1)continue;
-   const target=candidates[0];const ports=new Set([...target.declaredPorts,502,1881,8080,9000]);
+   const target=candidates[0];const ports=new Set([...target.declaredPorts,502,1881,8080,9000,9001]);
    if(!ports.has(connection.port))continue; // Exclude reverse/incoming ephemeral ports.
    observedConnections.push({source:result.originId,target:target.id,address:connection.address,port:connection.port,capturedAt:result.capturedAt,evidence:'Established TCP socket before discovery probes'});
    link(result.originId,target.id,connection.port,'TCP',{kind:'connection',origin:result.originId,checkedAt:result.capturedAt,detail:'Established TCP socket observed before probing'});

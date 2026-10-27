@@ -1,0 +1,17 @@
+{
+  "scenario": "petroleum-tank-v1",
+  "description": "Atmospheric petroleum terminal receipt and transfer tank: educational software emulation",
+  "capacity_l": 20000,
+  "initial_volume_l": 10000,
+  "inlet_rate_l_s": 200,
+  "outlet_rate_l_s": 160,
+  "low_setpoint_pct": 30,
+  "high_setpoint_pct": 70,
+  "high_alarm_pct": 80,
+  "high_high_trip_pct": 90,
+  "trip_reset_below_pct": 85,
+  "low_low_pct": 10,
+  "actuator_watchdog_s": 3,
+  "parameter_origin": "All numerical values are CRUCIBLE demonstration assumptions, not API-prescribed or plant-calibrated values.",
+  "sources": ["https://www.apiwebstore.org/standards/2350", "https://doi.org/10.1016/j.cose.2018.05.002", "https://assets.publishing.service.gov.uk/media/5a759a11ed915d6faf2b441b/7491.pdf"]
+}

@@ -86,3 +86,9 @@ After discovering the environment, open **Security knowledge** in sandbox detail
 ## Phase 4 local AI planning
 
 Start local Ollama with the installed model, then use **AI attack planning** in sandbox details after fresh discovery and security-context generation. Electron selects the objective/origin/scope; a Python/FastAPI service requests a structured local-model proposal; Node validates and stores it. No attack executor is connected. See [the guide](docs/phase4-ai-planning.md) and [checklist](docs/phase4-checklist.md).
+
+## Petroleum terminal demo (FYP-1)
+
+Build the maintained images with `npm run tank:build`, then choose **Sandboxes → Add FUXA demo**. The default demo now contains a native FUXA petroleum tank view with receipt/transfer controls, a separate inventory process, virtual PLC and controlled Modbus path. Existing pipeline records remain available as legacy experiments.
+
+See [scenario sources and limits](docs/petroleum-tank-scenario.md), [demonstration steps](docs/petroleum-tank-demonstration.md) and [acceptance checklist](docs/petroleum-tank-checklist.md). `npm run test:phase1`/`npm run test:tank` verify the new full workflow; `npm run test:phase1:legacy` retains the old pipeline verification.

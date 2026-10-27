@@ -57,7 +57,7 @@ async function inspect(target){
  const connection=await tcp(target);const observation={...target,...connection,checkedAt:new Date().toISOString(),protocol:null};
  if(connection.state==='open'){
   if(target.port===502)observation.protocol=await modbus(target);
-  else if(target.httpCandidate===true||[80,443,1881,8080,8443,9000].includes(target.port)){
+  else if(target.httpCandidate===true||[80,443,1881,8080,8443,9000,9001].includes(target.port)){
    const root=await request(target,'/');
    if(root){observation.protocol={name:root.tls?'HTTPS':'HTTP',statusCode:root.status,server:root.server||null,poweredBy:root.poweredBy||null,tlsCertificateValidated:root.tls?false:null,evidence:'HTTP response'};
     const response=await request(target,'/api/project');

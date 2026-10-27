@@ -1,5 +1,7 @@
 # FYP-1 demonstration: the uploaded FUXA and simulated equipment
 
+> Superseded for the new prepared demonstration on 2 December 2026: use the [petroleum terminal scenario](petroleum-tank-scenario.md) and [current demonstration guide](petroleum-tank-demonstration.md). The text below is preserved as historical proposal/demo context.
+
 This demonstrates a software application communicating with a small emulated
 industrial environment. It is a threshold-based educational process, not validated
 pipeline physics or real equipment. OpenPLC is not an acceptance requirement.

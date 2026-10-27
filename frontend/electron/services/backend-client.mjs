@@ -81,7 +81,7 @@ export class BackendClient {
   }
   reset(id) {return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/reset', {method: 'POST', timeout: 180000});}
   logs(id) {return this.request('/api/sandboxes/' + encodeURIComponent(id) + '/logs');}
-  stageIndustrial() {return this.request('/api/scenarios/oil-gas-pipeline/stage', {method: 'POST'});}
+  stageIndustrial() {return this.request('/api/scenarios/petroleum-tank/stage', {method: 'POST'});}
   discover(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/discovery',{method:'POST',timeout:240000});}
   discovery(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/discovery/latest');}
   plannerStatus() {return this.request('/api/planner/status');}

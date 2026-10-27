@@ -27,7 +27,7 @@ export function normalizeInventory(containers,networks,id,project,application){
   const service=clean(labels['com.docker.compose.service'],80);
   if(!service || names.has(service))throw new PackageError('Discovery requires unique service names; scaled replicas are not supported yet.',409,'DISCOVERY_LIMIT');names.add(service);
   const management=service.startsWith('ingress-');
-  const role=service===application?.service?'Application under test':({plc:'Simulated controller',operations:'Process dashboard','modbus-conduit':'Modbus conduit','scada-conduit':'SCADA conduit'})[service]||(management?'Local access gateway':'Supporting service');
+  const role=service===application?.service?'Application under test':({plc:'Simulated controller',operations:'Process dashboard','tank-process':'Petroleum tank process emulator','modbus-conduit':'Modbus conduit','scada-conduit':'SCADA conduit'})[service]||(management?'Local access gateway':'Supporting service');
   const interfaces=Object.entries(container.NetworkSettings?.Networks||{}).map(([name,entry])=>{
    const network=byNetwork.get(entry.NetworkID);
    if(!network)throw new PackageError('A container is attached to a network outside this experiment. Discovery was cancelled.',409,'OWNERSHIP_CONFLICT');
@@ -38,11 +38,11 @@ export function normalizeInventory(containers,networks,id,project,application){
   const declaredPorts=[...new Set([...Object.keys(container.Config.ExposedPorts||{}),...Object.keys(container.NetworkSettings?.Ports||{})].filter(p=>/^\d+\/tcp$/.test(p)).map(p=>Number(p.split('/')[0])))].filter(p=>p>=1&&p<=65535).slice(0,8);
   if(service===application?.service && Number.isInteger(application.port) && application.port>=1 && application.port<=65535 && !declaredPorts.includes(application.port))declaredPorts.push(application.port);
   const publishedPorts=Object.entries(container.NetworkSettings?.Ports||{}).flatMap(([target,entries])=>(entries||[]).map(e=>({targetPort:Number(target.split('/')[0]),host:clean(e.HostIp,50),hostPort:Number(e.HostPort)}))).slice(0,8);
-  if(['modbus-conduit','scada-conduit'].includes(service)){
-   const value=(container.Config.Env||[]).find(e=>e.startsWith('UPSTREAM='))?.slice(9);
+  if(['modbus-conduit','scada-conduit','plc'].includes(service)){
+   const value=(container.Config.Env||[]).find(e=>e.startsWith(service==='plc'?'CRUCIBLE_PROCESS_URL=':'UPSTREAM='))?.split('=').slice(1).join('=');
    try{const target=new URL(value);if(!target.username&&!target.password&&['http:','tcp:'].includes(target.protocol))forwarding.push({source:service,target:target.hostname,port:Number(target.port)||(target.protocol==='http:'?80:null),protocol:target.protocol==='tcp:'?'TCP':'HTTP',evidence:'Managed gateway configuration'});}catch{}
   }
-  return {id:service,service,name:service===application?.service&&application.verificationAdapter==='fuxa'?'Uploaded FUXA':role,runtimeId:container.Id,image:{reference:clean(container.Config.Image),id:clean(container.Image),versionLabel:labels['org.opencontainers.image.version']?clean(labels['org.opencontainers.image.version'],60):null},state:clean(container.State?.Status,30),runtimeStartedAt:clean(container.State?.StartedAt,40)||null,restartCount:Number(container.RestartCount)||0,health:clean(container.State?.Health?.Status||'not configured',30),management,role:{value:role,evidence:'Configured service role'},interfaces,declaredPorts,publishedPorts};
+  return {id:service,service,name:service===application?.service&&application.verificationAdapter?.startsWith('fuxa')?'Uploaded FUXA':role,runtimeId:container.Id,image:{reference:clean(container.Config.Image),id:clean(container.Image),versionLabel:labels['org.opencontainers.image.version']?clean(labels['org.opencontainers.image.version'],60):null},state:clean(container.State?.Status,30),runtimeStartedAt:clean(container.State?.StartedAt,40)||null,restartCount:Number(container.RestartCount)||0,health:clean(container.State?.Health?.Status||'not configured',30),management,role:{value:role,evidence:'Configured service role'},interfaces,declaredPorts,publishedPorts};
  }).sort((a,b)=>a.id.localeCompare(b.id));
  const result={assets,networks:networkList,forwarding:forwarding.filter(link=>names.has(link.target))};return {...result,fingerprint:inventoryFingerprint(result)};
 }
@@ -60,10 +60,10 @@ export function buildProbePlan(inventory,application){
  }
  const endpoints=[];const owners=new Map();
  for(const asset of inventory.assets.filter(a=>a.state==='running'&&!a.management)){
-  const ports=[...new Set([...asset.declaredPorts,502,1881,8080,9000])].slice(0,8);
+  const ports=[...new Set([...asset.declaredPorts,502,1881,8080,9000,9001])].slice(0,8);
   for(const iface of asset.interfaces.filter(i=>i.probeEligible)){
    if(owners.has(iface.ipv4)&&owners.get(iface.ipv4)!==asset.id)throw new PackageError('Ambiguous managed IP address. Discovery was cancelled.',409,'DISCOVERY_SCOPE');owners.set(iface.ipv4,asset.id);
-   for(const port of ports)endpoints.push({assetId:asset.id,address:iface.ipv4,networkId:iface.networkId,networkKey:iface.networkKey,port,httpCandidate:[80,443,1881,8080,8443,9000].includes(port)||asset.id===application?.service&&port===application?.port});
+   for(const port of ports)endpoints.push({assetId:asset.id,address:iface.ipv4,networkId:iface.networkId,networkKey:iface.networkKey,port,httpCandidate:[80,443,1881,8080,8443,9000,9001].includes(port)||asset.id===application?.service&&port===application?.port});
   }
  }
  return {limits:{maxOrigins:12,maxEndpointsPerOrigin:96,concurrency:8,timeoutMs:800},truncated:assets.length>12||fullOrigins.size>0&&endpoints.length>96,jobs:origins.map(origin=>{

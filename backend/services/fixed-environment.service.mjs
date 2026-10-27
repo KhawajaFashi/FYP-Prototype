@@ -5,6 +5,7 @@ import {validateCompose} from './compose-policy.mjs';
 import {PackageError} from '../../shared/archive.mjs';
 
 export const FIXED_SCENARIO_ROOT = fileURLToPath(new URL('../../sandbox/scenarios/oil-gas-pipeline/', import.meta.url));
+export const TANK_SCENARIO_ROOT=fileURLToPath(new URL('../../sandbox/scenarios/petroleum-tank/',import.meta.url));
 export const INFRASTRUCTURE_SETTINGS = Object.freeze({
   CRUCIBLE_ENVIRONMENT: 'oil-gas-pipeline',
   CRUCIBLE_MODBUS_HOST: 'modbus-conduit', CRUCIBLE_MODBUS_PORT: '502'
@@ -28,19 +29,21 @@ async function readApplicationSettings(directory, serviceNames, gateways) {
   const verificationPath = settings.verificationPath ?? '/crucible/infrastructure';
   if (typeof verificationPath !== 'string' || !/^\/[a-zA-Z0-9/_-]*$/.test(verificationPath)) throw new PackageError('verificationPath must be a local HTTP path, for example /crucible/infrastructure.');
   const verificationAdapter=settings.verificationAdapter || 'contract';
-  if(!['contract','fuxa'].includes(verificationAdapter)) throw new PackageError('Supported verification adapters are contract and fuxa.');
-  if(verificationAdapter==='fuxa' && port===null) throw new PackageError('The FUXA adapter needs a published HTTP container port.');
+  if(!['contract','fuxa','fuxa-tank'].includes(verificationAdapter)) throw new PackageError('Supported verification adapters are contract, fuxa and fuxa-tank.');
+  if(verificationAdapter.startsWith('fuxa') && port===null) throw new PackageError('The FUXA adapter needs a published HTTP container port.');
   return {service, port, verificationPath, verificationAdapter};
 }
 
 // Every upload receives the same maintained infrastructure, in its own project.
 // Uploaded networks cannot replace the field/control/operations boundaries.
-export async function assembleFixedEnvironment(directory, filename, {scenarioRoot = FIXED_SCENARIO_ROOT} = {}) {
+export async function assembleFixedEnvironment(directory, filename, {scenarioRoot} = {}) {
   const application = await validateCompose(directory, filename);
-  const baseline = await validateCompose(scenarioRoot, 'compose.yaml');
   const ordinary = Object.keys(application.services).filter(name => !name.startsWith('ingress-'));
   const gateways = Object.values(application.services).filter(s => s.image === 'crucible-pipeline-gateway:phase1' && s.ports?.length && s.depends_on?.length);
   const settings = await readApplicationSettings(directory, ordinary, gateways);
+  const tank=settings.verificationAdapter==='fuxa-tank';
+  scenarioRoot ||= tank?TANK_SCENARIO_ROOT:FIXED_SCENARIO_ROOT;
+  const baseline=await validateCompose(scenarioRoot,'compose.yaml');
   if (Object.keys(application.services).length + Object.keys(baseline.services).length > 20) throw new PackageError('This prototype supports at most 20 services including the fixed infrastructure.');
   const serviceNames = Object.fromEntries(Object.keys(application.services).map(name => [name, name.startsWith('ingress-') ? name.replace(/^ingress-/, 'ingress-uploaded-') : 'uploaded-' + name]));
   const networkName = name => name === 'crucible-ingress' ? name : 'uploaded-' + name;
@@ -70,12 +73,12 @@ export async function assembleFixedEnvironment(directory, filename, {scenarioRoo
   for (const [name, volume] of Object.entries(application.volumes)) baseline.volumes[volumeName(name)] = volume;
   const entry = baseline.services[serviceNames[settings.service]];
   entry.networks.control = {};
-  const connectionSettings={...INFRASTRUCTURE_SETTINGS, CRUCIBLE_SCADA_URL:settings.verificationAdapter==='fuxa'?`http://${serviceNames[settings.service]}:${settings.port}`:''};
+  const connectionSettings={...INFRASTRUCTURE_SETTINGS,...(tank?{CRUCIBLE_ENVIRONMENT:'petroleum-tank-v1'}:{}), CRUCIBLE_SCADA_URL:settings.verificationAdapter.startsWith('fuxa')?`http://${serviceNames[settings.service]}:${settings.port}`:''};
   entry.environment = {...entry.environment, ...connectionSettings};
   entry.depends_on = {...(Array.isArray(entry.depends_on) ? Object.fromEntries(entry.depends_on.map(name => [name, {condition:'service_started'}])) : entry.depends_on), 'modbus-conduit':{condition:'service_healthy'}};
   // Only an uploaded SCADA supplies the operations dashboard. Generic packages
   // keep the PLC path, without manufacturing another SCADA application.
-  const dashboardSource = settings.verificationAdapter === 'fuxa' ? 'uploaded' : null;
+  const dashboardSource = settings.verificationAdapter.startsWith('fuxa') ? 'uploaded' : null;
   if (dashboardSource) {
     baseline.services['scada-conduit'].environment.UPSTREAM = connectionSettings.CRUCIBLE_SCADA_URL;
     baseline.services['scada-conduit'].depends_on = {[serviceNames[settings.service]]:{condition:'service_healthy'}};
@@ -86,6 +89,6 @@ export async function assembleFixedEnvironment(directory, filename, {scenarioRoo
   }
   return {
     config: baseline,
-    application: {service:serviceNames[settings.service], port:settings.port, verificationPath:settings.verificationPath, verificationAdapter:settings.verificationAdapter, dashboardSource, zone:'control', infrastructure:'oil-gas-pipeline', settings:connectionSettings}
+    application: {service:serviceNames[settings.service], port:settings.port, verificationPath:settings.verificationPath, verificationAdapter:settings.verificationAdapter, dashboardSource, zone:'control', infrastructure:tank?'petroleum-tank-v1':'oil-gas-pipeline', settings:connectionSettings}
   };
 }
