@@ -75,7 +75,7 @@ test('topology results are marked stale after runtime changes or unavailable run
 test('discovery and stop use the same lifecycle queue',async t=>{
  const {model}=await storage(t);const runtime=new SandboxRuntimeService(model);runtime.recordEvent=async()=>{};const service=new DiscoveryService(model,runtime);service.inventory=async()=>inventory();service.store.save=async()=>{};
  let release,entered;const started=new Promise(resolve=>entered=resolve);let first=true,stopped=false;
- runtime.docker=async(args)=>{if(first){first=false;entered();await new Promise(resolve=>release=resolve);}return {stdout:JSON.stringify({originId:JSON.parse(args[args.indexOf('-e')+1].slice('CRUCIBLE_DISCOVERY_JOB='.length)).originId,observations:[],connections:[]})};};
+ runtime.docker=async(args)=>{if(first){first=false;entered();await new Promise(resolve=>release=resolve);}if(args[0]==='image')return {stdout:'sha256:test'};return {stdout:JSON.stringify({originId:JSON.parse(args[args.indexOf('-e')+1].slice('CRUCIBLE_DISCOVERY_JOB='.length)).originId,observations:[],connections:[]})};};
  const running=service.run(id);await started;const stopping=runtime.operation(id,'stopping',async()=>{stopped=true;});await Promise.resolve();assert.equal(stopped,false);release();await running;await stopping;assert.equal(stopped,true);
 });
 test('discovery HTTP rejects user-supplied targets and invalid IDs without invoking a scan',async t=>{
@@ -84,3 +84,4 @@ test('discovery HTTP rejects user-supplied targets and invalid IDs without invok
  const response=await fetch(base+'/api/sandboxes/'+id+'/discovery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({targets:['host.docker.internal']})});assert.equal(response.status,400);assert.equal(invoked,false);
  const invalid=await fetch(base+'/api/sandboxes/not-an-id/discovery/latest');assert.equal(invalid.status,400);
 });
+

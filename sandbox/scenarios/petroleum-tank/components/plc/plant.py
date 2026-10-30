@@ -16,7 +16,8 @@ expires = last
 def update():
     global last
     now = time.monotonic()
-    model.advance(max(0, min(now, expires)-last))
+    # Only inventory time is accelerated; the actuator watchdog remains wall-clock.
+    model.advance(max(0, min(now, expires)-last) * config.get('simulation_time_scale', 1))
     if now > expires:
         model.inlet = model.outlet = False
     last = now

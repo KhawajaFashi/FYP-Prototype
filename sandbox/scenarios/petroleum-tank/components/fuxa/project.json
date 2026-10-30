@@ -1,7 +1,7 @@
 {
   "general": {
     "name": "CRUCIBLE Petroleum Terminal",
-    "version": "2.0"
+    "version": "3.0"
   },
   "server": {
     "id": "0",
@@ -51,7 +51,7 @@
         },
         "inflow": {
           "id": "inflow",
-          "name": "FI-101 Receipt flow L/s",
+          "name": "FI-101 Receipt flow m³/h",
           "type": "UInt16",
           "address": "2",
           "memaddress": "400000",
@@ -59,7 +59,7 @@
         },
         "outflow": {
           "id": "outflow",
-          "name": "FI-102 Transfer flow L/s",
+          "name": "FI-102 Transfer flow m³/h",
           "type": "UInt16",
           "address": "3",
           "memaddress": "400000",
@@ -107,7 +107,7 @@
         },
         "volume": {
           "id": "volume",
-          "name": "Tank inventory L",
+          "name": "Tank inventory m³",
           "type": "UInt16",
           "address": "9",
           "memaddress": "400000",
@@ -115,7 +115,7 @@
         },
         "capacity": {
           "id": "capacity",
-          "name": "Tank capacity L",
+          "name": "Tank capacity m³",
           "type": "UInt16",
           "address": "10",
           "memaddress": "400000",
@@ -134,6 +134,22 @@
           "name": "Scenario map version",
           "type": "UInt16",
           "address": "12",
+          "memaddress": "400000",
+          "divisor": 1
+        },
+        "timeScale": {
+          "id": "timeScale",
+          "name": "Simulation time multiplier",
+          "type": "UInt16",
+          "address": "13",
+          "memaddress": "400000",
+          "divisor": 1
+        },
+        "designMaxFlow": {
+          "id": "designMaxFlow",
+          "name": "Design receipt rate m³/h",
+          "type": "UInt16",
+          "address": "14",
           "memaddress": "400000",
           "divisor": 1
         },
@@ -380,7 +396,7 @@
                 {
                   "min": -99999,
                   "max": 99999,
-                  "text": "L/s",
+                  "text": "m³/h",
                   "type": 1,
                   "fractionDigits": 0
                 }
@@ -465,7 +481,7 @@
                 {
                   "min": -99999,
                   "max": 99999,
-                  "text": "L/s",
+                  "text": "m³/h",
                   "type": 1,
                   "fractionDigits": 0
                 }
@@ -823,12 +839,12 @@
           },
           "inflow": {
             "id": "inflow",
-            "name": "FI-101 Receipt flow L/s",
+            "name": "FI-101 Receipt flow m³/h",
             "source": "tank"
           },
           "outflow": {
             "id": "outflow",
-            "name": "FI-102 Transfer flow L/s",
+            "name": "FI-102 Transfer flow m³/h",
             "source": "tank"
           },
           "scan": {
@@ -858,12 +874,12 @@
           },
           "volume": {
             "id": "volume",
-            "name": "Tank inventory L",
+            "name": "Tank inventory m³",
             "source": "tank"
           },
           "capacity": {
             "id": "capacity",
-            "name": "Tank capacity L",
+            "name": "Tank capacity m³",
             "source": "tank"
           },
           "plantTick": {
@@ -874,6 +890,16 @@
           "schema": {
             "id": "schema",
             "name": "Scenario map version",
+            "source": "tank"
+          },
+          "timeScale": {
+            "id": "timeScale",
+            "name": "Simulation time multiplier",
+            "source": "tank"
+          },
+          "designMaxFlow": {
+            "id": "designMaxFlow",
+            "name": "Design receipt rate m³/h",
             "source": "tank"
           },
           "fillDemand": {
@@ -947,7 +973,7 @@
             "source": "0"
           }
         },
-        "svgcontent": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1200\" height=\"800\" viewBox=\"0 0 1200 800\"><rect width=\"1200\" height=\"800\" fill=\"#f3f6fa\"/><rect x=\"24\" y=\"24\" width=\"1152\" height=\"120\" rx=\"16\" fill=\"#fff\"/><text x=\"48\" y=\"56\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#0f766e\">CRUCIBLE / TERMINAL OPERATIONS</text><text x=\"48\" y=\"92\" font-family=\"Arial,sans-serif\" font-size=\"29\" fill=\"#10243a\">TK-101 · Petroleum receipt & transfer</text><text x=\"48\" y=\"124\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#64748b\">Live controller data · Real Modbus/TCP · Software-emulated inventory</text><text x=\"916\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">MODBUS LINK</text><g id=\"link-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"930\" cy=\"87\" r=\"9\" fill=\"#cbd5e1\"/></g><text x=\"950\" y=\"92\" font-family=\"Arial,sans-serif\" font-size=\"14\" fill=\"#64748b\">5 = online · 0/3 = stale</text><g id=\"link-value\" type=\"svg-ext-value\"><text x=\"1125\" y=\"92\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"600\" fill=\"#10243a\">—</text></g><rect x=\"24\" y=\"166\" width=\"1152\" height=\"418\" rx=\"16\" fill=\"#fff\"/><g id=\"tank-level\" type=\"svg-ext-gauge_progress\"><rect id=\"A-GXP_tank\" x=\"458\" y=\"235\" width=\"284\" height=\"270\" rx=\"18\" fill=\"#edf4f6\"/><rect id=\"B-GXP_tank\" x=\"458\" y=\"505\" width=\"284\" height=\"0\" fill=\"#14b8a6\"/><rect x=\"458\" y=\"235\" width=\"284\" height=\"270\" rx=\"18\" fill=\"none\" stroke=\"#547286\" stroke-width=\"3\"/></g><text x=\"480\" y=\"208\" font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#10243a\">TK-101 · Atmospheric storage</text><text x=\"538\" y=\"550\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">LT-101</text><g id=\"level-value\" type=\"svg-ext-value\"><text x=\"610\" y=\"553\" font-family=\"Arial,sans-serif\" font-size=\"27\" font-weight=\"600\" fill=\"#10243a\">—</text></g><path d=\"M 230 290 H 454 M 746 449 H 970\" fill=\"none\" stroke=\"#90a8b8\" stroke-width=\"9\"/><circle cx=\"237\" cy=\"290\" r=\"26\" fill=\"#e6f3f3\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M 226 278 L 252 290 L 226 302 Z\" fill=\"#0f766e\"/><circle cx=\"967\" cy=\"449\" r=\"26\" fill=\"#e6f3f3\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M 955 437 L 981 449 L 955 461 Z\" fill=\"#0f766e\"/><text x=\"72\" y=\"211\" font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#10243a\">RECEIPT · P-101</text><text x=\"102\" y=\"246\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Actual pump state</text><g id=\"fill-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"80\" cy=\"241\" r=\"7\" fill=\"#94a3b8\"/></g><g id=\"inflow-value\" type=\"svg-ext-value\"><text x=\"83\" y=\"340\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"600\" fill=\"#10243a\">—</text></g><g id=\"fill-start\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Start receipt\" style=\"cursor:pointer\"><rect x=\"72\" y=\"370\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"152\" y=\"396\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Start receipt</text></g><g id=\"fill-stop\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Stop receipt\" style=\"cursor:pointer\"><rect x=\"246\" y=\"370\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#fff1f2\" stroke=\"#fecdd3\"/><text x=\"326\" y=\"396\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#9f1239\">Stop receipt</text></g><text x=\"795\" y=\"232\" font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#10243a\">TRANSFER · P-102</text><text x=\"825\" y=\"267\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Actual pump state</text><g id=\"draw-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"803\" cy=\"262\" r=\"7\" fill=\"#94a3b8\"/></g><g id=\"outflow-value\" type=\"svg-ext-value\"><text x=\"810\" y=\"315\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"600\" fill=\"#10243a\">—</text></g><g id=\"draw-start\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Start transfer\" style=\"cursor:pointer\"><rect x=\"795\" y=\"341\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"875\" y=\"367\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Start transfer</text></g><g id=\"draw-stop\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Stop transfer\" style=\"cursor:pointer\"><rect x=\"969\" y=\"341\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#fff1f2\" stroke=\"#fecdd3\"/><text x=\"1049\" y=\"367\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#9f1239\">Stop transfer</text></g><text x=\"102\" y=\"480\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">XV-101 inlet valve</text><g id=\"inlet-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"80\" cy=\"475\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"825\" y=\"525\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">XV-102 outlet valve</text><g id=\"outlet-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"803\" cy=\"520\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"76\" y=\"518\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">Manual buttons apply in manual mode.</text><text x=\"76\" y=\"543\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">The controller enforces interlocks.</text><rect x=\"24\" y=\"604\" width=\"1152\" height=\"146\" rx=\"16\" fill=\"#fff\"/><text x=\"48\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">CONTROL MODE</text><text x=\"193\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">Auto band</text><g id=\"low-value\" type=\"svg-ext-value\"><text x=\"264\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#10243a\">—</text></g><text x=\"313\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">to</text><g id=\"high-value\" type=\"svg-ext-value\"><text x=\"340\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#10243a\">—</text></g><g id=\"auto-start\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Automatic cycle\" style=\"cursor:pointer\"><rect x=\"48\" y=\"652\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"128\" y=\"678\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Automatic cycle</text></g><g id=\"auto-stop\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Manual mode\" style=\"cursor:pointer\"><rect x=\"222\" y=\"652\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"302\" y=\"678\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Manual mode</text></g><text x=\"79\" y=\"729\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Auto enabled</text><g id=\"auto-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"57\" cy=\"724\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"282\" y=\"729\" font-family=\"Arial,sans-serif\" font-size=\"14\" fill=\"#64748b\">Process link</text><g id=\"plant-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"263\" cy=\"724\" r=\"7\" fill=\"#cbd5e1\"/></g><text x=\"485\" y=\"638\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">High level ≥ 80%</text><g id=\"high-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"463\" cy=\"633\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"485\" y=\"676\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">HH trip ≥ 90%</text><g id=\"trip-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"463\" cy=\"671\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"485\" y=\"714\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Low level ≤ 10%</text><g id=\"low-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"463\" cy=\"709\" r=\"7\" fill=\"#94a3b8\"/></g><g id=\"trip-reset\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Reset trip\" style=\"cursor:pointer\"><rect x=\"795\" y=\"625\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"875\" y=\"651\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Reset trip</text></g><text x=\"795\" y=\"690\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">Reset: manual, receipt OFF, level ≤ 85%.</text><text x=\"795\" y=\"723\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">PLC scan</text><g id=\"scan-value\" type=\"svg-ext-value\"><text x=\"870\" y=\"725\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"600\" fill=\"#10243a\">—</text></g><text x=\"1000\" y=\"723\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">Inventory L</text><g id=\"volume-value\" type=\"svg-ext-value\"><text x=\"1080\" y=\"725\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"600\" fill=\"#10243a\">—</text></g><text x=\"32\" y=\"779\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">Research/industry-informed lab model · Demo parameters · Not API-certified or a physical safety system</text></svg>",
+        "svgcontent": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1200\" height=\"800\" viewBox=\"0 0 1200 800\"><rect width=\"1200\" height=\"800\" fill=\"#f3f6fa\"/><rect x=\"24\" y=\"24\" width=\"1152\" height=\"120\" rx=\"16\" fill=\"#fff\"/><text x=\"48\" y=\"56\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#0f766e\">CRUCIBLE / TERMINAL OPERATIONS</text><text x=\"48\" y=\"92\" font-family=\"Arial,sans-serif\" font-size=\"29\" fill=\"#10243a\">TK-101 · Petroleum receipt & transfer</text><text x=\"48\" y=\"124\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#64748b\">Live Modbus data · Buncefield-derived parameters · Time ×360 (1 s = 6 simulated min)</text><text x=\"916\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">MODBUS LINK</text><g id=\"link-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"930\" cy=\"87\" r=\"9\" fill=\"#cbd5e1\"/></g><text x=\"950\" y=\"92\" font-family=\"Arial,sans-serif\" font-size=\"14\" fill=\"#64748b\">5 = online · 0/3 = stale</text><g id=\"link-value\" type=\"svg-ext-value\"><text x=\"1125\" y=\"92\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"600\" fill=\"#10243a\">—</text></g><rect x=\"24\" y=\"166\" width=\"1152\" height=\"418\" rx=\"16\" fill=\"#fff\"/><g id=\"tank-level\" type=\"svg-ext-gauge_progress\"><rect id=\"A-GXP_tank\" x=\"458\" y=\"235\" width=\"284\" height=\"270\" rx=\"18\" fill=\"#edf4f6\"/><rect id=\"B-GXP_tank\" x=\"458\" y=\"505\" width=\"284\" height=\"0\" fill=\"#14b8a6\"/><rect x=\"458\" y=\"235\" width=\"284\" height=\"270\" rx=\"18\" fill=\"none\" stroke=\"#547286\" stroke-width=\"3\"/></g><text x=\"480\" y=\"208\" font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#10243a\">TK-101 · Atmospheric storage</text><text x=\"538\" y=\"550\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">LT-101</text><g id=\"level-value\" type=\"svg-ext-value\"><text x=\"610\" y=\"553\" font-family=\"Arial,sans-serif\" font-size=\"27\" font-weight=\"600\" fill=\"#10243a\">—</text></g><path d=\"M 230 290 H 454 M 746 449 H 970\" fill=\"none\" stroke=\"#90a8b8\" stroke-width=\"9\"/><circle cx=\"237\" cy=\"290\" r=\"26\" fill=\"#e6f3f3\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M 226 278 L 252 290 L 226 302 Z\" fill=\"#0f766e\"/><circle cx=\"967\" cy=\"449\" r=\"26\" fill=\"#e6f3f3\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M 955 437 L 981 449 L 955 461 Z\" fill=\"#0f766e\"/><text x=\"72\" y=\"211\" font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#10243a\">RECEIPT · P-101</text><text x=\"102\" y=\"246\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Actual pump state</text><g id=\"fill-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"80\" cy=\"241\" r=\"7\" fill=\"#94a3b8\"/></g><g id=\"inflow-value\" type=\"svg-ext-value\"><text x=\"83\" y=\"340\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"600\" fill=\"#10243a\">—</text></g><g id=\"fill-start\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Start receipt\" style=\"cursor:pointer\"><rect x=\"72\" y=\"370\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"152\" y=\"396\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Start receipt</text></g><g id=\"fill-stop\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Stop receipt\" style=\"cursor:pointer\"><rect x=\"246\" y=\"370\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#fff1f2\" stroke=\"#fecdd3\"/><text x=\"326\" y=\"396\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#9f1239\">Stop receipt</text></g><text x=\"795\" y=\"232\" font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#10243a\">TRANSFER · P-102</text><text x=\"825\" y=\"267\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Actual pump state</text><g id=\"draw-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"803\" cy=\"262\" r=\"7\" fill=\"#94a3b8\"/></g><g id=\"outflow-value\" type=\"svg-ext-value\"><text x=\"810\" y=\"315\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"600\" fill=\"#10243a\">—</text></g><g id=\"draw-start\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Start transfer\" style=\"cursor:pointer\"><rect x=\"795\" y=\"341\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"875\" y=\"367\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Start transfer</text></g><g id=\"draw-stop\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Stop transfer\" style=\"cursor:pointer\"><rect x=\"969\" y=\"341\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#fff1f2\" stroke=\"#fecdd3\"/><text x=\"1049\" y=\"367\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#9f1239\">Stop transfer</text></g><text x=\"102\" y=\"480\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">XV-101 inlet valve</text><g id=\"inlet-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"80\" cy=\"475\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"825\" y=\"525\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">XV-102 outlet valve</text><g id=\"outlet-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"803\" cy=\"520\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"76\" y=\"518\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">Manual buttons apply in manual mode.</text><text x=\"76\" y=\"543\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">The controller enforces interlocks.</text><rect x=\"24\" y=\"604\" width=\"1152\" height=\"146\" rx=\"16\" fill=\"#fff\"/><text x=\"48\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">CONTROL MODE</text><text x=\"193\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">Auto band</text><g id=\"low-value\" type=\"svg-ext-value\"><text x=\"264\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#10243a\">—</text></g><text x=\"313\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">to</text><g id=\"high-value\" type=\"svg-ext-value\"><text x=\"340\" y=\"634\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#10243a\">—</text></g><g id=\"auto-start\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Automatic cycle\" style=\"cursor:pointer\"><rect x=\"48\" y=\"652\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"128\" y=\"678\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Automatic cycle</text></g><g id=\"auto-stop\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Manual mode\" style=\"cursor:pointer\"><rect x=\"222\" y=\"652\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"302\" y=\"678\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Manual mode</text></g><text x=\"79\" y=\"729\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Auto enabled</text><g id=\"auto-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"57\" cy=\"724\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"282\" y=\"729\" font-family=\"Arial,sans-serif\" font-size=\"14\" fill=\"#64748b\">Process link</text><g id=\"plant-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"263\" cy=\"724\" r=\"7\" fill=\"#cbd5e1\"/></g><text x=\"485\" y=\"638\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">High level ≥ 92.58%</text><g id=\"high-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"463\" cy=\"633\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"485\" y=\"676\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">HH trip ≥ 96.29%</text><g id=\"trip-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"463\" cy=\"671\" r=\"7\" fill=\"#94a3b8\"/></g><text x=\"485\" y=\"714\" font-family=\"Arial,sans-serif\" font-size=\"15\" fill=\"#334155\">Low level ≤ 10%</text><g id=\"low-lamp\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"463\" cy=\"709\" r=\"7\" fill=\"#94a3b8\"/></g><g id=\"trip-reset\" type=\"svg-ext-shapes\" role=\"button\" aria-label=\"Reset trip\" style=\"cursor:pointer\"><rect x=\"795\" y=\"625\" width=\"160\" height=\"42\" rx=\"8\" fill=\"#e6f3f3\" stroke=\"#b3dada\"/><text x=\"875\" y=\"651\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#115e59\">Reset trip</text></g><text x=\"795\" y=\"690\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">Reset: manual, receipt OFF, level ≤ 90%.</text><text x=\"795\" y=\"723\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">PLC scan</text><g id=\"scan-value\" type=\"svg-ext-value\"><text x=\"870\" y=\"725\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"600\" fill=\"#10243a\">—</text></g><text x=\"1000\" y=\"723\" font-family=\"Arial,sans-serif\" font-size=\"12\" fill=\"#64748b\">Inventory m³</text><g id=\"volume-value\" type=\"svg-ext-value\"><text x=\"1080\" y=\"725\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"600\" fill=\"#10243a\">—</text></g><text x=\"32\" y=\"779\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#64748b\">6,000 m³ capacity · Receipt 550 m³/h · Source/derived/lab choices documented · Not API-certified</text></svg>",
         "property": {
           "events": []
         }

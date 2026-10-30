@@ -10,16 +10,18 @@ async function readModbus() {
     const fail = error => {socket.destroy();reject(error);};
     socket.setTimeout(3500, () => fail(new Error('PLC response timed out.')));
     socket.on('error', fail);
-    socket.on('connect', () => socket.write(Buffer.from([0x43,0x52,0,0,0,6,1,3,0,0,0,4])));
+    socket.on('connect', () => socket.write(Buffer.from([0x43,0x52,0,0,0,6,1,3,0,0,0,tank?14:4])));
     socket.on('data', chunk => {
       buffer = Buffer.concat([buffer,chunk]);
       if (buffer.length > 260) return fail(new Error('Invalid Modbus response length.'));
       if (buffer.length < 7 || buffer.length < buffer.readUInt16BE(4)+6) return;
       socket.destroy();
-      if (buffer.readUInt16BE(0)!==0x4352 || buffer[7]!==3 || buffer[8]!==8 || buffer.length!==17) return reject(new Error('The PLC rejected the register read.'));
-      resolve(tank?{levelPct:buffer.readUInt16BE(9)/100,inflow:buffer.readUInt16BE(11),outflow:buffer.readUInt16BE(13),scan:buffer.readUInt16BE(15)}:{pressureKpa:buffer.readUInt16BE(9),flowM3h:buffer.readUInt16BE(11),tripKpa:buffer.readUInt16BE(13),scan:buffer.readUInt16BE(15)});
+      const bytes=tank?28:8;
+      if (buffer.readUInt16BE(0)!==0x4352 || buffer[7]!==3 || buffer[8]!==bytes || buffer.length!==bytes+9) return reject(new Error('The PLC rejected the register read.'));
+      const schema=tank?buffer.readUInt16BE(31):null;
+      resolve(tank?{levelPct:buffer.readUInt16BE(9)/100,inflow:buffer.readUInt16BE(11),outflow:buffer.readUInt16BE(13),flowUnit:schema===3?'m³/h':'L/s',scan:buffer.readUInt16BE(15),capacity:buffer.readUInt16BE(27),schema,timeScale:buffer.readUInt16BE(33)}:{pressureKpa:buffer.readUInt16BE(9),flowM3h:buffer.readUInt16BE(11),tripKpa:buffer.readUInt16BE(13),scan:buffer.readUInt16BE(15)});
     });
-    socket.on('end', () => {if (buffer.length < 17) fail(new Error('PLC connection closed before a complete response.'));});
+    socket.on('end', () => {if (buffer.length < (tank?37:17)) fail(new Error('PLC connection closed before a complete response.'));});
   });
 }
 async function requestJSON(url) {
@@ -54,13 +56,13 @@ if(settings.port) {
     const base=`http://${settings.service}:${settings.port}`;
     let body;
     if(settings.verificationAdapter.startsWith('fuxa')) {
-      const endpoint=base+'/api/getTagValue?ids='+encodeURIComponent(JSON.stringify(tank?['level','inflow','outflow','scan','plantOnline']:['pressure','flow','scan']));
+      const endpoint=base+'/api/getTagValue?ids='+encodeURIComponent(JSON.stringify(tank?['level','inflow','outflow','scan','plantOnline','capacity','schema']:['pressure','flow','scan']));
       const tags=await readFreshTags(endpoint);
       result.network.scada={ok:true,service:settings.service,readings:tags};
       if(tank){
         const after=await readModbus();
         const before=result.network.modbus.readings;
-        const consistent=result.network.modbus.ok&&(tags.plantOnline===true||tags.plantOnline===1)&&Number.isFinite(tags.scan)&&tags.level>=Math.min(before.levelPct,after.levelPct)-.05&&tags.level<=Math.max(before.levelPct,after.levelPct)+.05;
+        const consistent=result.network.modbus.ok&&(tags.plantOnline===true||tags.plantOnline===1)&&tags.schema===before.schema&&tags.schema===after.schema&&tags.capacity===after.capacity&&Number.isFinite(tags.scan)&&tags.level>=Math.min(before.levelPct,after.levelPct)-.05&&tags.level<=Math.max(before.levelPct,after.levelPct)+.05;
         result.application={status:consistent?'confirmed':'unconfirmed',response:{connected:consistent,adapter:'fuxa-tank',tank:tags}};
         result.networkPassed=result.network.modbus.ok&&result.network.scada.ok;
         result.status=consistent?'application_verified':result.networkPassed?'network_verified':'failed';

@@ -1,6 +1,6 @@
 services:
   tank-process:
-    image: crucible-tank-plc:phase1
+    image: crucible-tank-plc:phase1-buncefield-v2
     command: [python, -u, plant.py]
     networks: [field]
     expose: [9001]
@@ -10,7 +10,7 @@ services:
       timeout: 2s
       retries: 6
   plc:
-    image: crucible-tank-plc:phase1
+    image: crucible-tank-plc:phase1-buncefield-v2
     environment: {CRUCIBLE_PROCESS_URL: "http://tank-process:9001"}
     networks: [field]
     depends_on:
@@ -21,7 +21,7 @@ services:
       timeout: 3s
       retries: 6
   operations:
-    image: crucible-tank-operations:phase1
+    image: crucible-tank-operations:phase1-buncefield-v2
     networks: [operations]
     ports: [8080]
     depends_on:

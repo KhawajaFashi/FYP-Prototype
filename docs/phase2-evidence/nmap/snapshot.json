@@ -1,0 +1,3556 @@
+{
+  "schemaVersion": 1,
+  "capabilities": [
+    "asset_inventory",
+    "topology",
+    "software_identity_v1"
+  ],
+  "sandboxId": "b83387e8-2cb4-4a2f-9718-b75c1a8d3e0a",
+  "runId": "7547d300-762f-4323-abce-6f671c50480b",
+  "startedAt": "2026-12-05T14:55:54.007Z",
+  "capturedAt": "2026-12-05T14:56:19.751Z",
+  "status": "complete",
+  "inventoryFingerprint": "bea7380cd13ba9c54cf1c7840ed889dce981bc70684305ae2f97979291f32997",
+  "changedDuringRun": false,
+  "scope": {
+    "engines": [
+      {
+        "origin": "uploaded-application",
+        "name": "Nmap",
+        "version": "7.99",
+        "scanType": "TCP connect",
+        "serviceDetection": false
+      },
+      {
+        "origin": "plc",
+        "name": "Nmap",
+        "version": "7.99",
+        "scanType": "TCP connect",
+        "serviceDetection": false
+      },
+      {
+        "origin": "operations",
+        "name": "Nmap",
+        "version": "7.99",
+        "scanType": "TCP connect",
+        "serviceDetection": false
+      },
+      {
+        "origin": "modbus-conduit",
+        "name": "Nmap",
+        "version": "7.99",
+        "scanType": "TCP connect",
+        "serviceDetection": false
+      },
+      {
+        "origin": "scada-conduit",
+        "name": "Nmap",
+        "version": "7.99",
+        "scanType": "TCP connect",
+        "serviceDetection": false
+      },
+      {
+        "origin": "tank-process",
+        "name": "Nmap",
+        "version": "7.99",
+        "scanType": "TCP connect",
+        "serviceDetection": false
+      }
+    ],
+    "method": "Owned Docker inventory and installed metadata, Nmap TCP connect discovery, and bounded HTTP/read-only Modbus enrichment",
+    "applicationService": "uploaded-application",
+    "arbitraryTargetsAllowed": false,
+    "limits": {
+      "maxOrigins": 12,
+      "maxEndpointsPerOrigin": 96,
+      "concurrency": 8,
+      "timeoutMs": 800
+    },
+    "origins": [
+      {
+        "service": "uploaded-application",
+        "fullMatrix": true,
+        "endpointCount": 45
+      },
+      {
+        "service": "plc",
+        "fullMatrix": true,
+        "endpointCount": 45
+      },
+      {
+        "service": "operations",
+        "fullMatrix": true,
+        "endpointCount": 45
+      },
+      {
+        "service": "modbus-conduit",
+        "fullMatrix": false,
+        "endpointCount": 1
+      },
+      {
+        "service": "scada-conduit",
+        "fullMatrix": false,
+        "endpointCount": 1
+      },
+      {
+        "service": "tank-process",
+        "fullMatrix": false,
+        "endpointCount": 0
+      }
+    ],
+    "notes": [
+      "Role and Purdue assignments come from maintained configuration; addresses and membership come from runtime inspection.",
+      "A successful probe confirms reachability at capture time, not normal application traffic or authorization policy.",
+      "Closed, timed-out and unreachable checks are observations, not proof of a firewall rule.",
+      "Device project configuration is not a software-version fingerprint.",
+      "Version labels are image metadata; missing product versions remain unknown. Installed package metadata and HTTP headers remain separately attributed reported evidence.",
+      "Software collection reads fixed package manifests/distribution metadata and installed interpreter versions inside owned running containers; unsupported products remain unknown.",
+      "Established connections are a point-in-time IPv4 socket snapshot, not packet capture.",
+      "Nmap performs unprivileged TCP connect scans only: no OS detection, service-version payloads or NSE scripts. Protocol confirmation and package metadata are separately collected by CRUCIBLE."
+    ]
+  },
+  "assets": [
+    {
+      "id": "ingress-operations-8080",
+      "service": "ingress-operations-8080",
+      "name": "Local access gateway",
+      "runtimeId": "5eb0750e9ce259b8e4500da561dfdc6a23718d8fa877503a8575eb2f7a684254",
+      "image": {
+        "reference": "crucible-pipeline-gateway:phase1",
+        "id": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+        "versionLabel": null
+      },
+      "state": "running",
+      "runtimeStartedAt": "2026-12-05T14:55:03.305367621Z",
+      "restartCount": 0,
+      "health": "healthy",
+      "management": true,
+      "role": {
+        "value": "Local access gateway",
+        "evidence": "Configured service role"
+      },
+      "interfaces": [
+        {
+          "networkId": "3defd49afd8d5ec219b0ac21a62d0b43884a2c99274861382588503512f3583b",
+          "networkKey": "crucible-ingress",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_crucible-ingress",
+          "zone": null,
+          "ipv4": "192.168.112.3",
+          "probeEligible": false
+        },
+        {
+          "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+          "networkKey": "operations",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_operations",
+          "zone": "operations",
+          "ipv4": "192.168.96.3",
+          "probeEligible": true
+        }
+      ],
+      "declaredPorts": [
+        8080
+      ],
+      "publishedPorts": [
+        {
+          "targetPort": 8080,
+          "host": "127.0.0.1",
+          "hostPort": 32781
+        }
+      ],
+      "endpoints": [],
+      "deviceConfigurations": [],
+      "software": {
+        "status": "identified",
+        "reason": null,
+        "entries": [
+          {
+            "name": "Node.js",
+            "version": "22.23.3",
+            "kind": "runtime",
+            "source": "runtime_interpreter",
+            "confidence": "direct",
+            "evidence": "Version returned by the installed interpreter; application use is not inferred"
+          }
+        ],
+        "notes": [
+          "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+          "An installed interpreter or library does not prove that every application request uses it.",
+          "Image tags, project versions, port numbers and configured roles are not software versions."
+        ]
+      }
+    },
+    {
+      "id": "ingress-uploaded-application-1881",
+      "service": "ingress-uploaded-application-1881",
+      "name": "Local access gateway",
+      "runtimeId": "7d284bff2dece02cfcb042dc69a7d7095a6af11d65548a70662579bae4abaab2",
+      "image": {
+        "reference": "crucible-pipeline-gateway:phase1",
+        "id": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+        "versionLabel": null
+      },
+      "state": "running",
+      "runtimeStartedAt": "2026-12-05T14:54:53.432409838Z",
+      "restartCount": 0,
+      "health": "healthy",
+      "management": true,
+      "role": {
+        "value": "Local access gateway",
+        "evidence": "Configured service role"
+      },
+      "interfaces": [
+        {
+          "networkId": "3defd49afd8d5ec219b0ac21a62d0b43884a2c99274861382588503512f3583b",
+          "networkKey": "crucible-ingress",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_crucible-ingress",
+          "zone": null,
+          "ipv4": "192.168.112.2",
+          "probeEligible": false
+        },
+        {
+          "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+          "networkKey": "uploaded-default",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_uploaded-default",
+          "zone": null,
+          "ipv4": "192.168.144.2",
+          "probeEligible": true
+        }
+      ],
+      "declaredPorts": [
+        8080
+      ],
+      "publishedPorts": [
+        {
+          "targetPort": 8080,
+          "host": "127.0.0.1",
+          "hostPort": 32780
+        }
+      ],
+      "endpoints": [],
+      "deviceConfigurations": [],
+      "software": {
+        "status": "identified",
+        "reason": null,
+        "entries": [
+          {
+            "name": "Node.js",
+            "version": "22.23.3",
+            "kind": "runtime",
+            "source": "runtime_interpreter",
+            "confidence": "direct",
+            "evidence": "Version returned by the installed interpreter; application use is not inferred"
+          }
+        ],
+        "notes": [
+          "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+          "An installed interpreter or library does not prove that every application request uses it.",
+          "Image tags, project versions, port numbers and configured roles are not software versions."
+        ]
+      }
+    },
+    {
+      "id": "modbus-conduit",
+      "service": "modbus-conduit",
+      "name": "Modbus conduit",
+      "runtimeId": "9260a50a1b1ee8915ef992003274df974d0eeef5d013a8ea82cab7c63f315ae7",
+      "image": {
+        "reference": "crucible-pipeline-gateway:phase1",
+        "id": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+        "versionLabel": null
+      },
+      "state": "running",
+      "runtimeStartedAt": "2026-12-05T14:54:49.147173518Z",
+      "restartCount": 0,
+      "health": "healthy",
+      "management": false,
+      "role": {
+        "value": "Modbus conduit",
+        "evidence": "Configured service role"
+      },
+      "interfaces": [
+        {
+          "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+          "networkKey": "control",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_control",
+          "zone": "control",
+          "ipv4": "192.168.128.1",
+          "probeEligible": true
+        },
+        {
+          "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+          "networkKey": "field",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_field",
+          "zone": "field",
+          "ipv4": "192.168.160.3",
+          "probeEligible": true
+        }
+      ],
+      "declaredPorts": [],
+      "publishedPorts": [],
+      "endpoints": [
+        {
+          "id": "192.168.128.1:502",
+          "address": "192.168.128.1",
+          "port": 502,
+          "protocol": {
+            "name": "Modbus/TCP",
+            "functionCode": 3,
+            "unitId": 1,
+            "registerStart": 0,
+            "registers": [
+              5000,
+              0,
+              0,
+              145
+            ],
+            "evidence": "Holding-register read response"
+          },
+          "checkedFrom": [
+            "uploaded-application"
+          ],
+          "configuration": null
+        },
+        {
+          "id": "192.168.160.3:502",
+          "address": "192.168.160.3",
+          "port": 502,
+          "protocol": {
+            "name": "Modbus/TCP",
+            "functionCode": 3,
+            "unitId": 1,
+            "registerStart": 0,
+            "registers": [
+              5000,
+              0,
+              0,
+              152
+            ],
+            "evidence": "Holding-register read response"
+          },
+          "checkedFrom": [
+            "plc"
+          ],
+          "configuration": null
+        }
+      ],
+      "deviceConfigurations": [],
+      "software": {
+        "status": "identified",
+        "reason": null,
+        "entries": [
+          {
+            "name": "Node.js",
+            "version": "22.23.3",
+            "kind": "runtime",
+            "source": "runtime_interpreter",
+            "confidence": "direct",
+            "evidence": "Version returned by the installed interpreter; application use is not inferred"
+          }
+        ],
+        "notes": [
+          "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+          "An installed interpreter or library does not prove that every application request uses it.",
+          "Image tags, project versions, port numbers and configured roles are not software versions."
+        ]
+      }
+    },
+    {
+      "id": "operations",
+      "service": "operations",
+      "name": "Process dashboard",
+      "runtimeId": "8f28b2e8fae07f40cd52d2b22c61111367c382a55a7c2f5b70add8008834db8e",
+      "image": {
+        "reference": "crucible-tank-operations:phase1-buncefield-v2",
+        "id": "sha256:466711d8c61f937348229f9b1c8a7ca960d6b8ac6a3f872d3f776ba31f0899e2",
+        "versionLabel": null
+      },
+      "state": "running",
+      "runtimeStartedAt": "2026-12-05T14:55:02.898966874Z",
+      "restartCount": 0,
+      "health": "healthy",
+      "management": false,
+      "role": {
+        "value": "Process dashboard",
+        "evidence": "Configured service role"
+      },
+      "interfaces": [
+        {
+          "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+          "networkKey": "operations",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_operations",
+          "zone": "operations",
+          "ipv4": "192.168.96.2",
+          "probeEligible": true
+        }
+      ],
+      "declaredPorts": [],
+      "publishedPorts": [],
+      "endpoints": [
+        {
+          "id": "192.168.96.2:8080",
+          "address": "192.168.96.2",
+          "port": 8080,
+          "protocol": {
+            "name": "HTTP",
+            "statusCode": 200,
+            "server": null,
+            "poweredBy": null,
+            "tlsCertificateValidated": null,
+            "evidence": "HTTP response"
+          },
+          "checkedFrom": [
+            "operations"
+          ],
+          "configuration": null
+        }
+      ],
+      "deviceConfigurations": [],
+      "software": {
+        "status": "identified",
+        "reason": null,
+        "entries": [
+          {
+            "name": "Node.js",
+            "version": "22.23.3",
+            "kind": "runtime",
+            "source": "runtime_interpreter",
+            "confidence": "direct",
+            "evidence": "Version returned by the installed interpreter; application use is not inferred"
+          }
+        ],
+        "notes": [
+          "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+          "An installed interpreter or library does not prove that every application request uses it.",
+          "Image tags, project versions, port numbers and configured roles are not software versions."
+        ]
+      }
+    },
+    {
+      "id": "plc",
+      "service": "plc",
+      "name": "Simulated controller",
+      "runtimeId": "75e639c59590d6e4435e026bb294b6a99f8afd4c007c29cc62f3e20b7d0dc92c",
+      "image": {
+        "reference": "crucible-tank-plc:phase1-buncefield-v2",
+        "id": "sha256:ad81e59b400a82c7cc37b509cb0b195a0cbe3671090d97a72970d5b67ad76010",
+        "versionLabel": null
+      },
+      "state": "running",
+      "runtimeStartedAt": "2026-12-05T14:54:43.31249019Z",
+      "restartCount": 0,
+      "health": "healthy",
+      "management": false,
+      "role": {
+        "value": "Simulated controller",
+        "evidence": "Configured service role"
+      },
+      "interfaces": [
+        {
+          "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+          "networkKey": "field",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_field",
+          "zone": "field",
+          "ipv4": "192.168.160.2",
+          "probeEligible": true
+        }
+      ],
+      "declaredPorts": [],
+      "publishedPorts": [],
+      "endpoints": [
+        {
+          "id": "192.168.160.2:502",
+          "address": "192.168.160.2",
+          "port": 502,
+          "protocol": {
+            "name": "Modbus/TCP",
+            "functionCode": 3,
+            "unitId": 1,
+            "registerStart": 0,
+            "registers": [
+              5000,
+              0,
+              0,
+              152
+            ],
+            "evidence": "Holding-register read response"
+          },
+          "checkedFrom": [
+            "plc",
+            "modbus-conduit"
+          ],
+          "configuration": null
+        },
+        {
+          "id": "192.168.160.2:9000",
+          "address": "192.168.160.2",
+          "port": 9000,
+          "protocol": {
+            "name": "HTTP",
+            "statusCode": 200,
+            "server": "BaseHTTP/0.6 Python/3.11.18",
+            "poweredBy": null,
+            "tlsCertificateValidated": null,
+            "evidence": "HTTP response"
+          },
+          "checkedFrom": [
+            "plc"
+          ],
+          "configuration": null
+        }
+      ],
+      "deviceConfigurations": [],
+      "software": {
+        "status": "identified",
+        "reason": null,
+        "entries": [
+          {
+            "name": "Python",
+            "version": "3.11.18",
+            "kind": "runtime",
+            "source": "runtime_interpreter",
+            "confidence": "direct",
+            "evidence": "Version returned by the installed interpreter; application use is not inferred"
+          },
+          {
+            "name": "Pymodbus",
+            "packageName": "pymodbus",
+            "version": "3.6.9",
+            "kind": "library",
+            "source": "installed_package_metadata",
+            "confidence": "reported",
+            "evidence": "Python distribution metadata: pymodbus"
+          },
+          {
+            "name": "BaseHTTP",
+            "version": "0.6",
+            "kind": "http_component",
+            "source": "http_header",
+            "confidence": "reported",
+            "evidence": "Server: BaseHTTP/0.6 Python/3.11.18",
+            "endpointId": "192.168.160.2:9000"
+          }
+        ],
+        "notes": [
+          "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+          "An installed interpreter or library does not prove that every application request uses it.",
+          "Image tags, project versions, port numbers and configured roles are not software versions."
+        ]
+      }
+    },
+    {
+      "id": "scada-conduit",
+      "service": "scada-conduit",
+      "name": "SCADA conduit",
+      "runtimeId": "1ac84ec5a46ea74d279e356e7545bc503a12f0887d6b4abf8216027933d98d20",
+      "image": {
+        "reference": "crucible-pipeline-gateway:phase1",
+        "id": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+        "versionLabel": null
+      },
+      "state": "running",
+      "runtimeStartedAt": "2026-12-05T14:54:58.953467615Z",
+      "restartCount": 0,
+      "health": "healthy",
+      "management": false,
+      "role": {
+        "value": "SCADA conduit",
+        "evidence": "Configured service role"
+      },
+      "interfaces": [
+        {
+          "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+          "networkKey": "control",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_control",
+          "zone": "control",
+          "ipv4": "192.168.128.3",
+          "probeEligible": true
+        },
+        {
+          "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+          "networkKey": "operations",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_operations",
+          "zone": "operations",
+          "ipv4": "192.168.96.1",
+          "probeEligible": true
+        }
+      ],
+      "declaredPorts": [],
+      "publishedPorts": [],
+      "endpoints": [
+        {
+          "id": "192.168.128.3:8080",
+          "address": "192.168.128.3",
+          "port": 8080,
+          "protocol": {
+            "name": "HTTP",
+            "statusCode": 200,
+            "server": null,
+            "poweredBy": null,
+            "tlsCertificateValidated": null,
+            "evidence": "HTTP response"
+          },
+          "checkedFrom": [
+            "uploaded-application"
+          ],
+          "configuration": {
+            "projectName": "CRUCIBLE Petroleum Terminal",
+            "projectVersion": "3.0",
+            "devices": [
+              {
+                "id": "0",
+                "name": "FUXA Server",
+                "protocol": "FuxaServer",
+                "enabled": true,
+                "endpoint": {
+                  "host": "",
+                  "port": null
+                },
+                "tagCount": 1
+              },
+              {
+                "id": "tank",
+                "name": "PLC-101 Tank controller",
+                "protocol": "ModbusTCP",
+                "enabled": true,
+                "endpoint": {
+                  "host": "modbus-conduit",
+                  "port": 502
+                },
+                "tagCount": 27
+              }
+            ]
+          }
+        },
+        {
+          "id": "192.168.96.1:8080",
+          "address": "192.168.96.1",
+          "port": 8080,
+          "protocol": {
+            "name": "HTTP",
+            "statusCode": 200,
+            "server": null,
+            "poweredBy": null,
+            "tlsCertificateValidated": null,
+            "evidence": "HTTP response"
+          },
+          "checkedFrom": [
+            "operations"
+          ],
+          "configuration": {
+            "projectName": "CRUCIBLE Petroleum Terminal",
+            "projectVersion": "3.0",
+            "devices": [
+              {
+                "id": "0",
+                "name": "FUXA Server",
+                "protocol": "FuxaServer",
+                "enabled": true,
+                "endpoint": {
+                  "host": "",
+                  "port": null
+                },
+                "tagCount": 1
+              },
+              {
+                "id": "tank",
+                "name": "PLC-101 Tank controller",
+                "protocol": "ModbusTCP",
+                "enabled": true,
+                "endpoint": {
+                  "host": "modbus-conduit",
+                  "port": 502
+                },
+                "tagCount": 27
+              }
+            ]
+          }
+        }
+      ],
+      "deviceConfigurations": [],
+      "software": {
+        "status": "identified",
+        "reason": null,
+        "entries": [
+          {
+            "name": "Node.js",
+            "version": "22.23.3",
+            "kind": "runtime",
+            "source": "runtime_interpreter",
+            "confidence": "direct",
+            "evidence": "Version returned by the installed interpreter; application use is not inferred"
+          }
+        ],
+        "notes": [
+          "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+          "An installed interpreter or library does not prove that every application request uses it.",
+          "Image tags, project versions, port numbers and configured roles are not software versions."
+        ]
+      }
+    },
+    {
+      "id": "tank-process",
+      "service": "tank-process",
+      "name": "Petroleum tank process emulator",
+      "runtimeId": "aa40fd8208846d6c156edaa3b34c6ce8c2e91ffbd00170e2ddcf5e20cbec1c6c",
+      "image": {
+        "reference": "crucible-tank-plc:phase1-buncefield-v2",
+        "id": "sha256:ad81e59b400a82c7cc37b509cb0b195a0cbe3671090d97a72970d5b67ad76010",
+        "versionLabel": null
+      },
+      "state": "running",
+      "runtimeStartedAt": "2026-12-05T14:54:39.253797906Z",
+      "restartCount": 0,
+      "health": "healthy",
+      "management": false,
+      "role": {
+        "value": "Petroleum tank process emulator",
+        "evidence": "Configured service role"
+      },
+      "interfaces": [
+        {
+          "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+          "networkKey": "field",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_field",
+          "zone": "field",
+          "ipv4": "192.168.160.1",
+          "probeEligible": true
+        }
+      ],
+      "declaredPorts": [
+        9001
+      ],
+      "publishedPorts": [],
+      "endpoints": [
+        {
+          "id": "192.168.160.1:9001",
+          "address": "192.168.160.1",
+          "port": 9001,
+          "protocol": {
+            "name": "HTTP",
+            "statusCode": 404,
+            "server": "BaseHTTP/0.6 Python/3.11.18",
+            "poweredBy": null,
+            "tlsCertificateValidated": null,
+            "evidence": "HTTP response"
+          },
+          "checkedFrom": [
+            "plc"
+          ],
+          "configuration": null
+        }
+      ],
+      "deviceConfigurations": [],
+      "software": {
+        "status": "identified",
+        "reason": null,
+        "entries": [
+          {
+            "name": "Python",
+            "version": "3.11.18",
+            "kind": "runtime",
+            "source": "runtime_interpreter",
+            "confidence": "direct",
+            "evidence": "Version returned by the installed interpreter; application use is not inferred"
+          },
+          {
+            "name": "Pymodbus",
+            "packageName": "pymodbus",
+            "version": "3.6.9",
+            "kind": "library",
+            "source": "installed_package_metadata",
+            "confidence": "reported",
+            "evidence": "Python distribution metadata: pymodbus"
+          },
+          {
+            "name": "BaseHTTP",
+            "version": "0.6",
+            "kind": "http_component",
+            "source": "http_header",
+            "confidence": "reported",
+            "evidence": "Server: BaseHTTP/0.6 Python/3.11.18",
+            "endpointId": "192.168.160.1:9001"
+          }
+        ],
+        "notes": [
+          "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+          "An installed interpreter or library does not prove that every application request uses it.",
+          "Image tags, project versions, port numbers and configured roles are not software versions."
+        ]
+      }
+    },
+    {
+      "id": "uploaded-application",
+      "service": "uploaded-application",
+      "name": "Uploaded FUXA",
+      "runtimeId": "c1a6513fb1a33d07b983996b72af37fcf454df97734fa83f121567358c777b94",
+      "image": {
+        "reference": "crucible-tank-fuxa:phase1-buncefield-v2",
+        "id": "sha256:eda1af7c7ea342917f5172b5c13dea071b9aba0a6db82c6e202c5d66e5adfd10",
+        "versionLabel": null
+      },
+      "state": "running",
+      "runtimeStartedAt": "2026-12-05T14:54:53.112903191Z",
+      "restartCount": 0,
+      "health": "healthy",
+      "management": false,
+      "role": {
+        "value": "Application under test",
+        "evidence": "Configured service role"
+      },
+      "interfaces": [
+        {
+          "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+          "networkKey": "control",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_control",
+          "zone": "control",
+          "ipv4": "192.168.128.2",
+          "probeEligible": true
+        },
+        {
+          "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+          "networkKey": "uploaded-default",
+          "networkName": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_uploaded-default",
+          "zone": null,
+          "ipv4": "192.168.144.1",
+          "probeEligible": true
+        }
+      ],
+      "declaredPorts": [
+        1881
+      ],
+      "publishedPorts": [],
+      "endpoints": [
+        {
+          "id": "192.168.128.2:1881",
+          "address": "192.168.128.2",
+          "port": 1881,
+          "protocol": {
+            "name": "HTTP",
+            "statusCode": 200,
+            "server": null,
+            "poweredBy": null,
+            "tlsCertificateValidated": null,
+            "evidence": "HTTP response"
+          },
+          "checkedFrom": [
+            "uploaded-application",
+            "scada-conduit"
+          ],
+          "configuration": {
+            "projectName": "CRUCIBLE Petroleum Terminal",
+            "projectVersion": "3.0",
+            "devices": [
+              {
+                "id": "0",
+                "name": "FUXA Server",
+                "protocol": "FuxaServer",
+                "enabled": true,
+                "endpoint": {
+                  "host": "",
+                  "port": null
+                },
+                "tagCount": 1
+              },
+              {
+                "id": "tank",
+                "name": "PLC-101 Tank controller",
+                "protocol": "ModbusTCP",
+                "enabled": true,
+                "endpoint": {
+                  "host": "modbus-conduit",
+                  "port": 502
+                },
+                "tagCount": 27
+              }
+            ]
+          }
+        },
+        {
+          "id": "192.168.144.1:1881",
+          "address": "192.168.144.1",
+          "port": 1881,
+          "protocol": {
+            "name": "HTTP",
+            "statusCode": 200,
+            "server": null,
+            "poweredBy": null,
+            "tlsCertificateValidated": null,
+            "evidence": "HTTP response"
+          },
+          "checkedFrom": [
+            "uploaded-application"
+          ],
+          "configuration": {
+            "projectName": "CRUCIBLE Petroleum Terminal",
+            "projectVersion": "3.0",
+            "devices": [
+              {
+                "id": "0",
+                "name": "FUXA Server",
+                "protocol": "FuxaServer",
+                "enabled": true,
+                "endpoint": {
+                  "host": "",
+                  "port": null
+                },
+                "tagCount": 1
+              },
+              {
+                "id": "tank",
+                "name": "PLC-101 Tank controller",
+                "protocol": "ModbusTCP",
+                "enabled": true,
+                "endpoint": {
+                  "host": "modbus-conduit",
+                  "port": 502
+                },
+                "tagCount": 27
+              }
+            ]
+          }
+        }
+      ],
+      "deviceConfigurations": [
+        {
+          "id": "0",
+          "name": "FUXA Server",
+          "protocol": "FuxaServer",
+          "enabled": true,
+          "endpoint": {
+            "host": "",
+            "port": null
+          },
+          "tagCount": 1,
+          "evidence": "Application project API; configured endpoint, not observed traffic"
+        },
+        {
+          "id": "tank",
+          "name": "PLC-101 Tank controller",
+          "protocol": "ModbusTCP",
+          "enabled": true,
+          "endpoint": {
+            "host": "modbus-conduit",
+            "port": 502
+          },
+          "tagCount": 27,
+          "evidence": "Application project API; configured endpoint, not observed traffic"
+        }
+      ],
+      "software": {
+        "status": "identified",
+        "reason": null,
+        "entries": [
+          {
+            "name": "Node.js",
+            "version": "22.23.4",
+            "kind": "runtime",
+            "source": "runtime_interpreter",
+            "confidence": "direct",
+            "evidence": "Version returned by the installed interpreter; application use is not inferred"
+          },
+          {
+            "name": "FUXA",
+            "packageName": "fuxa-server",
+            "version": "1.3.6-3032",
+            "kind": "application",
+            "source": "installed_package_metadata",
+            "confidence": "reported",
+            "evidence": "/usr/src/app/FUXA/server/package.json"
+          }
+        ],
+        "notes": [
+          "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+          "An installed interpreter or library does not prove that every application request uses it.",
+          "Image tags, project versions, port numbers and configured roles are not software versions."
+        ]
+      }
+    }
+  ],
+  "networks": [
+    {
+      "id": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "key": "control",
+      "name": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_control",
+      "driver": "bridge",
+      "internal": true,
+      "zone": {
+        "id": "control",
+        "name": "Control",
+        "purdueLevel": 2
+      },
+      "kind": "industrial",
+      "subnets": [
+        "192.168.128.0/20"
+      ]
+    },
+    {
+      "id": "3defd49afd8d5ec219b0ac21a62d0b43884a2c99274861382588503512f3583b",
+      "key": "crucible-ingress",
+      "name": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_crucible-ingress",
+      "driver": "bridge",
+      "internal": false,
+      "zone": null,
+      "kind": "management",
+      "subnets": [
+        "192.168.112.0/20"
+      ]
+    },
+    {
+      "id": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "key": "field",
+      "name": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_field",
+      "driver": "bridge",
+      "internal": true,
+      "zone": {
+        "id": "field",
+        "name": "Field",
+        "purdueLevel": 1
+      },
+      "kind": "industrial",
+      "subnets": [
+        "192.168.160.0/20"
+      ]
+    },
+    {
+      "id": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "key": "operations",
+      "name": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_operations",
+      "driver": "bridge",
+      "internal": true,
+      "zone": {
+        "id": "operations",
+        "name": "Operations",
+        "purdueLevel": 3
+      },
+      "kind": "industrial",
+      "subnets": [
+        "192.168.96.0/20"
+      ]
+    },
+    {
+      "id": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "key": "uploaded-default",
+      "name": "crucible_sb_b83387e82cb44a2f9718b75c1a8d3e0a_uploaded-default",
+      "driver": "bridge",
+      "internal": true,
+      "zone": null,
+      "kind": "application",
+      "subnets": [
+        "192.168.144.0/20"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "scada-conduit>uploaded-application:1881",
+      "source": "scada-conduit",
+      "target": "uploaded-application",
+      "port": 1881,
+      "protocol": "HTTP",
+      "evidence": [
+        {
+          "kind": "configuration",
+          "detail": "Managed gateway configuration"
+        },
+        {
+          "kind": "probe",
+          "origin": "scada-conduit",
+          "checkedAt": "2026-12-05T14:56:08.885Z",
+          "detail": "HTTP response"
+        },
+        {
+          "kind": "connection",
+          "origin": "scada-conduit",
+          "checkedAt": "2026-12-05T14:56:08.690Z",
+          "detail": "Established TCP socket observed before probing"
+        }
+      ],
+      "industrialPath": true,
+      "status": "observed_connection"
+    },
+    {
+      "id": "modbus-conduit>plc:502",
+      "source": "modbus-conduit",
+      "target": "plc",
+      "port": 502,
+      "protocol": "Modbus/TCP",
+      "evidence": [
+        {
+          "kind": "configuration",
+          "detail": "Managed gateway configuration"
+        },
+        {
+          "kind": "probe",
+          "origin": "modbus-conduit",
+          "checkedAt": "2026-12-05T14:56:07.124Z",
+          "detail": "Holding-register read response"
+        },
+        {
+          "kind": "connection",
+          "origin": "modbus-conduit",
+          "checkedAt": "2026-12-05T14:56:06.847Z",
+          "detail": "Established TCP socket observed before probing"
+        }
+      ],
+      "industrialPath": true,
+      "status": "observed_connection"
+    },
+    {
+      "id": "plc>tank-process:9001",
+      "source": "plc",
+      "target": "tank-process",
+      "port": 9001,
+      "protocol": "HTTP",
+      "evidence": [
+        {
+          "kind": "configuration",
+          "detail": "Managed gateway configuration"
+        },
+        {
+          "kind": "probe",
+          "origin": "plc",
+          "checkedAt": "2026-12-05T14:56:01.217Z",
+          "detail": "HTTP response"
+        }
+      ],
+      "industrialPath": true,
+      "status": "probe_confirmed"
+    },
+    {
+      "id": "uploaded-application>modbus-conduit:502",
+      "source": "uploaded-application",
+      "target": "modbus-conduit",
+      "port": 502,
+      "protocol": "ModbusTCP",
+      "evidence": [
+        {
+          "kind": "probe",
+          "origin": "uploaded-application",
+          "checkedAt": "2026-12-05T14:55:57.756Z",
+          "detail": "Holding-register read response"
+        },
+        {
+          "kind": "configuration",
+          "detail": "Application device configuration"
+        },
+        {
+          "kind": "connection",
+          "origin": "uploaded-application",
+          "checkedAt": "2026-12-05T14:55:55.264Z",
+          "detail": "Established TCP socket observed before probing"
+        }
+      ],
+      "industrialPath": true,
+      "status": "observed_connection"
+    },
+    {
+      "id": "uploaded-application>scada-conduit:8080",
+      "source": "uploaded-application",
+      "target": "scada-conduit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "evidence": [
+        {
+          "kind": "probe",
+          "origin": "uploaded-application",
+          "checkedAt": "2026-12-05T14:55:57.757Z",
+          "detail": "HTTP response"
+        }
+      ],
+      "industrialPath": false,
+      "status": "probe_confirmed"
+    },
+    {
+      "id": "plc>modbus-conduit:502",
+      "source": "plc",
+      "target": "modbus-conduit",
+      "port": 502,
+      "protocol": "Modbus/TCP",
+      "evidence": [
+        {
+          "kind": "probe",
+          "origin": "plc",
+          "checkedAt": "2026-12-05T14:56:01.212Z",
+          "detail": "Holding-register read response"
+        }
+      ],
+      "industrialPath": false,
+      "status": "probe_confirmed"
+    },
+    {
+      "id": "operations>scada-conduit:8080",
+      "source": "operations",
+      "target": "scada-conduit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "evidence": [
+        {
+          "kind": "probe",
+          "origin": "operations",
+          "checkedAt": "2026-12-05T14:56:05.066Z",
+          "detail": "HTTP response"
+        },
+        {
+          "kind": "connection",
+          "origin": "operations",
+          "checkedAt": "2026-12-05T14:56:02.859Z",
+          "detail": "Established TCP socket observed before probing"
+        }
+      ],
+      "industrialPath": true,
+      "status": "observed_connection"
+    }
+  ],
+  "observations": [
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.762Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.762Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.762Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.762Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.762Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.762Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.762Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.762Z",
+      "protocol": null,
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.756Z",
+      "protocol": {
+        "name": "Modbus/TCP",
+        "functionCode": 3,
+        "unitId": 1,
+        "registerStart": 0,
+        "registers": [
+          5000,
+          0,
+          0,
+          145
+        ],
+        "evidence": "Holding-register read response"
+      },
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.761Z",
+      "protocol": {
+        "name": "HTTP",
+        "statusCode": 200,
+        "server": null,
+        "poweredBy": null,
+        "tlsCertificateValidated": null,
+        "evidence": "HTTP response"
+      },
+      "configuration": {
+        "projectName": "CRUCIBLE Petroleum Terminal",
+        "projectVersion": "3.0",
+        "devices": [
+          {
+            "id": "0",
+            "name": "FUXA Server",
+            "protocol": "FuxaServer",
+            "enabled": true,
+            "endpoint": {
+              "host": "",
+              "port": null
+            },
+            "tagCount": 1
+          },
+          {
+            "id": "tank",
+            "name": "PLC-101 Tank controller",
+            "protocol": "ModbusTCP",
+            "enabled": true,
+            "endpoint": {
+              "host": "modbus-conduit",
+              "port": 502
+            },
+            "tagCount": 27
+          }
+        ]
+      },
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.762Z",
+      "protocol": {
+        "name": "HTTP",
+        "statusCode": 200,
+        "server": null,
+        "poweredBy": null,
+        "tlsCertificateValidated": null,
+        "evidence": "HTTP response"
+      },
+      "configuration": {
+        "projectName": "CRUCIBLE Petroleum Terminal",
+        "projectVersion": "3.0",
+        "devices": [
+          {
+            "id": "0",
+            "name": "FUXA Server",
+            "protocol": "FuxaServer",
+            "enabled": true,
+            "endpoint": {
+              "host": "",
+              "port": null
+            },
+            "tagCount": 1
+          },
+          {
+            "id": "tank",
+            "name": "PLC-101 Tank controller",
+            "protocol": "ModbusTCP",
+            "enabled": true,
+            "endpoint": {
+              "host": "modbus-conduit",
+              "port": 502
+            },
+            "tagCount": 27
+          }
+        ]
+      },
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:55:57.757Z",
+      "protocol": {
+        "name": "HTTP",
+        "statusCode": 200,
+        "server": null,
+        "poweredBy": null,
+        "tlsCertificateValidated": null,
+        "evidence": "HTTP response"
+      },
+      "configuration": {
+        "projectName": "CRUCIBLE Petroleum Terminal",
+        "projectVersion": "3.0",
+        "devices": [
+          {
+            "id": "0",
+            "name": "FUXA Server",
+            "protocol": "FuxaServer",
+            "enabled": true,
+            "endpoint": {
+              "host": "",
+              "port": null
+            },
+            "tagCount": 1
+          },
+          {
+            "id": "tank",
+            "name": "PLC-101 Tank controller",
+            "protocol": "ModbusTCP",
+            "enabled": true,
+            "endpoint": {
+              "host": "modbus-conduit",
+              "port": 502
+            },
+            "tagCount": 27
+          }
+        ]
+      },
+      "originId": "uploaded-application"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.212Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.212Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.212Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.212Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.212Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.213Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.213Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.213Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.213Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.214Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.214Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.214Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.214Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.214Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.214Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.214Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.218Z",
+      "protocol": null,
+      "originId": "plc"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.212Z",
+      "protocol": {
+        "name": "Modbus/TCP",
+        "functionCode": 3,
+        "unitId": 1,
+        "registerStart": 0,
+        "registers": [
+          5000,
+          0,
+          0,
+          152
+        ],
+        "evidence": "Holding-register read response"
+      },
+      "originId": "plc"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.214Z",
+      "protocol": {
+        "name": "Modbus/TCP",
+        "functionCode": 3,
+        "unitId": 1,
+        "registerStart": 0,
+        "registers": [
+          5000,
+          0,
+          0,
+          152
+        ],
+        "evidence": "Holding-register read response"
+      },
+      "originId": "plc"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.217Z",
+      "protocol": {
+        "name": "HTTP",
+        "statusCode": 404,
+        "server": "BaseHTTP/0.6 Python/3.11.18",
+        "poweredBy": null,
+        "tlsCertificateValidated": null,
+        "evidence": "HTTP response"
+      },
+      "originId": "plc"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:01.214Z",
+      "protocol": {
+        "name": "HTTP",
+        "statusCode": 200,
+        "server": "BaseHTTP/0.6 Python/3.11.18",
+        "poweredBy": null,
+        "tlsCertificateValidated": null,
+        "evidence": "HTTP response"
+      },
+      "originId": "plc"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.055Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.055Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.055Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.055Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.128.1",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.055Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.055Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.055Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.055Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.055Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "modbus-conduit",
+      "address": "192.168.160.3",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.056Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.056Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.056Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.065Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.128.3",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.067Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "closed",
+      "code": "NMAP_CLOSED",
+      "nmapState": "closed",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "tank-process",
+      "address": "192.168.160.1",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 9000,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.144.1",
+      "networkId": "f02f73756a426d1105abcc96efd19d1397119a411c10b0418304b4ce886e96ec",
+      "networkKey": "uploaded-default",
+      "port": 9001,
+      "httpCandidate": true,
+      "state": "unreachable",
+      "code": "NMAP_FILTERED",
+      "nmapState": "filtered",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.068Z",
+      "protocol": null,
+      "originId": "operations"
+    },
+    {
+      "assetId": "operations",
+      "address": "192.168.96.2",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.056Z",
+      "protocol": {
+        "name": "HTTP",
+        "statusCode": 200,
+        "server": null,
+        "poweredBy": null,
+        "tlsCertificateValidated": null,
+        "evidence": "HTTP response"
+      },
+      "originId": "operations"
+    },
+    {
+      "assetId": "scada-conduit",
+      "address": "192.168.96.1",
+      "networkId": "2e7f78aa53c8ae8f6290e06963bdc91aef2ab88fbcb2714b3c51f4c9a55eba5f",
+      "networkKey": "operations",
+      "port": 8080,
+      "httpCandidate": true,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:05.066Z",
+      "protocol": {
+        "name": "HTTP",
+        "statusCode": 200,
+        "server": null,
+        "poweredBy": null,
+        "tlsCertificateValidated": null,
+        "evidence": "HTTP response"
+      },
+      "configuration": {
+        "projectName": "CRUCIBLE Petroleum Terminal",
+        "projectVersion": "3.0",
+        "devices": [
+          {
+            "id": "0",
+            "name": "FUXA Server",
+            "protocol": "FuxaServer",
+            "enabled": true,
+            "endpoint": {
+              "host": "",
+              "port": null
+            },
+            "tagCount": 1
+          },
+          {
+            "id": "tank",
+            "name": "PLC-101 Tank controller",
+            "protocol": "ModbusTCP",
+            "enabled": true,
+            "endpoint": {
+              "host": "modbus-conduit",
+              "port": 502
+            },
+            "tagCount": 27
+          }
+        ]
+      },
+      "originId": "operations"
+    },
+    {
+      "assetId": "plc",
+      "address": "192.168.160.2",
+      "networkId": "786ed9856ed226a8842efb330bd544cc126f85e3627e87e3b5148fd24019b619",
+      "networkKey": "field",
+      "port": 502,
+      "httpCandidate": false,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:07.124Z",
+      "protocol": {
+        "name": "Modbus/TCP",
+        "functionCode": 3,
+        "unitId": 1,
+        "registerStart": 0,
+        "registers": [
+          5000,
+          0,
+          0,
+          164
+        ],
+        "evidence": "Holding-register read response"
+      },
+      "originId": "modbus-conduit"
+    },
+    {
+      "assetId": "uploaded-application",
+      "address": "192.168.128.2",
+      "networkId": "0822041649ddbde85f14d2c2df403e489921a860d48484a30c07b41c86a6d43f",
+      "networkKey": "control",
+      "port": 1881,
+      "httpCandidate": true,
+      "state": "open",
+      "code": "NMAP_OPEN",
+      "nmapState": "open",
+      "engine": "Nmap",
+      "checkedAt": "2026-12-05T14:56:08.885Z",
+      "protocol": {
+        "name": "HTTP",
+        "statusCode": 200,
+        "server": null,
+        "poweredBy": null,
+        "tlsCertificateValidated": null,
+        "evidence": "HTTP response"
+      },
+      "configuration": {
+        "projectName": "CRUCIBLE Petroleum Terminal",
+        "projectVersion": "3.0",
+        "devices": [
+          {
+            "id": "0",
+            "name": "FUXA Server",
+            "protocol": "FuxaServer",
+            "enabled": true,
+            "endpoint": {
+              "host": "",
+              "port": null
+            },
+            "tagCount": 1
+          },
+          {
+            "id": "tank",
+            "name": "PLC-101 Tank controller",
+            "protocol": "ModbusTCP",
+            "enabled": true,
+            "endpoint": {
+              "host": "modbus-conduit",
+              "port": 502
+            },
+            "tagCount": 27
+          }
+        ]
+      },
+      "originId": "scada-conduit"
+    }
+  ],
+  "observedConnections": [
+    {
+      "source": "uploaded-application",
+      "target": "modbus-conduit",
+      "address": "192.168.128.1",
+      "port": 502,
+      "capturedAt": "2026-12-05T14:55:55.264Z",
+      "evidence": "Established TCP socket before discovery probes"
+    },
+    {
+      "source": "operations",
+      "target": "scada-conduit",
+      "address": "192.168.96.1",
+      "port": 8080,
+      "capturedAt": "2026-12-05T14:56:02.859Z",
+      "evidence": "Established TCP socket before discovery probes"
+    },
+    {
+      "source": "modbus-conduit",
+      "target": "plc",
+      "address": "192.168.160.2",
+      "port": 502,
+      "capturedAt": "2026-12-05T14:56:06.847Z",
+      "evidence": "Established TCP socket before discovery probes"
+    },
+    {
+      "source": "scada-conduit",
+      "target": "uploaded-application",
+      "address": "192.168.128.2",
+      "port": 1881,
+      "capturedAt": "2026-12-05T14:56:08.690Z",
+      "evidence": "Established TCP socket before discovery probes"
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "summary": {
+    "identifiedAssets": 8,
+    "versionedAssets": 8,
+    "applicationVersionedAssets": 1,
+    "assets": 8,
+    "industrialAssets": 6,
+    "running": 8,
+    "zones": 3,
+    "confirmedEndpoints": 10,
+    "testedPaths": 137,
+    "reachablePaths": 12,
+    "observedConnections": 4
+  },
+  "isStale": false,
+  "staleReason": null
+}

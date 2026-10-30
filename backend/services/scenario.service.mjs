@@ -6,7 +6,7 @@ import {PackageError} from '../../shared/archive.mjs';
 
 const root = fileURLToPath(new URL('../../samples/', import.meta.url));
 const legacyScenario={id:'oil-gas-pipeline',name:'FUXA pipeline demo',environment:'ics'};
-export const scenarios = [{id:'petroleum-tank',name:'FUXA petroleum terminal',description:'Native FUXA tank screen, PLC and separate petroleum inventory process',environment:'ics'}];
+export const scenarios = [{id:'petroleum-tank',name:'FUXA petroleum terminal (study v2)',description:'Buncefield-derived tank parameters, native FUXA and separate inventory process',environment:'ics'}];
 
 export async function stageScenario(id, service) {
   const scenario = scenarios.find(item => item.id === id) || (id==='oil-gas-pipeline'?legacyScenario:null);

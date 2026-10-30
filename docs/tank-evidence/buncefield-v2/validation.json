@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-05T14:01:30.580Z",
+  "revision": "buncefield-derived-v2",
+  "installedProject": "C:/Users/ZBOOK/Documents/FYP/FYP-Prototype/",
+  "regression": {
+    "backend": 106,
+    "frontend": 30,
+    "passed": true
+  },
+  "model": {
+    "checks": 11,
+    "passed": true
+  },
+  "native": {
+    "checks": 12,
+    "passed": true,
+    "cleanupError": null
+  },
+  "discoveryPassed": true,
+  "sourceFiles": [
+    {
+      "path": "backend/probes/application-infrastructure.mjs",
+      "sha256": "be5a9a4ab72019ec29a5c26a0c9cfc29be433226c2eb713f4decdf056fbcede7"
+    },
+    {
+      "path": "backend/services/scenario.service.mjs",
+      "sha256": "89899072f969b4899b2bd81107d291d6abbb7192a01cc50f81279a67279f200f"
+    },
+    {
+      "path": "backend/tests/petroleum-tank.test.mjs",
+      "sha256": "74ce4a2d3d74fb60c1c9c157e154d25760941f0d04ed21ca436e9a1fceed14b4"
+    },
+    {
+      "path": "samples/uploaded-fuxa-tank/compose.yaml",
+      "sha256": "502116e9d1b515a472041f5d98cc1cf392922a401842545e6f307c40854f2547"
+    },
+    {
+      "path": "samples/uploaded-fuxa-tank/README.md",
+      "sha256": "d7744d0d1f86f46cf443dcc36b1b9286f7664bdfd2aced365d374a83f978087a"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/components/fuxa/bootstrap.cjs",
+      "sha256": "2471483a31e9fc77e529c0ceb3c67890f07b17264d70007d9d5bdf6eb439a3c1"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/components/fuxa/project.json",
+      "sha256": "b8214493da42ee4ccb4fea4ae757ea0ab3c9016beebb0ae4dc031df96f94930b"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/components/operations/dashboard.js",
+      "sha256": "593dd85b99f19df0b0acd13350e7cb374f69d623689545f1af675d463804425a"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/components/operations/index.html",
+      "sha256": "53f4dd8c6295620188a6dbf9874a3ad7d3f9a276c74d57a8206ce0461ff517fa"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/components/operations/process.service.mjs",
+      "sha256": "e207ac5d5bc955c537e85d66e07ec20fa71523799fcfce79544eb46384863047"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/components/plc/plant.py",
+      "sha256": "55e1897720f9f533d7f7794fb70e260c462fd50b71678b2ca364ce648c0039fc"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/components/plc/process.py",
+      "sha256": "a32340c30abfbffd725d72ae43ec325e62a982aad95324f985259655a171a2da"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/components/plc/tank-config.json",
+      "sha256": "fc5ac34f06cfdf94c7ce79154e2491591866bf7d2578f7f9ada41bf5450a0155"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/components/plc/tank_model.py",
+      "sha256": "37544967fdd5ade0e08ddbde804b16d06bb6d568d8768df9acae79ec435f1c68"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/components/plc/test_tank.py",
+      "sha256": "ae24ca9ecccebc676983f7fe02e87143ba2bd2ed9103f0771acc30af92a5a5b2"
+    },
+    {
+      "path": "sandbox/scenarios/petroleum-tank/compose.yaml",
+      "sha256": "ec18d541e21a0c726d2aa1bda0bb8589c2554ca1631a43b6809f0a80a5860f5b"
+    },
+    {
+      "path": "scripts/build-tank.mjs",
+      "sha256": "814534c13817f1ed91a04910c2fedad39900d79858818c953f640fac17c17b25"
+    },
+    {
+      "path": "scripts/create-tank-project.mjs",
+      "sha256": "6319a8239033e707695d716bdbc911ed3d5bab980695bb9dda6eb1b0d3a27ed6"
+    },
+    {
+      "path": "scripts/test-tank-model.mjs",
+      "sha256": "965cf6361b77f22b94804af4804eccb6c0fb2534585813df0a3c34c3929e3e51"
+    },
+    {
+      "path": "scripts/verify-tank.mjs",
+      "sha256": "dc381f75be7ed58d086408bb051c7d433346bb8d20059648ea08d0de7261fdfd"
+    }
+  ]
+}

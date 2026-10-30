@@ -28,7 +28,7 @@ async function discover(){
  const application={service:'banner',port:8080};const inventory=normalizeInventory(raw,networks,id,project,application);const plan=buildProbePlan(inventory,application);
  const results=[],softwareByAsset={};
  for(const job of plan.jobs){
-  const output=await runDocker(['run','--rm','-i','--pull','never',...ownership,'--network',`container:${job.containerId}`,'--user','1000:1000','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','128m','--cpus','0.5','--pids-limit','64','-e',`CRUCIBLE_DISCOVERY_JOB=${JSON.stringify({originId:job.originId,targets:job.targets})}`,'--entrypoint','node','crucible-pipeline-gateway:phase1','--input-type=module','-'],{input:source,timeout:60000});
+  const output=await runDocker(['run','--rm','-i','--pull','never',...ownership,'--network',`container:${job.containerId}`,'--user','1000:1000','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','128m','--cpus','0.5','--pids-limit','64','-e',`CRUCIBLE_DISCOVERY_JOB=${JSON.stringify({originId:job.originId,targets:job.targets})}`,'--entrypoint','node','crucible-discovery:nmap-7.99-v1','--input-type=module','-'],{input:source,timeout:60000});
   results.push(JSON.parse(output.stdout));
  }
  for(const asset of inventory.assets)softwareByAsset[asset.id]=await collectInstalledIdentity(asset,runDocker);
@@ -67,6 +67,7 @@ finally{
   if(owned.Config.Labels['io.crucible.accuracy']===id)await runDocker(['rm','-f',container]);
  }catch(error){evidence.cleanupError=error.message;process.exitCode=1;}
  if(networkId)try{await runDocker(['network','rm',networkId]);}catch(error){evidence.cleanupError=error.message;process.exitCode=1;}
- const folder=path.join(root,'docs/phase2-evidence');await mkdir(folder,{recursive:true});await writeFile(path.join(folder,'accuracy-fixtures.json'),JSON.stringify(evidence,null,2));
+ const folder=path.join(root,'docs/phase2-evidence/nmap');await mkdir(folder,{recursive:true});await writeFile(path.join(folder,'accuracy-fixtures.json'),JSON.stringify(evidence,null,2));
  console.log('Accuracy evidence: '+path.join(folder,'accuracy-fixtures.json'));
 }
+

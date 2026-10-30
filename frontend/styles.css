@@ -241,3 +241,25 @@ tbody tr:hover { background: #fcfdff; }
 .knowledge-modal #knowledge-progress,.knowledge-meta{font-size:12px;color:#6d7f95;line-height:1.7}.knowledge-card{border:1px solid #e1e7ef;border-radius:9px;padding:16px;margin:12px 0;background:#fff}.knowledge-card-heading{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}.knowledge-card p,.knowledge-source p{font-size:12px;line-height:1.7;color:#64768b;margin:8px 0}.knowledge-label{font-size:11px;padding:5px 8px;border-radius:5px;background:#eef2f8;color:#546d8b;white-space:nowrap}.knowledge-label.conditions_verified{background:#e9f4ee;color:#38745a}.knowledge-label.potentially_relevant{background:#fff3df;color:#896123}.knowledge-label.not_applicable{background:#f1f3f6;color:#748091}.knowledge-card pre{font-size:10px;max-height:200px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fc;padding:12px;border-radius:6px}.knowledge-source{padding:12px 0;border-bottom:1px solid #e8edf3}.knowledge-source-url{overflow-wrap:anywhere;user-select:text}.knowledge-meta{overflow-wrap:anywhere}
 
 .plan-targets{border:1px solid #e1e7ef;border-radius:8px;padding:14px;margin:14px 0}.plan-targets legend{font-size:12px;color:#637992;padding:0 5px}.plan-targets label{display:block;font-size:12px;color:#526982;margin:9px 0}.plan-targets input{margin-right:7px}.knowledge-modal #planning-progress{font-size:12px;line-height:1.7;color:#607792}
+
+/* Application workspace: navigation keeps unrelated phases out of the same card. */
+.sandbox-workspace{width:min(1320px,96vw);max-width:1320px;height:min(900px,94vh);max-height:94vh;padding:0;overflow:hidden;border:1px solid #dce4ee;border-radius:14px}
+.sandbox-workspace>.modal-heading{padding:26px 30px 20px;margin:0;border-bottom:1px solid #e4eaf2;background:#fff}
+.workspace-layout{display:grid;grid-template-columns:190px minmax(0,1fr);height:calc(100% - 168px)}
+.workspace-nav{padding:24px 12px;background:#f7f9fc;border-right:1px solid #e4eaf2;display:flex;flex-direction:column;gap:6px}
+.workspace-nav button{border:0;text-align:left;padding:13px 14px;border-radius:7px;background:transparent;color:#65768d;font:inherit;font-size:13px;cursor:pointer}
+.workspace-nav button[aria-selected=true]{background:#e8eefb;color:#315faf;font-weight:600}
+.workspace-nav button:focus-visible{outline:2px solid #426fc0;outline-offset:2px}
+.workspace-content{padding:26px 32px;overflow:auto;min-width:0}
+.workspace-content [role=tabpanel][hidden]{display:none}
+.workspace-content [role=tabpanel]>p{font-size:13px;line-height:1.7;color:#718098}
+.sandbox-workspace .context-note{margin:0 0 20px;background:transparent;border:0;padding:0}
+.sandbox-workspace .context-note>strong{display:block;font-size:19px;color:#283b53;margin-bottom:10px}
+.sandbox-workspace .runtime-controls{margin:18px 0}
+.workspace-footer{padding:15px 26px;border-top:1px solid #e4eaf2;background:white;margin:0!important}
+.sandbox-workspace>#runtime-error-msg{padding:0 24px;color:#a34637;font-size:12px}
+.workspace-content .container-list{margin-top:0}
+.workspace-content details{margin:0 0 25px;font-size:13px;line-height:1.7}
+.workspace-content .danger-button{margin-top:20px}
+@media(max-width:700px){.workspace-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.workspace-nav{flex-direction:row;overflow:auto;padding:10px;border-right:0;border-bottom:1px solid #e4eaf2}.workspace-nav button{white-space:nowrap}.workspace-content{padding:20px}.sandbox-workspace>.modal-heading{padding:20px}}
+.sandbox-workspace [aria-label="Infrastructure connection"]>small{display:block;margin:12px 0}.sandbox-workspace #verify-infrastructure{display:block;margin-top:12px}

@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://www.rivm.nl/bibliotheek/rapporten/620550001.pdf",
+      "location": "RIVM 620550001/2010, Appendix E, printed105/PDF106",
+      "use": "capacity6000m3; receipt550m3h, later890m3h",
+      "sha256": "b9dc5613071e1a462facf74a61c2a105427ca418aa8ddbccd686f764758c6d72"
+    },
+    {
+      "url": "https://www.icheme.org/media/13923/buncefield-miib-final-report-volume-2a.pdf",
+      "location": "Initial Report printed7/PDF105",
+      "use": "corroborates receipt550m3h and later890m3h",
+      "sha256": "aecfeaa1df07b3a542df0a1e2c580b32943114fb0c395032fc3a2968299d16f3"
+    },
+    {
+      "url": "https://www.emerson.com/content/dam/emerson/es/measurement-instrumentation/technical/products/tank-gauging-systems/documents/dl-rmt-tank-gauging-81138.pdf",
+      "location": "Complete Guide to API2350 5thEd, p17 Table2; levels pp14–17 and setpoint checklist p46",
+      "use": "15minute Category3 default HH response; educational borrowing, no compliance claim",
+      "sha256": "a33dba0f383238bcecc5cf15dbf9ede823105138106bc9e93bbe5557b29e264f"
+    }
+  ]
+}

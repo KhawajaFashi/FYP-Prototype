@@ -1,5 +1,6 @@
 // Maintained read-only discovery probe. Runs without mounts/socket/capabilities
 // in an owned source container's network namespace, with its own process namespace.
+import {scanNmap} from '/opt/crucible/nmap-engine.mjs';
 import net from 'node:net';
 import http from 'node:http';
 import https from 'node:https';
@@ -18,12 +19,6 @@ try{
  for(const row of rows){const columns=row.trim().split(/\s+/);if(columns[3]!=='01')continue;const [hex,port]=columns[2].split(':');const address=ipv4(hex);if(privateIP(address))result.connections.push({address,port:parseInt(port,16),state:'established'});}
  result.connections=result.connections.slice(0,128);
 }catch{result.passiveUnavailable=true;}
-function tcp(target){return new Promise(resolve=>{
- const socket=net.connect({host:target.address,port:target.port});let done=false;
- const end=(state,code)=>{if(done)return;done=true;socket.destroy();resolve({state,code});};
- socket.setTimeout(800,()=>end('unreachable','TIMEOUT'));
- socket.on('connect',()=>end('open',null));socket.on('error',error=>end(error.code==='ECONNREFUSED'?'closed':'unreachable',safe(error.code)));
-});}
 function modbus(target){return new Promise(resolve=>{
  const socket=net.connect({host:target.address,port:target.port});let bytes=Buffer.alloc(0),done=false;
  const end=value=>{if(done)return;done=true;socket.destroy();resolve(value);};
@@ -54,7 +49,7 @@ function devices(project){
  })};
 }
 async function inspect(target){
- const connection=await tcp(target);const observation={...target,...connection,checkedAt:new Date().toISOString(),protocol:null};
+ const connection=scanned.results.get(target.address+':'+target.port)||{state:'unknown',code:'NMAP_NO_RESULT'};const observation={...target,...connection,engine:'Nmap',checkedAt:new Date().toISOString(),protocol:null};
  if(connection.state==='open'){
   if(target.port===502)observation.protocol=await modbus(target);
   else if(target.httpCandidate===true||[80,443,1881,8080,8443,9000,9001].includes(target.port)){
@@ -67,6 +62,7 @@ async function inspect(target){
  }
  result.observations.push(observation);
 }
+const scanned=await scanNmap(job.targets);result.engine=scanned.engine;result.partial ||= scanned.partial;
 let cursor=0;
 await Promise.all(Array.from({length:Math.min(8,job.targets.length)},async()=>{while(cursor<job.targets.length){const target=job.targets[cursor++];await inspect(target);}}));
 clearTimeout(deadline);finish();

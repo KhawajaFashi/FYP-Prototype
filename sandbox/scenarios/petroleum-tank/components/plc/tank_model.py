@@ -1,9 +1,22 @@
 """Constant-density inventory balance; independent of Modbus and the HMI.
 
 Represents an atmospheric petroleum receipt/transfer tank, not gas hydraulics.
-Configuration values are declared educational assumptions, not safety design.
+Parameters have per-value provenance; derived thresholds are educational, not safety design.
 """
 import math
+
+
+def encode_telemetry(plant, control, counter, config):
+    """Map v3: percent x100, flows m3/h, inventory/capacity whole m3."""
+    registers = [round(plant['level_pct']*100), round(plant['inlet_l_s']*3.6),
+        round(plant['outlet_l_s']*3.6), counter, round(control.low*100),
+        round(control.high*100), round(config['high_alarm_pct']*100),
+        round(config['high_high_trip_pct']*100), round(plant['volume_l']/1000),
+        round(config['capacity_l']/1000), plant['tick'], 3,
+        config['simulation_time_scale'], config['maximum_receipt_m3_h']]
+    if any(type(v) is not int or not 0 <= v <= 65535 for v in registers):
+        raise ValueError('Tank telemetry exceeds the UInt16 Modbus contract')
+    return registers
 
 
 class TankModel:
@@ -33,7 +46,9 @@ class TankModel:
                     inlet_l_s=self.config['inlet_rate_l_s'] if self.inlet else 0,
                     outlet_l_s=self.config['outlet_rate_l_s'] if self.outlet else 0,
                     inlet_open=self.inlet, outlet_open=self.outlet, tick=self.tick,
-                    spilled_l=round(self.spilled, 2), unserved_l=round(self.unserved, 2))
+                    spilled_l=round(self.spilled, 2), unserved_l=round(self.unserved, 2),
+                    numerical_revision=self.config.get('numerical_revision', 'legacy'),
+                    simulation_time_scale=self.config.get('simulation_time_scale', 1))
 
 
 class TankControl:

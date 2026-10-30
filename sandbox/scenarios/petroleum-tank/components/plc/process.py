@@ -13,7 +13,7 @@ from threading import Thread
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pymodbus.datastore import ModbusSequentialDataBlock, ModbusSlaveContext, ModbusServerContext
 import scass_modbus_server as scass
-from tank_model import TankControl
+from tank_model import TankControl, encode_telemetry
 
 logging.basicConfig(level=logging.INFO)
 config = json.loads(Path(__file__).with_name('tank-config.json').read_text())
@@ -44,9 +44,7 @@ def scan_once():
     context.setValues(1, 3, [False])
     plant = plant_request('/actuators', {'inlet': outputs['fill'], 'outlet': outputs['draw']})
     counter = (counter+1) % 65536
-    telemetry = [round(plant['level_pct']*100), plant['inlet_l_s'], plant['outlet_l_s'], counter,
-        round(control.low*100), round(control.high*100), round(config['high_alarm_pct']*100),
-        round(config['high_high_trip_pct']*100), round(plant['volume_l']), config['capacity_l'], plant['tick'], 2]
+    telemetry = encode_telemetry(plant, control, counter, config)
     context.setValues(3, 0, telemetry)
     context.setValues(1, 8, [outputs['fill'], outputs['draw'], outputs['fill'], outputs['draw'],
         outputs['high_alarm'], outputs['tripped'], outputs['low_alarm'], True, outputs['invalid']])

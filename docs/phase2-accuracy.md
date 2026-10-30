@@ -1,3 +1,5 @@
+Current update (5 December 2026): Nmap-backed accuracy is now tested on the eight-service petroleum oracle plus independent HTTP/TCP fixtures. See [the current checklist](phase2-checklist.md) and [tool selection and limits](phase2-discovery-tools.md). Results below describe the earlier discovery implementation.
+
 # Phase 2 discovery accuracy
 
 ## What the evaluation measures

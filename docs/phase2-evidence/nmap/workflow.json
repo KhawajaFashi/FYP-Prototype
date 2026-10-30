@@ -1,0 +1,223 @@
+{
+  "at": "2026-12-05T14:54:26.119Z",
+  "checks": [
+    {
+      "name": "Native desktop stages and starts the current eight-service study tank",
+      "passed": true
+    },
+    {
+      "name": "Workspace panels separate phases, preserve navigation on refresh and support keyboard navigation",
+      "passed": true
+    },
+    {
+      "name": "Nmap discovery and read-only OT enrichment match the independent petroleum oracle",
+      "passed": true
+    },
+    {
+      "name": "Actual Modbus is confirmed, prohibited paths stay closed and package versions retain their evidence source",
+      "passed": true
+    },
+    {
+      "name": "Native JSON export includes Nmap provenance and no arbitrary scan controls",
+      "passed": true
+    },
+    {
+      "name": "Saved discovery survives reopening and temporary Nmap probes leave no containers",
+      "passed": true
+    }
+  ],
+  "accuracy": {
+    "oracle": "Petroleum terminal tank: independent expectations from maintained Compose/topology and pinned FUXA/Pymodbus packages",
+    "metrics": {
+      "assets": {
+        "expected": 8,
+        "reported": 8,
+        "truePositives": 8,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "memberships": {
+        "expected": 9,
+        "reported": 9,
+        "truePositives": 9,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "endpoints": {
+        "expected": 7,
+        "reported": 7,
+        "truePositives": 7,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "verifiedScenarioLinks": {
+        "expected": 5,
+        "reported": 5,
+        "truePositives": 5,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "softwareIdentities": {
+        "expected": 3,
+        "reported": 3,
+        "truePositives": 3,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "pathChecks": [
+      {
+        "key": "plc|tank-process|9001",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "uploaded-application|modbus-conduit|502",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "modbus-conduit|plc|502",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "scada-conduit|uploaded-application|1881",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "operations|scada-conduit|8080",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "uploaded-application|tank-process|9001",
+        "reachable": false,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "operations|tank-process|9001",
+        "reachable": false,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "operations|plc|502",
+        "reachable": false,
+        "checked": true,
+        "matches": true
+      }
+    ],
+    "software": [
+      {
+        "asset": "uploaded-application",
+        "name": "FUXA",
+        "kind": "application",
+        "version": "1.3.6-3032",
+        "identified": true,
+        "versionMatches": true,
+        "reported": [
+          {
+            "name": "FUXA",
+            "version": "1.3.6-3032",
+            "source": "installed_package_metadata"
+          }
+        ]
+      },
+      {
+        "asset": "plc",
+        "name": "Pymodbus",
+        "kind": "library",
+        "version": "3.6.9",
+        "identified": true,
+        "versionMatches": true,
+        "reported": [
+          {
+            "name": "Pymodbus",
+            "version": "3.6.9",
+            "source": "installed_package_metadata"
+          }
+        ]
+      },
+      {
+        "asset": "tank-process",
+        "name": "Pymodbus",
+        "kind": "library",
+        "version": "3.6.9",
+        "identified": true,
+        "versionMatches": true,
+        "reported": [
+          {
+            "name": "Pymodbus",
+            "version": "3.6.9",
+            "source": "installed_package_metadata"
+          }
+        ]
+      }
+    ],
+    "passed": true,
+    "limitations": [
+      "Metrics apply only to this authored scenario and candidate-port scope.",
+      "Software checks cover the explicitly expected components; unknown or unscored software is not counted as correct.",
+      "A closed or unreachable path is not proof of a particular firewall rule."
+    ]
+  },
+  "summary": {
+    "identifiedAssets": 8,
+    "versionedAssets": 8,
+    "applicationVersionedAssets": 1,
+    "assets": 8,
+    "industrialAssets": 6,
+    "running": 8,
+    "zones": 3,
+    "confirmedEndpoints": 10,
+    "testedPaths": 137,
+    "reachablePaths": 12,
+    "observedConnections": 4
+  },
+  "processAfterDiscovery": {
+    "level": 50,
+    "inflow": 0,
+    "outflow": 0,
+    "scan": 205,
+    "volume": 3000,
+    "capacity": 6000,
+    "fillRunning": 0,
+    "drawRunning": 0,
+    "automatic": 0,
+    "trip": 0,
+    "highAlarm": 0,
+    "lowAlarm": 0,
+    "plantOnline": 1,
+    "plcLink": 5,
+    "timeScale": 360,
+    "schema": 3
+  }
+}

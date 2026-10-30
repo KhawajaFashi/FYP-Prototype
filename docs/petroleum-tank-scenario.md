@@ -8,7 +8,7 @@ This replaces the proposed generic water demonstration for the new prepared demo
 
 | Source | What we use it to justify | What it does not establish |
 | --- | --- | --- |
-| [API STD 2350, official publisher scope](https://www.apiwebstore.org/standards/2350) | Atmospheric petroleum storage in refining/pipeline/terminal operations and the importance of preventing overfill | Our numerical limits, implementation compliance or safety integrity. The public description was reviewed, not a full clause-by-clause assessment of the purchased standard. |
+| [API STD 2350, official publisher scope](https://www.apiwebstore.org/standards/2350) | Atmospheric petroleum storage in refining/pipeline/terminal operations and the importance of preventing overfill | Prescribed numerical limits or implementation compliance or safety integrity. The public description was reviewed, not a full clause-by-clause assessment of the purchased standard. |
 | [Alves, Das, Werth and Morris (2018), Computers & Security 77, 531–546](https://doi.org/10.1016/j.cose.2018.05.002) | Modular virtualization of SCADA components and process testbeds, including tank and gas/LPG cases | Our exact petroleum model, equations or parameters. The publisher abstract/description establishes architectural precedent, not reproduction of the complete paper. |
 | [Buncefield Investigation, UK government report, Cm. 7491](https://assets.publishing.service.gov.uk/media/5a759a11ed915d6faf2b441b/7491.pdf) | Petroleum overfill is a real operational issue; the report distinguishes gauging from an independent overfill system | Our shared-controller software trip is NOT the physically/electrically independent protection discussed in Recommendations 3–4. |
 | [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final) | OT segmentation, controlled communication and separation of functions | That three Docker networks constitute a complete compliant industrial architecture. |
@@ -48,27 +48,26 @@ states. FUXA polls those values; its tank bar is driven by the measured level.
 The internal HTTP model interface is a simulator coupling, not a claimed field
 protocol used by real petroleum instruments.
 
-## Numerical assumptions and control behavior
+## Numerical parameters and control behavior
 
-All values below are CRUCIBLE demonstration choices, not thresholds extracted
-from API 2350, Buncefield or a calibrated research dataset.
+Updated 5 December 2026: numerical revision `buncefield-derived-v2`.
+Read [the parameter ledger and worked calculations](petroleum-tank-parameters.md)
+for exact source pages, units, assumptions and limitations.
 
-| Item | Declared assumption |
+| Item | Current value / attribution |
 | --- | --- |
-| Tank capacity / reset inventory | 20,000 L / 10,000 L (50%) |
-| Receipt pump P-101 rate | 200 L/s while enabled and permitted |
-| Transfer pump P-102 rate | 160 L/s while enabled and permitted |
-| Automatic cycle | Fill to 70%, transfer down to 30%, repeat |
-| High alarm | Level at least 80% |
-| Latched high-high interlock | Level at least 90%: stop receipt and close inlet |
-| Low-level interlock | Level at or below 10%: stop transfer |
-| Trip-reset permissives | Manual mode, receipt request OFF, level at or below 85% |
-| PLC loop / FUXA polling | Approximately 0.5 s each, not hard real-time |
-| Process actuator watchdog | Three seconds without a controller command: de-energize simulated actuators |
+| Capacity | 6,000 m³, RIVM petroleum case study |
+| Normal receipt | 550 m³/h, same case |
+| Headroom calculation rate | 890 m³/h, higher reported receipt in that case |
+| Transfer / initial inventory | 550 m³/h / 3,000 m³; lab choices |
+| High warning / HH trip | 92.58% / 96.29%; our calculated volume margins, not historic tank settings |
+| Automatic band / low cutoff / trip reset level | 30–70% / 10% / ≤90%; lab choices |
+| Inventory clock | ×360, explicitly displayed; networking/watchdog remain wall-clock |
+| Polling / watchdog | ~0.5 s / 3 s; software choices |
 
 Inventory is integrated from monotonic elapsed time:
 
-`volume_next = volume + (inlet_l_s - outlet_l_s) * elapsed_seconds`
+`volume_next = volume + (inlet_l_s - outlet_l_s) * wall_elapsed_seconds * simulation_time_scale`
 
 `level_percent = 100 * volume_l / capacity_l`
 
@@ -92,12 +91,13 @@ Unit ID is 1. Percent registers use a divisor of 100 in FUXA.
 | Wire holding register | Meaning |
 | --- | --- |
 | HR0 | Level, 0–10000 = 0–100% |
-| HR1 / HR2 | Actual inlet / outlet flow, L/s |
+| HR1 / HR2 | Actual inlet / outlet flow, m³/h |
 | HR3 | Advancing controller scan counter |
 | HR4 / HR5 | Automatic low / high setpoints, percent × 100 |
 | HR6 / HR7 | High alarm / high-high trip limits, percent × 100 |
-| HR8 / HR9 | Inventory / capacity, L |
-| HR10 / HR11 | Process tick / map version (2) |
+| HR8 / HR9 | Inventory / capacity, m³ (rounded whole units) |
+| HR10 / HR11 | Process tick / map version (3) |
+| HR12 / HR13 | Inventory time multiplier (360) / headroom calculation receipt rate (890 m³/h) |
 
 | Wire coil | Meaning |
 | --- | --- |
@@ -139,7 +139,7 @@ There is no API 2350, IEC 61511 or IEC 62443 compliance claim.
 
 Use this explanation: "We selected a petroleum-terminal tank receipt/transfer
 case using API's petroleum overfill context and published modular SCADA-testbed
-research. We implemented a declared inventory-balance model and a real FUXA-to-PLC
+research. We use sourced capacity/receipt, explicitly calculated limits and declared lab settings in an inventory-balance model and a real FUXA-to-PLC
 Modbus connection. Our tests establish software behavior and communication; they
 do not validate a physical plant or certify the safety architecture."
 

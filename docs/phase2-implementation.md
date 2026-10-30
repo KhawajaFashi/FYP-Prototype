@@ -1,3 +1,5 @@
+Current engine update: see [Nmap integration and workspace](phase2-discovery-tools.md). The new default uses Nmap TCP connect scans plus the HTTP/Modbus and metadata adapters described below. Pipeline-specific counts below are historical; the current tank has eight services.
+
 # Phase 2: asset discovery and topology mapping
 
 Phase 2 describes the managed experiment: its assets, installed software/version
@@ -161,3 +163,4 @@ nor executes attacks. Additional software/protocol collectors, broader network
 coverage and a topology-diff UI are optional extensions if scope expands.
 
 See [accuracy evaluation](phase2-accuracy.md) and the [current checklist](phase2-checklist.md).
+

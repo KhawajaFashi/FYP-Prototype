@@ -3,9 +3,9 @@
 ## Start the right application
 
 1. Start Docker Desktop. On first setup, run `npm run tank:build` to build the pinned application, controller, process and gateway images. Then start CRUCIBLE with `npm start` in the primary project.
-2. Go to **Sandboxes → Add FUXA demo**. The new record is **FUXA petroleum terminal**.
+2. Go to **Sandboxes → Add FUXA demo**. The new record is **FUXA petroleum terminal (study v2)**.
    Alternatively upload `samples/uploaded-fuxa-tank` using the folder picker,
-   save it, stage it and start it. If already staged, reuse the existing record.
+   save it, stage it and start it. Use a fresh record built from the revised `phase1-buncefield-v2` images; old records keep their old numerical contract.
 3. Choose **Start sandbox** and wait for healthy services and **Application
    communication verified**.
 4. Choose **Open application** for the uploaded FUXA. Its home view is
@@ -19,7 +19,8 @@ open during the update, reopen it to load the new built-in demo action.
 
 - TK-101 is the simulated atmospheric petroleum product storage tank.
 - P-101 receives product into it; P-102 transfers product out.
-- The level bar, percentage and inventory are measurements read through FUXA.
+- The level bar, percentage and inventory (m³) are measurements read through FUXA.
+- The header states ×360: one real second represents six simulated minutes. Flows retain their physical m³/h units.
 - Pump/valve indicators show actual controller outputs, not just button clicks.
 - Modbus status `5` means online; `0` or `3` means offline/warning. If the scan
   stops or the link is not online, treat remaining measurements as historical.
@@ -33,25 +34,25 @@ operator demonstration takes place in FUXA itself.
 | Action in FUXA | Expected observation | What it proves |
 | --- | --- | --- |
 | Click **Manual mode**, **Stop receipt**, **Stop transfer** | Both flows zero; initial inventory 50% after reset | Known starting state |
-| Click **Start receipt** | Receipt pump indicator on; 200 L/s inlet; level rises roughly 1 percentage point/s | Native HMI write reaches the PLC/model; live telemetry returns |
+| Click **Start receipt** | Receipt pump indicator on; 550 m³/h inlet; level rises roughly 0.917 percentage points per wall second at ×360 | Native HMI write reaches the PLC/model; live telemetry returns |
 | Click **Stop receipt** | Inlet flow stops | Stop command is effective |
-| Click **Start transfer**, then **Stop transfer** | 160 L/s outlet and falling level, then zero flow | Separate outlet actuation and inventory response |
+| Click **Start transfer**, then **Stop transfer** | 550 m³/h outlet and falling level, then zero flow | Separate outlet actuation and inventory response |
 | Clear both manual requests, then click **Automatic cycle** | Fill toward 70%, then transfer toward 30% | The controller performs automatic inventory control |
 | Click **Manual mode**, then **Start receipt** | Filling continues past the automatic high setpoint | Manual mode differs from automatic control |
-| Wait until at least 90% | High alarm at 80%; high-high trip then stops actual receipt and closes inlet | A controller interlock overrides an ON receipt request |
+| Wait until at least 96.29% | High warning at 92.58%; high-high trip then stops actual receipt and closes inlet | A controller interlock overrides an ON receipt request |
 
-Thresholds/rates are lab assumptions, not industry-prescribed operating values.
+Capacity/receipt come from a petroleum case study; warning/trip are our calculated headroom limits. Transfer, reset, auto band and ×360 time are lab choices. See [the source ledger](petroleum-tank-parameters.md).
 The high-high trip is software-only, not an independent certified safety system.
 
 ## Recover from the trip
 
 1. Click **Stop receipt** and ensure **Manual mode**.
-2. Click **Start transfer** to lower the level to 85% or below.
+2. Click **Start transfer** to lower the level to 90% or below.
 3. Click **Stop transfer**, then **Reset trip**.
 4. The trip clears. Receipt can be requested again.
 
 Resetting while receipt is requested, while automatic mode is on, or while level
-is above 85% intentionally does not clear the trip.
+is above 90% intentionally does not clear the trip.
 
 ## Show a communication failure
 
@@ -76,5 +77,5 @@ host port can change after reset.
 
 The source rationale, register map and limitations are in
 [the scenario design](petroleum-tank-scenario.md). Executed results and screenshots
-are under `docs/tank-evidence`. Reproduce with `npm run test:tank:model` and
+are under `docs/tank-evidence/buncefield-v2`. Reproduce with `npm run test:tank:model` and
 `npm run test:tank`; the integration test uses a separate temporary experiment.

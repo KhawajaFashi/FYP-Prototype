@@ -1,5 +1,5 @@
 export class ProcessError extends Error{constructor(message,status=503){super(message);this.status=status;}}
-const keys=['level','inflow','outflow','scan','volume','capacity','fillRunning','drawRunning','automatic','trip','highAlarm','lowAlarm','plantOnline','plcLink'];
+const keys=['level','inflow','outflow','scan','volume','capacity','fillRunning','drawRunning','automatic','trip','highAlarm','lowAlarm','plantOnline','plcLink','timeScale','schema'];
 export function createProcessService({fetchImpl=fetch,now=Date.now}={}){
  let lastScan=null,lastAdvance=0;
  return {async read(){

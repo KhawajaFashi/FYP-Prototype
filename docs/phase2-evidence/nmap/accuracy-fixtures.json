@@ -1,0 +1,779 @@
+{
+  "at": "2026-12-05T14:47:30.048Z",
+  "checks": [
+    {
+      "name": "Independent fixture asset, zone, protocol and path ground truth matches discovery",
+      "passed": true
+    },
+    {
+      "name": "Explicit HTTP versions are reported as headers, not authenticated software",
+      "passed": true
+    },
+    {
+      "name": "Misleading FUXA titles, project versions and open TCP ports do not create product/version claims",
+      "passed": true
+    },
+    {
+      "name": "Stopped fixture remains inventoried but has no false live endpoint",
+      "passed": true
+    }
+  ],
+  "scope": "Isolated controlled HTTP/TCP fixtures; no host, public or production targets",
+  "snapshot": {
+    "schemaVersion": 1,
+    "capabilities": [
+      "asset_inventory",
+      "topology",
+      "software_identity_v1"
+    ],
+    "sandboxId": "669430b9-df4a-4c75-a3d9-a29b4ba115a3",
+    "runId": "a9517067-1913-494d-a51f-dc785a5b93f1",
+    "startedAt": "2026-12-05T14:47:41.655Z",
+    "capturedAt": "2026-12-05T14:47:41.659Z",
+    "status": "complete",
+    "inventoryFingerprint": "b70e22c6d41d34263a7eb1e5cb11e9855e2bac17beb6034edd57dad3e6be47bf",
+    "changedDuringRun": false,
+    "scope": {
+      "engines": [
+        {
+          "origin": "banner",
+          "name": "Nmap",
+          "version": "7.99",
+          "scanType": "TCP connect",
+          "serviceDetection": false
+        },
+        {
+          "origin": "hidden",
+          "name": "Nmap",
+          "version": "7.99",
+          "scanType": "TCP connect",
+          "serviceDetection": false
+        },
+        {
+          "origin": "opaque",
+          "name": "Nmap",
+          "version": "7.99",
+          "scanType": "TCP connect",
+          "serviceDetection": false
+        }
+      ],
+      "method": "Owned Docker inventory and installed metadata, Nmap TCP connect discovery, and bounded HTTP/read-only Modbus enrichment",
+      "applicationService": "banner",
+      "arbitraryTargetsAllowed": false,
+      "limits": {
+        "maxOrigins": 12,
+        "maxEndpointsPerOrigin": 96,
+        "concurrency": 8,
+        "timeoutMs": 800
+      },
+      "origins": [
+        {
+          "service": "banner",
+          "fullMatrix": true,
+          "endpointCount": 15
+        },
+        {
+          "service": "hidden",
+          "fullMatrix": false,
+          "endpointCount": 0
+        },
+        {
+          "service": "opaque",
+          "fullMatrix": false,
+          "endpointCount": 0
+        }
+      ],
+      "notes": [
+        "Role and Purdue assignments come from maintained configuration; addresses and membership come from runtime inspection.",
+        "A successful probe confirms reachability at capture time, not normal application traffic or authorization policy.",
+        "Closed, timed-out and unreachable checks are observations, not proof of a firewall rule.",
+        "Device project configuration is not a software-version fingerprint.",
+        "Version labels are image metadata; missing product versions remain unknown. Installed package metadata and HTTP headers remain separately attributed reported evidence.",
+        "Software collection reads fixed package manifests/distribution metadata and installed interpreter versions inside owned running containers; unsupported products remain unknown.",
+        "Established connections are a point-in-time IPv4 socket snapshot, not packet capture.",
+        "Nmap performs unprivileged TCP connect scans only: no OS detection, service-version payloads or NSE scripts. Protocol confirmation and package metadata are separately collected by CRUCIBLE."
+      ]
+    },
+    "assets": [
+      {
+        "id": "banner",
+        "service": "banner",
+        "name": "Application under test",
+        "runtimeId": "c95047ac72e09b91e33a83d59d4c155afcc9613013c1b592a5174a7036095cfb",
+        "image": {
+          "reference": "crucible-pipeline-gateway:phase1",
+          "id": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+          "versionLabel": null
+        },
+        "state": "running",
+        "runtimeStartedAt": "2026-12-05T14:47:30.96337668Z",
+        "restartCount": 0,
+        "health": "not configured",
+        "management": false,
+        "role": {
+          "value": "Application under test",
+          "evidence": "Configured service role"
+        },
+        "interfaces": [
+          {
+            "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+            "networkKey": "control",
+            "networkName": "crucible_accuracy_669430b9df4a4c75a3d9a29b4ba115a3_control",
+            "zone": "control",
+            "ipv4": "192.168.96.2",
+            "probeEligible": true
+          }
+        ],
+        "declaredPorts": [
+          8080
+        ],
+        "publishedPorts": [],
+        "endpoints": [
+          {
+            "id": "192.168.96.2:8080",
+            "address": "192.168.96.2",
+            "port": 8080,
+            "protocol": {
+              "name": "HTTP",
+              "statusCode": 200,
+              "server": "nginx/1.24.0",
+              "poweredBy": "Express",
+              "tlsCertificateValidated": null,
+              "evidence": "HTTP response"
+            },
+            "checkedFrom": [
+              "banner"
+            ],
+            "configuration": {
+              "projectName": "Fixture",
+              "projectVersion": "99.99.99",
+              "devices": []
+            }
+          }
+        ],
+        "deviceConfigurations": [],
+        "software": {
+          "status": "identified",
+          "reason": null,
+          "entries": [
+            {
+              "name": "Node.js",
+              "version": "22.23.3",
+              "kind": "runtime",
+              "source": "runtime_interpreter",
+              "confidence": "direct",
+              "evidence": "Version returned by the installed interpreter; application use is not inferred"
+            },
+            {
+              "name": "nginx",
+              "version": "1.24.0",
+              "kind": "http_component",
+              "source": "http_header",
+              "confidence": "reported",
+              "evidence": "Server: nginx/1.24.0",
+              "endpointId": "192.168.96.2:8080"
+            },
+            {
+              "name": "Express",
+              "version": null,
+              "kind": "http_component",
+              "source": "http_header",
+              "confidence": "reported",
+              "evidence": "X-Powered-By: Express",
+              "endpointId": "192.168.96.2:8080"
+            }
+          ],
+          "notes": [
+            "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+            "An installed interpreter or library does not prove that every application request uses it.",
+            "Image tags, project versions, port numbers and configured roles are not software versions."
+          ]
+        }
+      },
+      {
+        "id": "hidden",
+        "service": "hidden",
+        "name": "Supporting service",
+        "runtimeId": "fcf0c14d141754ef4ca8198e06c72000ea8bfb09a029c73894e283e9b13a5950",
+        "image": {
+          "reference": "crucible-pipeline-gateway:phase1",
+          "id": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+          "versionLabel": null
+        },
+        "state": "running",
+        "runtimeStartedAt": "2026-12-05T14:47:31.940654643Z",
+        "restartCount": 0,
+        "health": "not configured",
+        "management": false,
+        "role": {
+          "value": "Supporting service",
+          "evidence": "Configured service role"
+        },
+        "interfaces": [
+          {
+            "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+            "networkKey": "control",
+            "networkName": "crucible_accuracy_669430b9df4a4c75a3d9a29b4ba115a3_control",
+            "zone": "control",
+            "ipv4": "192.168.96.3",
+            "probeEligible": true
+          }
+        ],
+        "declaredPorts": [],
+        "publishedPorts": [],
+        "endpoints": [
+          {
+            "id": "192.168.96.3:8080",
+            "address": "192.168.96.3",
+            "port": 8080,
+            "protocol": {
+              "name": "HTTP",
+              "statusCode": 200,
+              "server": null,
+              "poweredBy": null,
+              "tlsCertificateValidated": null,
+              "evidence": "HTTP response"
+            },
+            "checkedFrom": [
+              "banner"
+            ],
+            "configuration": null
+          }
+        ],
+        "deviceConfigurations": [],
+        "software": {
+          "status": "identified",
+          "reason": null,
+          "entries": [
+            {
+              "name": "Node.js",
+              "version": "22.23.3",
+              "kind": "runtime",
+              "source": "runtime_interpreter",
+              "confidence": "direct",
+              "evidence": "Version returned by the installed interpreter; application use is not inferred"
+            }
+          ],
+          "notes": [
+            "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+            "An installed interpreter or library does not prove that every application request uses it.",
+            "Image tags, project versions, port numbers and configured roles are not software versions."
+          ]
+        }
+      },
+      {
+        "id": "opaque",
+        "service": "opaque",
+        "name": "Supporting service",
+        "runtimeId": "d1385540885247b30dedd4c9bf9468c2fde27c9131c6296b8b753d55c907e188",
+        "image": {
+          "reference": "crucible-pipeline-gateway:phase1",
+          "id": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+          "versionLabel": null
+        },
+        "state": "running",
+        "runtimeStartedAt": "2026-12-05T14:47:32.750474772Z",
+        "restartCount": 0,
+        "health": "not configured",
+        "management": false,
+        "role": {
+          "value": "Supporting service",
+          "evidence": "Configured service role"
+        },
+        "interfaces": [
+          {
+            "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+            "networkKey": "control",
+            "networkName": "crucible_accuracy_669430b9df4a4c75a3d9a29b4ba115a3_control",
+            "zone": "control",
+            "ipv4": "192.168.96.4",
+            "probeEligible": true
+          }
+        ],
+        "declaredPorts": [],
+        "publishedPorts": [],
+        "endpoints": [
+          {
+            "id": "192.168.96.4:8080",
+            "address": "192.168.96.4",
+            "port": 8080,
+            "protocol": {
+              "name": "TCP",
+              "evidence": "TCP handshake; application protocol unconfirmed"
+            },
+            "checkedFrom": [
+              "banner"
+            ],
+            "configuration": null
+          }
+        ],
+        "deviceConfigurations": [],
+        "software": {
+          "status": "identified",
+          "reason": null,
+          "entries": [
+            {
+              "name": "Node.js",
+              "version": "22.23.3",
+              "kind": "runtime",
+              "source": "runtime_interpreter",
+              "confidence": "direct",
+              "evidence": "Version returned by the installed interpreter; application use is not inferred"
+            }
+          ],
+          "notes": [
+            "Installed package metadata and HTTP headers are reported evidence, not authenticated binary fingerprints.",
+            "An installed interpreter or library does not prove that every application request uses it.",
+            "Image tags, project versions, port numbers and configured roles are not software versions."
+          ]
+        }
+      }
+    ],
+    "networks": [
+      {
+        "id": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "key": "control",
+        "name": "crucible_accuracy_669430b9df4a4c75a3d9a29b4ba115a3_control",
+        "driver": "bridge",
+        "internal": true,
+        "zone": {
+          "id": "control",
+          "name": "Control",
+          "purdueLevel": 2
+        },
+        "kind": "industrial",
+        "subnets": [
+          "192.168.96.0/20"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "id": "banner>opaque:8080",
+        "source": "banner",
+        "target": "opaque",
+        "port": 8080,
+        "protocol": "TCP",
+        "evidence": [
+          {
+            "kind": "probe",
+            "origin": "banner",
+            "checkedAt": "2026-12-05T14:47:36.707Z",
+            "detail": "TCP handshake"
+          }
+        ],
+        "industrialPath": false,
+        "status": "probe_confirmed"
+      },
+      {
+        "id": "banner>hidden:8080",
+        "source": "banner",
+        "target": "hidden",
+        "port": 8080,
+        "protocol": "HTTP",
+        "evidence": [
+          {
+            "kind": "probe",
+            "origin": "banner",
+            "checkedAt": "2026-12-05T14:47:36.706Z",
+            "detail": "HTTP response"
+          }
+        ],
+        "industrialPath": false,
+        "status": "probe_confirmed"
+      }
+    ],
+    "observations": [
+      {
+        "assetId": "banner",
+        "address": "192.168.96.2",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 502,
+        "httpCandidate": false,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "banner",
+        "address": "192.168.96.2",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 1881,
+        "httpCandidate": true,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "banner",
+        "address": "192.168.96.2",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 9000,
+        "httpCandidate": true,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "banner",
+        "address": "192.168.96.2",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 9001,
+        "httpCandidate": true,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "hidden",
+        "address": "192.168.96.3",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 502,
+        "httpCandidate": false,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "hidden",
+        "address": "192.168.96.3",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 1881,
+        "httpCandidate": true,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "hidden",
+        "address": "192.168.96.3",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 9000,
+        "httpCandidate": true,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "hidden",
+        "address": "192.168.96.3",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 9001,
+        "httpCandidate": true,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "opaque",
+        "address": "192.168.96.4",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 502,
+        "httpCandidate": false,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "opaque",
+        "address": "192.168.96.4",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 1881,
+        "httpCandidate": true,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "opaque",
+        "address": "192.168.96.4",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 9000,
+        "httpCandidate": true,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "opaque",
+        "address": "192.168.96.4",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 9001,
+        "httpCandidate": true,
+        "state": "closed",
+        "code": "NMAP_CLOSED",
+        "nmapState": "closed",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "opaque",
+        "address": "192.168.96.4",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 8080,
+        "httpCandidate": true,
+        "state": "open",
+        "code": "NMAP_OPEN",
+        "nmapState": "open",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "protocol": null,
+        "originId": "banner"
+      },
+      {
+        "assetId": "hidden",
+        "address": "192.168.96.3",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 8080,
+        "httpCandidate": true,
+        "state": "open",
+        "code": "NMAP_OPEN",
+        "nmapState": "open",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "protocol": {
+          "name": "HTTP",
+          "statusCode": 200,
+          "server": null,
+          "poweredBy": null,
+          "tlsCertificateValidated": null,
+          "evidence": "HTTP response"
+        },
+        "originId": "banner"
+      },
+      {
+        "assetId": "banner",
+        "address": "192.168.96.2",
+        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "networkKey": "control",
+        "port": 8080,
+        "httpCandidate": true,
+        "state": "open",
+        "code": "NMAP_OPEN",
+        "nmapState": "open",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-05T14:47:36.698Z",
+        "protocol": {
+          "name": "HTTP",
+          "statusCode": 200,
+          "server": "nginx/1.24.0",
+          "poweredBy": "Express",
+          "tlsCertificateValidated": null,
+          "evidence": "HTTP response"
+        },
+        "configuration": {
+          "projectName": "Fixture",
+          "projectVersion": "99.99.99",
+          "devices": []
+        },
+        "originId": "banner"
+      }
+    ],
+    "observedConnections": [],
+    "warnings": [],
+    "errors": [],
+    "summary": {
+      "identifiedAssets": 3,
+      "versionedAssets": 3,
+      "applicationVersionedAssets": 0,
+      "assets": 3,
+      "industrialAssets": 3,
+      "running": 3,
+      "zones": 1,
+      "confirmedEndpoints": 3,
+      "testedPaths": 15,
+      "reachablePaths": 3,
+      "observedConnections": 0
+    }
+  },
+  "accuracy": {
+    "oracle": "Three authored independent HTTP/TCP fixtures",
+    "metrics": {
+      "assets": {
+        "expected": 3,
+        "reported": 3,
+        "truePositives": 3,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "memberships": {
+        "expected": 3,
+        "reported": 3,
+        "truePositives": 3,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "endpoints": {
+        "expected": 3,
+        "reported": 3,
+        "truePositives": 3,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "softwareIdentities": {
+        "expected": 2,
+        "reported": 2,
+        "truePositives": 2,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "pathChecks": [
+      {
+        "key": "banner|hidden|8080",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "banner|opaque|8080",
+        "reachable": true,
+        "checked": true,
+        "matches": true
+      },
+      {
+        "key": "banner|hidden|502",
+        "reachable": false,
+        "checked": true,
+        "matches": true
+      }
+    ],
+    "software": [
+      {
+        "asset": "banner",
+        "name": "nginx",
+        "kind": "http_component",
+        "version": "1.24.0",
+        "identified": true,
+        "versionMatches": true,
+        "reported": [
+          {
+            "name": "nginx",
+            "version": "1.24.0",
+            "source": "http_header"
+          },
+          {
+            "name": "Express",
+            "version": null,
+            "source": "http_header"
+          }
+        ]
+      },
+      {
+        "asset": "banner",
+        "name": "Express",
+        "kind": "http_component",
+        "version": null,
+        "identified": true,
+        "versionMatches": true,
+        "reported": [
+          {
+            "name": "nginx",
+            "version": "1.24.0",
+            "source": "http_header"
+          },
+          {
+            "name": "Express",
+            "version": null,
+            "source": "http_header"
+          }
+        ]
+      }
+    ],
+    "passed": true,
+    "limitations": [
+      "Metrics apply only to this authored scenario and candidate-port scope.",
+      "Software checks cover the explicitly expected components; unknown or unscored software is not counted as correct.",
+      "A closed or unreachable path is not proof of a particular firewall rule."
+    ]
+  },
+  "stoppedSummary": {
+    "identifiedAssets": 2,
+    "versionedAssets": 2,
+    "applicationVersionedAssets": 0,
+    "assets": 3,
+    "industrialAssets": 3,
+    "running": 2,
+    "zones": 1,
+    "confirmedEndpoints": 2,
+    "testedPaths": 10,
+    "reachablePaths": 2,
+    "observedConnections": 0
+  }
+}

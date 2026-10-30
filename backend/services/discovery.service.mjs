@@ -25,13 +25,15 @@ export class DiscoveryService {
   if(record.deploymentMode!=='fixed-industrial'||!record.application)throw new PackageError('Start a current uploaded-application environment before discovering assets.',409,'DISCOVERY_NOT_READY');
   const inventory=await this.inventory(id);
   if(!inventory.assets.some(a=>a.state==='running'&&!a.management))throw new PackageError('Start the environment before discovering its assets.',409,'DISCOVERY_NOT_READY');
+  try{await this.docker(['image','inspect','--format','{{.Id}}','crucible-discovery:nmap-7.99-v1']);}
+  catch{throw new PackageError('The Nmap discovery image is not ready. Run npm run discovery:build in the project folder, then retry.',409,'DISCOVERY_TOOL_NOT_READY');}
   const plan=buildProbePlan(inventory,record.application);const runId=randomUUID(),startedAt=new Date().toISOString();
   const source=await readFile(new URL('../probes/discovery.mjs',import.meta.url),'utf8');const results=[],errors=[];
   await this.runtime.recordEvent(id,'discovery_started',{runId});
   for(const [index,job] of plan.jobs.entries()){
    const name=`crucible_discovery_${id.replaceAll('-','')}_${runId.replaceAll('-','')}_${index}`;
    try{
-    const output=await this.docker(['run','--rm','-i','--pull','never','--name',name,'--label',`io.crucible.discovery=${id}`,'--label',`io.crucible.discovery.run=${runId}`,'--network',`container:${job.containerId}`,'--user','1000:1000','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','128m','--cpus','0.5','--pids-limit','64','-e',`CRUCIBLE_DISCOVERY_JOB=${JSON.stringify({originId:job.originId,targets:job.targets})}`,'--entrypoint','node','crucible-pipeline-gateway:phase1','--input-type=module','-'],{input:source,timeout:60000});
+    const output=await this.docker(['run','--rm','-i','--pull','never','--name',name,'--label',`io.crucible.discovery=${id}`,'--label',`io.crucible.discovery.run=${runId}`,'--network',`container:${job.containerId}`,'--user','1000:1000','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','192m','--cpus','0.5','--pids-limit','64','-e',`CRUCIBLE_DISCOVERY_JOB=${JSON.stringify({originId:job.originId,targets:job.targets})}`,'--entrypoint','node','crucible-discovery:nmap-7.99-v1','--input-type=module','-'],{input:source,timeout:60000});
     const result=JSON.parse(output.stdout);
     if(result.originId!==job.originId||!Array.isArray(result.observations)||result.observations.length>96||!Array.isArray(result.connections)||result.connections.length>128)throw new Error('Invalid discovery evidence.');
     const allowed=new Set(job.targets.map(t=>`${t.assetId}|${t.address}|${t.port}|${t.networkId}`));

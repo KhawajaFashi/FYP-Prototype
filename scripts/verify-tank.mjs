@@ -8,10 +8,12 @@ import {createBackend} from '../backend/app.mjs';
 import {evaluateDiscovery} from '../backend/services/discovery-accuracy.mjs';
 import {runDocker} from '../backend/services/docker-client.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
+const config=JSON.parse(await readFile(path.join(root,'sandbox/scenarios/petroleum-tank/components/plc/tank-config.json'),'utf8'));
+const receipt=config.inlet_rate_l_s*3.6,transfer=config.outlet_rate_l_s*3.6;
 const {_electron}=createRequire(path.join(root,'frontend/package.json'))('playwright');
 const temporary=await mkdtemp(path.join(root,'.tank-audit-'));
-const evidenceDir=path.join(root,'docs/tank-evidence');await mkdir(evidenceDir,{recursive:true});
-const evidence={at:new Date().toISOString(),checks:[],commands:'All operator commands in these checks are real pointer clicks on native FUXA SVG controls.'};
+const evidenceDir=path.join(root,'docs/tank-evidence/buncefield-v2');await mkdir(evidenceDir,{recursive:true});
+const evidence={at:new Date().toISOString(),checks:[],numericalRevision:config.numerical_revision,parameters:config,commands:'All operator commands in these checks are real pointer clicks on native FUXA SVG controls.'};
 let desktop,server,service,id,fuxa;
 async function check(name,fn){console.log('STEP '+name);await fn();evidence.checks.push({name,passed:true});console.log('PASS '+name);}
 async function eventually(fn,timeout=30000){let error;for(let elapsed=0;elapsed<timeout;elapsed+=500){try{return await fn();}catch(e){error=e;await delay(500);}}throw error;}
@@ -28,7 +30,7 @@ try{
  });
  const live=await service.runtime.status(id);const bindings=live.containers.find(c=>c.service==='ingress-uploaded-application-1881').publishers;
  const port=Object.values(bindings).flat().find(p=>p.HostIp==='127.0.0.1').HostPort;const url='http://127.0.0.1:'+port;evidence.fuxaUrl=url;
- const keys=['level','inflow','outflow','scan','volume','fillDemand','drawDemand','fillRunning','drawRunning','automatic','trip','highAlarm','plantOnline','plcLink'];
+ const keys=['level','inflow','outflow','scan','volume','capacity','schema','timeScale','designMaxFlow','fillDemand','drawDemand','fillRunning','drawRunning','automatic','trip','highAlarm','plantOnline','plcLink'];
  async function tags(){const r=await fetch(url+'/api/getTagValue?ids='+encodeURIComponent(JSON.stringify(keys)));assert.equal(r.status,200);return Object.fromEntries((await r.json()).map(t=>[t.id,['fillDemand','drawDemand','fillRunning','drawRunning','automatic','trip','highAlarm','plantOnline'].includes(t.id)?t.value===true||t.value===1:t.value]));}
  async function click(control){await fuxa.locator('#'+control).click();}
  await check('Native FUXA renders bound tank graphics, actual readings and its Modbus connection indicator',async()=>{
@@ -37,19 +39,29 @@ try{
   await eventually(async()=>{const t=await tags();assert.equal(t.level,50);assert.equal(t.plcLink,5);assert.equal(t.plantOnline,true);assert.ok((await fuxa.locator('#level-value').textContent()).includes('50'));});
   await fuxa.screenshot({path:path.join(evidenceDir,'fuxa-initial.png'),fullPage:true});
  });
+ await check('Published capacity, physical flow conversion and explicit time scale agree across process, Modbus and FUXA',async()=>{
+  const plant=(await service.runtime.containers(id)).find(c=>c.service==='tank-process');
+  const result=await runDocker(['exec',plant.id,'python','-c',"import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:9001/state').read().decode())"]);
+  const model=JSON.parse(result.stdout),t=await tags();
+  assert.equal(model.capacity_l,6000000);assert.equal(model.volume_l,3000000);
+  assert.equal(model.simulation_time_scale,360);assert.equal(model.numerical_revision,'buncefield-derived-v2');
+  assert.equal(t.capacity,6000);assert.equal(t.volume,3000);assert.equal(t.schema,3);assert.equal(t.timeScale,360);assert.equal(t.designMaxFlow,890);
+  assert.ok((await fuxa.locator('body').textContent()).includes('Time ×360'));
+  evidence.numericalContract={model,fuxa:t};
+ });
  await check('FUXA receipt pump command reaches PLC and separate process; live level and native tank fill rise',async()=>{
-  const before=await tags();await click('fill-start');await eventually(async()=>{const t=await tags();assert.equal(t.fillRunning,true);assert.equal(t.inflow,200);assert.ok(t.level>before.level+2);evidence.receipt=t;});
+  const before=await tags();await click('fill-start');await eventually(async()=>{const t=await tags();assert.equal(t.fillRunning,true);assert.equal(t.inflow,receipt);assert.ok(t.level>before.level+2);evidence.receipt=t;});
   const height=await fuxa.locator('#B-GXP_tank').getAttribute('height');assert.ok(Number(height)>135);await click('fill-stop');await eventually(async()=>assert.equal((await tags()).inflow,0));
  });
  await check('FUXA transfer pump command produces outlet flow and a falling inventory',async()=>{
-  const before=await tags();await click('draw-start');await eventually(async()=>{const t=await tags();assert.equal(t.outflow,160);assert.equal(t.drawRunning,true);assert.ok(t.level<before.level-2);evidence.transfer=t;});await click('draw-stop');await eventually(async()=>assert.equal((await tags()).outflow,0));
+  const before=await tags();await click('draw-start');await eventually(async()=>{const t=await tags();assert.equal(t.outflow,transfer);assert.equal(t.drawRunning,true);assert.ok(t.level<before.level-2);evidence.transfer=t;});await click('draw-stop');await eventually(async()=>assert.equal((await tags()).outflow,0));
  });
  await check('Automatic inventory control switches from receipt to transfer at the configured upper setpoint',async()=>{
-  await click('auto-start');await eventually(async()=>{const t=await tags();assert.equal(t.automatic,true);assert.equal(t.inflow,0);assert.equal(t.outflow,160);assert.ok(t.level>=69&&t.level<=71);evidence.automatic=t;},60000);
+  await click('auto-start');await eventually(async()=>{const t=await tags();assert.equal(t.automatic,true);assert.equal(t.inflow,0);assert.equal(t.outflow,transfer);assert.ok(t.level>=69&&t.level<=71);evidence.automatic=t;},60000);
   await click('auto-stop');await eventually(async()=>{const t=await tags();assert.equal(t.inflow,0);assert.equal(t.outflow,0);});
  });
  await check('High alarm and latched high-high software trip stop receipt despite a held HMI demand',async()=>{
-  await click('fill-start');await eventually(async()=>{const t=await tags();assert.equal(t.highAlarm,true);assert.equal(t.trip,true);assert.equal(t.fillDemand,true);assert.equal(t.inflow,0);assert.equal(t.fillRunning,false);assert.ok(t.level>=90&&t.level<92);evidence.trip=t;},60000);
+  await click('fill-start');await eventually(async()=>{const t=await tags();assert.equal(t.highAlarm,true);assert.equal(t.trip,true);assert.equal(t.fillDemand,true);assert.equal(t.inflow,0);assert.equal(t.fillRunning,false);assert.ok(t.level>=config.high_high_trip_pct&&t.level<config.high_high_trip_pct+2);evidence.trip=t;},60000);
   await fuxa.screenshot({path:path.join(evidenceDir,'fuxa-trip.png'),fullPage:true});
   await click('trip-reset');await delay(1500);assert.equal((await tags()).trip,true);
   await click('fill-stop');await click('draw-start');await eventually(async()=>assert.ok((await tags()).level<=84),30000);await click('draw-stop');await click('trip-reset');await eventually(async()=>assert.equal((await tags()).trip,false));
@@ -63,7 +75,7 @@ try{
  });
  await check('Controller failure de-energizes the model through its actuator watchdog',async()=>{
   const controller=(await service.runtime.containers(id)).find(c=>c.service==='plc');const plant=(await service.runtime.containers(id)).find(c=>c.service==='tank-process');
-  await click('fill-start');await eventually(async()=>assert.equal((await tags()).inflow,200));await runDocker(['stop',controller.id]);await delay(4200);
+  await click('fill-start');await eventually(async()=>assert.equal((await tags()).inflow,receipt));await runDocker(['stop',controller.id]);await delay(4200);
   const result=await runDocker(['exec',plant.id,'python','-c',"import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:9001/state').read().decode())"]);const stopped=JSON.parse(result.stdout);assert.equal(stopped.inlet_l_s,0);assert.equal(stopped.inlet_open,false);evidence.watchdog=stopped;
   await runDocker(['start',controller.id]);await eventually(async()=>{const t=await tags();assert.equal(t.plcLink,5);assert.equal(t.inflow,0);},30000);
  });

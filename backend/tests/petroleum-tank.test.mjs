@@ -14,18 +14,25 @@ test('prepared tank package receives a separate process service on the field net
  assert.deepEqual(result.config.services['tank-process'].networks,['field']);
  assert.equal(result.config.services['tank-process'].ports.length,0);
  assert.ok(!result.config.services['uploaded-application'].networks.field);
- assert.equal(result.config.services['uploaded-application'].image,'crucible-tank-fuxa:phase1');
+ assert.equal(result.config.services['uploaded-application'].image,'crucible-tank-fuxa:phase1-buncefield-v2');
  assert.equal(result.config.services.plc.depends_on['tank-process'].condition,'service_healthy');
 });
 test('native FUXA project binds real Modbus tags and pointer events, not local animation commands',async()=>{
  const p=JSON.parse(await readFile(new URL('../../sandbox/scenarios/petroleum-tank/components/fuxa/project.json',import.meta.url),'utf8'));
  assert.equal(p.devices.tank.property.address,'modbus-conduit:502');
  assert.equal(p.devices.tank.tags.level.divisor,100);
+ assert.match(p.devices.tank.tags.inflow.name,/m³\/h/);
+ assert.match(p.devices.tank.tags.volume.name,/m³/);
+ assert.equal(p.devices.tank.tags.timeScale.address,'13');
+ assert.equal(p.general.version,'3.0');
  const view=p.hmi.views[0];assert.equal(view.id,'petroleum-terminal');
  assert.equal(view.items['fill-start'].property.events[0].action,'onSetValue');
  assert.equal(view.items['fill-start'].property.events[0].actoptions.variable.variableId,'fillDemand');
  assert.equal(view.items['draw-start'].property.variableId,'drawDemand');
  assert.ok(!view.svgcontent.includes('<script'));assert.ok(!view.svgcontent.includes('localhost'));
+ assert.ok(view.svgcontent.includes('96.29%'));
+ assert.ok(view.svgcontent.includes('92.58%'));
+ assert.ok(view.svgcontent.includes('Time ×360'));
 });
 test('tank operations page rejects stale, disconnected or missing data and has no separate control path',async()=>{
  let now=10000,scan=1,online=true,link=5;

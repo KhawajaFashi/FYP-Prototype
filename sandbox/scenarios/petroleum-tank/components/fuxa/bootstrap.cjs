@@ -9,7 +9,10 @@ child.on('exit',code=>process.exit(code||0));
    const current=await fetch('http://127.0.0.1:1881/api/project');
    if(!current.ok)throw Error('Waiting for FUXA');
    const data=await current.json();
-   if(data.devices?.tank&&data.hmi?.views?.some(v=>v.id==='petroleum-terminal'))return;
+   if(data.devices?.tank&&data.hmi?.views?.some(v=>v.id==='petroleum-terminal')){
+    if(data.general?.version!==project.general.version)throw Error('Tank project version mismatch. Create a new Buncefield-v2 demo; export user edits before explicitly importing the new project.');
+    return;
+   }
    if(data.devices?.tank)throw Error('Reserved tank device exists without the managed view. Import project.json explicitly.');
    const configured={...data,general:project.general,server:project.server,
     devices:{...data.devices,...project.devices},

@@ -38,6 +38,7 @@ try{
  async function process(){const containers=await service.runtime.containers(id);const endpoint=containers.find(c=>c.service==='ingress-operations-8080');opsUrl='http://127.0.0.1:'+endpoint.publishers['8080/tcp'][0].HostPort;const response=await fetch(opsUrl+'/api/process');assert.equal(response.status,200);return (await response.json()).process;}
  const before=await eventually(()=>process());
  await check('Native discovery inventories owned assets and confirms real industrial endpoints',async()=>{
+  await page.getByRole('tab',{name:'Discovery',exact:true}).click();
   await page.getByRole('button',{name:'Discover assets',exact:true}).click();
   await page.getByText('Discovery completed.',{exact:true}).waitFor({timeout:240000});
   initial=await api(`/sandboxes/${id}/discovery/latest`);assert.equal(initial.status,'complete');assert.equal(initial.isStale,false);assert.equal(initial.assets.length,7);assert.equal(initial.summary.zones,3);assert.equal(initial.assets.filter(a=>a.management).length,2);
@@ -100,3 +101,4 @@ finally{
  if(desktop)await desktop.close();if(id&&service)try{await service.remove(id);}catch(error){evidence.cleanupError=error.message;}
  if(server)await new Promise(resolve=>server.close(resolve));await writeFile(path.join(evidenceDir,'latest.json'),JSON.stringify(evidence,null,2));console.log('Phase 2 evidence: '+path.join(evidenceDir,'latest.json'));
 }
+

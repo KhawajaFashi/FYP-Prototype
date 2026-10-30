@@ -10,7 +10,7 @@ sandboxes/
 frontend/tests/.store-*/
 
 **/.phase2-audit-*/
-
+.nmap-audit-VpWRC3
 .knowledge-audit-*
 
 .phase4-audit-*
