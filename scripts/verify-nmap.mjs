@@ -34,10 +34,10 @@ try{
  let snapshot;
  await check('Nmap discovery and read-only OT enrichment match the independent petroleum oracle',async()=>{
   await page.getByRole('tab',{name:'Discovery',exact:true}).click();await page.getByRole('button',{name:'Discover assets',exact:true}).click();await page.getByText('Discovery completed.',{exact:true}).waitFor({timeout:240000});
-  snapshot=await service.discovery.latest(id);assert.equal(snapshot.status,'complete');assert.equal(snapshot.isStale,false);assert.equal(snapshot.assets.length,8);
+  snapshot=await service.discovery.latest(id);assert.equal(snapshot.status,'complete',JSON.stringify(snapshot.passive?.errors));assert.ok(snapshot.passive.observations.some(o=>o.kind==='modbus'));assert.ok(Date.parse(snapshot.passive.captureEndedAt)<=Date.parse(snapshot.activeStartedAt));assert.equal(snapshot.isStale,false);assert.equal(snapshot.assets.length,8);
   assert.ok(snapshot.scope.engines.length>0);assert.ok(snapshot.scope.engines.every(e=>e.name==='Nmap'&&e.version==='7.99'&&e.serviceDetection===false));
   assert.ok(snapshot.observations.every(o=>o.engine==='Nmap'));
-  const truth=JSON.parse(await readFile(path.join(root,'scripts/fixtures/petroleum-tank-truth.json'),'utf8'));const accuracy=evaluateDiscovery(snapshot,truth);assert.equal(accuracy.passed,true,JSON.stringify(accuracy));evidence.accuracy=accuracy;evidence.summary=snapshot.summary;
+  const truth=JSON.parse(await readFile(path.join(root,'scripts/fixtures/petroleum-tank-truth.json'),'utf8'));const accuracy=evaluateDiscovery(snapshot,truth);assert.equal(accuracy.passed,true,JSON.stringify(accuracy));evidence.accuracy=accuracy;evidence.summary=snapshot.summary;evidence.passive=snapshot.passive;
   await page.screenshot({path:path.join(folder,'discovery-nmap.png'),fullPage:true});
  });
  await check('Actual Modbus is confirmed, prohibited paths stay closed and package versions retain their evidence source',async()=>{

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-05T14:47:30.048Z",
+  "at": "2026-12-05T16:03:37.809Z",
   "checks": [
     {
       "name": "Independent fixture asset, zone, protocol and path ground truth matches discovery",
@@ -26,12 +26,12 @@
       "topology",
       "software_identity_v1"
     ],
-    "sandboxId": "669430b9-df4a-4c75-a3d9-a29b4ba115a3",
-    "runId": "a9517067-1913-494d-a51f-dc785a5b93f1",
-    "startedAt": "2026-12-05T14:47:41.655Z",
-    "capturedAt": "2026-12-05T14:47:41.659Z",
+    "sandboxId": "baf79bc5-6b07-4771-830e-9358560b8b23",
+    "runId": "3663fbaf-83a4-4212-b8eb-8ed3ff9cfc1d",
+    "startedAt": "2026-12-05T16:03:45.007Z",
+    "capturedAt": "2026-12-05T16:03:45.009Z",
     "status": "complete",
-    "inventoryFingerprint": "b70e22c6d41d34263a7eb1e5cb11e9855e2bac17beb6034edd57dad3e6be47bf",
+    "inventoryFingerprint": "5b72ce28b67a407f25a5cadc091ba19b87b8bcb098bfb8b8d2e0b2c81a511b39",
     "changedDuringRun": false,
     "scope": {
       "engines": [
@@ -99,14 +99,14 @@
         "id": "banner",
         "service": "banner",
         "name": "Application under test",
-        "runtimeId": "c95047ac72e09b91e33a83d59d4c155afcc9613013c1b592a5174a7036095cfb",
+        "runtimeId": "e64e7872a836964f5a804996ba9d9deb6e3dc16462e5a644b4baa391b318d5f7",
         "image": {
           "reference": "crucible-pipeline-gateway:phase1",
           "id": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
           "versionLabel": null
         },
         "state": "running",
-        "runtimeStartedAt": "2026-12-05T14:47:30.96337668Z",
+        "runtimeStartedAt": "2026-12-05T16:03:38.373089872Z",
         "restartCount": 0,
         "health": "not configured",
         "management": false,
@@ -116,11 +116,11 @@
         },
         "interfaces": [
           {
-            "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+            "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
             "networkKey": "control",
-            "networkName": "crucible_accuracy_669430b9df4a4c75a3d9a29b4ba115a3_control",
+            "networkName": "crucible_accuracy_baf79bc56b074771830e9358560b8b23_control",
             "zone": "control",
-            "ipv4": "192.168.96.2",
+            "ipv4": "192.168.176.2",
             "probeEligible": true
           }
         ],
@@ -130,8 +130,8 @@
         "publishedPorts": [],
         "endpoints": [
           {
-            "id": "192.168.96.2:8080",
-            "address": "192.168.96.2",
+            "id": "192.168.176.2:8080",
+            "address": "192.168.176.2",
             "port": 8080,
             "protocol": {
               "name": "HTTP",
@@ -171,7 +171,7 @@
               "source": "http_header",
               "confidence": "reported",
               "evidence": "Server: nginx/1.24.0",
-              "endpointId": "192.168.96.2:8080"
+              "endpointId": "192.168.176.2:8080"
             },
             {
               "name": "Express",
@@ -180,7 +180,7 @@
               "source": "http_header",
               "confidence": "reported",
               "evidence": "X-Powered-By: Express",
-              "endpointId": "192.168.96.2:8080"
+              "endpointId": "192.168.176.2:8080"
             }
           ],
           "notes": [
@@ -194,14 +194,14 @@
         "id": "hidden",
         "service": "hidden",
         "name": "Supporting service",
-        "runtimeId": "fcf0c14d141754ef4ca8198e06c72000ea8bfb09a029c73894e283e9b13a5950",
+        "runtimeId": "87d1489cbae0e2bebeefde89b270e561faa7a5158a7e68f37204d32dca4baaed",
         "image": {
           "reference": "crucible-pipeline-gateway:phase1",
           "id": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
           "versionLabel": null
         },
         "state": "running",
-        "runtimeStartedAt": "2026-12-05T14:47:31.940654643Z",
+        "runtimeStartedAt": "2026-12-05T16:03:39.190552604Z",
         "restartCount": 0,
         "health": "not configured",
         "management": false,
@@ -211,11 +211,11 @@
         },
         "interfaces": [
           {
-            "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+            "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
             "networkKey": "control",
-            "networkName": "crucible_accuracy_669430b9df4a4c75a3d9a29b4ba115a3_control",
+            "networkName": "crucible_accuracy_baf79bc56b074771830e9358560b8b23_control",
             "zone": "control",
-            "ipv4": "192.168.96.3",
+            "ipv4": "192.168.176.3",
             "probeEligible": true
           }
         ],
@@ -223,8 +223,8 @@
         "publishedPorts": [],
         "endpoints": [
           {
-            "id": "192.168.96.3:8080",
-            "address": "192.168.96.3",
+            "id": "192.168.176.3:8080",
+            "address": "192.168.176.3",
             "port": 8080,
             "protocol": {
               "name": "HTTP",
@@ -265,14 +265,14 @@
         "id": "opaque",
         "service": "opaque",
         "name": "Supporting service",
-        "runtimeId": "d1385540885247b30dedd4c9bf9468c2fde27c9131c6296b8b753d55c907e188",
+        "runtimeId": "2d614693eaf0f97a6487a5e73ddf1199fcf52873b852ade3e72c73c579497fd8",
         "image": {
           "reference": "crucible-pipeline-gateway:phase1",
           "id": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
           "versionLabel": null
         },
         "state": "running",
-        "runtimeStartedAt": "2026-12-05T14:47:32.750474772Z",
+        "runtimeStartedAt": "2026-12-05T16:03:39.656180288Z",
         "restartCount": 0,
         "health": "not configured",
         "management": false,
@@ -282,11 +282,11 @@
         },
         "interfaces": [
           {
-            "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+            "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
             "networkKey": "control",
-            "networkName": "crucible_accuracy_669430b9df4a4c75a3d9a29b4ba115a3_control",
+            "networkName": "crucible_accuracy_baf79bc56b074771830e9358560b8b23_control",
             "zone": "control",
-            "ipv4": "192.168.96.4",
+            "ipv4": "192.168.176.4",
             "probeEligible": true
           }
         ],
@@ -294,8 +294,8 @@
         "publishedPorts": [],
         "endpoints": [
           {
-            "id": "192.168.96.4:8080",
-            "address": "192.168.96.4",
+            "id": "192.168.176.4:8080",
+            "address": "192.168.176.4",
             "port": 8080,
             "protocol": {
               "name": "TCP",
@@ -331,9 +331,9 @@
     ],
     "networks": [
       {
-        "id": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "id": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "key": "control",
-        "name": "crucible_accuracy_669430b9df4a4c75a3d9a29b4ba115a3_control",
+        "name": "crucible_accuracy_baf79bc56b074771830e9358560b8b23_control",
         "driver": "bridge",
         "internal": true,
         "zone": {
@@ -343,7 +343,7 @@
         },
         "kind": "industrial",
         "subnets": [
-          "192.168.96.0/20"
+          "192.168.176.0/20"
         ]
       }
     ],
@@ -358,7 +358,7 @@
           {
             "kind": "probe",
             "origin": "banner",
-            "checkedAt": "2026-12-05T14:47:36.707Z",
+            "checkedAt": "2026-12-05T16:03:42.465Z",
             "detail": "TCP handshake"
           }
         ],
@@ -375,7 +375,7 @@
           {
             "kind": "probe",
             "origin": "banner",
-            "checkedAt": "2026-12-05T14:47:36.706Z",
+            "checkedAt": "2026-12-05T16:03:42.464Z",
             "detail": "HTTP response"
           }
         ],
@@ -386,8 +386,8 @@
     "observations": [
       {
         "assetId": "banner",
-        "address": "192.168.96.2",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.2",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 502,
         "httpCandidate": false,
@@ -395,14 +395,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "checkedAt": "2026-12-05T16:03:42.464Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "banner",
-        "address": "192.168.96.2",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.2",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 1881,
         "httpCandidate": true,
@@ -410,14 +410,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "checkedAt": "2026-12-05T16:03:42.464Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "banner",
-        "address": "192.168.96.2",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.2",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 9000,
         "httpCandidate": true,
@@ -425,14 +425,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "checkedAt": "2026-12-05T16:03:42.464Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "banner",
-        "address": "192.168.96.2",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.2",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 9001,
         "httpCandidate": true,
@@ -440,14 +440,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "checkedAt": "2026-12-05T16:03:42.464Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "hidden",
-        "address": "192.168.96.3",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.3",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 502,
         "httpCandidate": false,
@@ -455,14 +455,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "checkedAt": "2026-12-05T16:03:42.464Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "hidden",
-        "address": "192.168.96.3",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.3",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 1881,
         "httpCandidate": true,
@@ -470,14 +470,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "checkedAt": "2026-12-05T16:03:42.464Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "hidden",
-        "address": "192.168.96.3",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.3",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 9000,
         "httpCandidate": true,
@@ -485,14 +485,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "checkedAt": "2026-12-05T16:03:42.465Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "hidden",
-        "address": "192.168.96.3",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.3",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 9001,
         "httpCandidate": true,
@@ -500,14 +500,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "checkedAt": "2026-12-05T16:03:42.465Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "opaque",
-        "address": "192.168.96.4",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.4",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 502,
         "httpCandidate": false,
@@ -515,14 +515,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "checkedAt": "2026-12-05T16:03:42.465Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "opaque",
-        "address": "192.168.96.4",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.4",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 1881,
         "httpCandidate": true,
@@ -530,14 +530,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "checkedAt": "2026-12-05T16:03:42.465Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "opaque",
-        "address": "192.168.96.4",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.4",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 9000,
         "httpCandidate": true,
@@ -545,14 +545,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "checkedAt": "2026-12-05T16:03:42.466Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "opaque",
-        "address": "192.168.96.4",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.4",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 9001,
         "httpCandidate": true,
@@ -560,14 +560,14 @@
         "code": "NMAP_CLOSED",
         "nmapState": "closed",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "checkedAt": "2026-12-05T16:03:42.466Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "opaque",
-        "address": "192.168.96.4",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.4",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 8080,
         "httpCandidate": true,
@@ -575,14 +575,14 @@
         "code": "NMAP_OPEN",
         "nmapState": "open",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.707Z",
+        "checkedAt": "2026-12-05T16:03:42.465Z",
         "protocol": null,
         "originId": "banner"
       },
       {
         "assetId": "hidden",
-        "address": "192.168.96.3",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.3",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 8080,
         "httpCandidate": true,
@@ -590,7 +590,7 @@
         "code": "NMAP_OPEN",
         "nmapState": "open",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.706Z",
+        "checkedAt": "2026-12-05T16:03:42.464Z",
         "protocol": {
           "name": "HTTP",
           "statusCode": 200,
@@ -603,8 +603,8 @@
       },
       {
         "assetId": "banner",
-        "address": "192.168.96.2",
-        "networkId": "a17cf1c9aab79432b9fb2efad5638b95ed48faacef926ede0f23006dd3483f27",
+        "address": "192.168.176.2",
+        "networkId": "89e20c6b17c1a562ac2bcec264363b9e602c5c448f157e16061a9646de21d976",
         "networkKey": "control",
         "port": 8080,
         "httpCandidate": true,
@@ -612,7 +612,7 @@
         "code": "NMAP_OPEN",
         "nmapState": "open",
         "engine": "Nmap",
-        "checkedAt": "2026-12-05T14:47:36.698Z",
+        "checkedAt": "2026-12-05T16:03:42.459Z",
         "protocol": {
           "name": "HTTP",
           "statusCode": 200,

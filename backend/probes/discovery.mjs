@@ -13,12 +13,6 @@ const result={originId:job.originId,capturedAt:new Date().toISOString(),connecti
 let finished=false;
 function finish(){if(finished)return;finished=true;process.stdout.write(JSON.stringify(result)+'\n',()=>process.exit(0));}
 const deadline=setTimeout(()=>{result.partial=true;finish();},45000);
-function ipv4(hex){return hex.match(/../g).reverse().map(x=>parseInt(x,16)).join('.');}
-try{
- const rows=(await readFile('/proc/net/tcp','utf8')).trim().split('\n').slice(1);
- for(const row of rows){const columns=row.trim().split(/\s+/);if(columns[3]!=='01')continue;const [hex,port]=columns[2].split(':');const address=ipv4(hex);if(privateIP(address))result.connections.push({address,port:parseInt(port,16),state:'established'});}
- result.connections=result.connections.slice(0,128);
-}catch{result.passiveUnavailable=true;}
 function modbus(target){return new Promise(resolve=>{
  const socket=net.connect({host:target.address,port:target.port});let bytes=Buffer.alloc(0),done=false;
  const end=value=>{if(done)return;done=true;socket.destroy();resolve(value);};
@@ -66,3 +60,4 @@ const scanned=await scanNmap(job.targets);result.engine=scanned.engine;result.pa
 let cursor=0;
 await Promise.all(Array.from({length:Math.min(8,job.targets.length)},async()=>{while(cursor<job.targets.length){const target=job.targets[cursor++];await inspect(target);}}));
 clearTimeout(deadline);finish();
+

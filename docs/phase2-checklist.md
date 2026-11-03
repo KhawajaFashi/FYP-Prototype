@@ -1,3 +1,15 @@
+## On-demand Zeek update — 5 December 2026
+
+- [x] Normal traffic captured before all active discovery checks.
+- [x] Built-in Zeek connection/Modbus analysis replaces the custom socket collector.
+- [x] Offline analysis has no network access; capture privileges are confined to a bounded helper.
+- [x] Owned-address filtering, incomplete evidence and rejected connections tested.
+- [x] 142 regression checks and six native checks passed on the updated implementation.
+- [x] CPU/memory measured; [results](phase2-evidence/zeek/resources.json).
+- [x] Raw validation PCAPs, snapshot and timestamps retained in `phase2-evidence/zeek`.
+
+See [capture design and limits](phase2-passive-capture.md). Prior Nmap-only validation below is historical.
+
 # Phase 2 — current Nmap-backed discovery acceptance
 
 Verified 5 December 2026 against the current eight-service petroleum environment.

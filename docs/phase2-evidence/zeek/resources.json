@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-05T16:03:36.634Z",
+  "capture": {
+    "samples": 15,
+    "maxSampledOneCoreCpuPercent": 8.8,
+    "maxSampledContainerMemoryMiB": 10.16
+  },
+  "nmap": {
+    "samples": 3,
+    "maxSampledOneCoreCpuPercent": 40.48,
+    "maxSampledContainerMemoryMiB": 26.97
+  },
+  "zeek": [
+    {
+      "origin": "uploaded-application",
+      "cpuSeconds": 0.6757,
+      "wallSeconds": 0.680128945999968,
+      "averageOneCoreCpuPercent": 99.34880789502992,
+      "peakRssMiB": 142.02734375
+    },
+    {
+      "origin": "plc",
+      "cpuSeconds": 0.7341759999999999,
+      "wallSeconds": 0.7338486000007833,
+      "averageOneCoreCpuPercent": 100.0446141069447,
+      "peakRssMiB": 141.76953125
+    },
+    {
+      "origin": "operations",
+      "cpuSeconds": 0.578853,
+      "wallSeconds": 0.5851767160002055,
+      "averageOneCoreCpuPercent": 98.91934934741947,
+      "peakRssMiB": 141.6875
+    }
+  ],
+  "normalRecords": 207,
+  "modbusRecords": 158,
+  "captureEndedAt": "2026-12-05T16:02:00.189Z",
+  "activeStartedAt": "2026-12-05T16:02:05.965Z",
+  "regression": {
+    "backend": 112,
+    "frontend": 30
+  },
+  "nativeChecks": 6,
+  "limitations": "Sampled container maxima are not guaranteed peaks. Zeek peak RSS is process memory, not container/host memory. Results apply to this fixed-lab run."
+}

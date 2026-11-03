@@ -1,3 +1,4 @@
+import {collectPassive,measuredDocker} from './passive-discovery.mjs';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {PackageError} from '../../shared/archive.mjs';
@@ -30,10 +31,12 @@ export class DiscoveryService {
   const plan=buildProbePlan(inventory,record.application);const runId=randomUUID(),startedAt=new Date().toISOString();
   const source=await readFile(new URL('../probes/discovery.mjs',import.meta.url),'utf8');const results=[],errors=[];
   await this.runtime.recordEvent(id,'discovery_started',{runId});
+  const passive=await collectPassive({id,runId,inventory,plan,docker:(...args)=>this.docker(...args),directory:await this.store.directory(id,true)});
+  const activeStartedAt=new Date().toISOString();
   for(const [index,job] of plan.jobs.entries()){
    const name=`crucible_discovery_${id.replaceAll('-','')}_${runId.replaceAll('-','')}_${index}`;
    try{
-    const output=await this.docker(['run','--rm','-i','--pull','never','--name',name,'--label',`io.crucible.discovery=${id}`,'--label',`io.crucible.discovery.run=${runId}`,'--network',`container:${job.containerId}`,'--user','1000:1000','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','192m','--cpus','0.5','--pids-limit','64','-e',`CRUCIBLE_DISCOVERY_JOB=${JSON.stringify({originId:job.originId,targets:job.targets})}`,'--entrypoint','node','crucible-discovery:nmap-7.99-v1','--input-type=module','-'],{input:source,timeout:60000});
+    const output=await measuredDocker((...args)=>this.docker(...args),name,['run','--rm','-i','--pull','never','--name',name,'--label',`io.crucible.discovery=${id}`,'--label',`io.crucible.discovery.run=${runId}`,'--network',`container:${job.containerId}`,'--user','1000:1000','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','192m','--cpus','0.5','--pids-limit','64','-e',`CRUCIBLE_DISCOVERY_JOB=${JSON.stringify({originId:job.originId,targets:job.targets})}`,'--entrypoint','node','crucible-discovery:nmap-7.99-v1','--input-type=module','-'],{input:source,timeout:60000},passive.resources.samples);
     const result=JSON.parse(output.stdout);
     if(result.originId!==job.originId||!Array.isArray(result.observations)||result.observations.length>96||!Array.isArray(result.connections)||result.connections.length>128)throw new Error('Invalid discovery evidence.');
     const allowed=new Set(job.targets.map(t=>`${t.assetId}|${t.address}|${t.port}|${t.networkId}`));
@@ -53,6 +56,15 @@ export class DiscoveryService {
   for(const asset of inventory.assets)softwareByAsset[asset.id]=await collectInstalledIdentity(asset,(...args)=>this.docker(...args));
   let changedDuringRun=true;try{changedDuringRun=(await this.inventory(id)).fingerprint!==inventory.fingerprint;}catch{}
   const snapshot=buildDiscoverySnapshot({id,runId,startedAt,inventory,plan,results,errors,application:record.application,changedDuringRun,softwareByAsset});
+  snapshot.passive=passive;snapshot.activeStartedAt=activeStartedAt;
+  if(passive.errors.length){snapshot.status='partial';snapshot.warnings.push('Passive capture/Zeek analysis incomplete.');}
+  for(const o of passive.observations){
+   const key=o.source+'>'+o.target+':'+o.port;let link=snapshot.links.find(l=>l.id===key);
+   if(!link&&o.source!==o.target){link={id:key,source:o.source,target:o.target,port:o.port,protocol:o.kind==='modbus'?'Modbus/TCP':o.service||'TCP',industrialPath:false,evidence:[]};snapshot.links.push(link);}
+   if(link){link.evidence.push({kind:'passive_zeek',origin:o.captureOrigin,checkedAt:passive.captureEndedAt,detail:'Observed application-window traffic; Zeek '+o.kind,uid:o.uid});link.status='observed_connection';}
+  }
+  snapshot.observedConnections.push(...passive.observations.filter(o=>o.kind==='connection').map(o=>({...o,evidence:'Zeek normal-window bidirectional traffic',capturedAt:passive.captureEndedAt})));
+  snapshot.summary.observedConnections=snapshot.observedConnections.length;
   await this.store.save(id,snapshot);
   await this.model.updateMetadata(id,{discovery:{lastRunId:runId,capturedAt:snapshot.capturedAt,status:snapshot.status,summary:snapshot.summary}});
   await this.runtime.recordEvent(id,'discovery_completed',{runId,status:snapshot.status,summary:snapshot.summary});
@@ -66,3 +78,5 @@ export class DiscoveryService {
  }
  history(id){return this.store.history(id);}
 }
+
+
