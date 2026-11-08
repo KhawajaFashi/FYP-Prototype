@@ -25,6 +25,7 @@ export class KnowledgeService {
    if(snapshot.status!=='complete')staleReasons.push('partial_discovery');
   }
   if(report.catalog.hash!==catalog.hash)staleReasons.push('catalog_changed');
+  if(catalog.reviewCoverage?.needsReview.length)staleReasons.push('advisory_reviews_incomplete');
   const sourceReviewOverdue=Date.now()-Date.parse(catalog.reviewedAt)>catalog.reviewAfterDays*86400000;
   if(sourceReviewOverdue)staleReasons.push('catalog_review_overdue');
   return {...report,isStale:staleReasons.length>0,staleReasons,sourceReviewOverdue};

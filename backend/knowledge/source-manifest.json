@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "importedAt": "2026-12-05T17:28:49.265Z",
+  "generation": "93bc5a51358bff15ae40fe47",
+  "stix": {
+    "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/ics-attack/ics-attack.json",
+    "file": "sources/93bc5a51358bff15ae40fe47/ics-attack.json",
+    "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff",
+    "datasetVersion": "20.1"
+  },
+  "advisories": {
+    "url": "https://api.github.com/repos/frangoteam/FUXA/security-advisories?state=published&per_page=100",
+    "file": "sources/93bc5a51358bff15ae40fe47/fuxa-advisories.json",
+    "sha256": "e4946ea51398cba9f6e14e3941fb63af4cb56bb8356f72a11f3c1191f5c0a3ea"
+  }
+}

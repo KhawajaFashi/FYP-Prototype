@@ -15,3 +15,9 @@ test('stale and overdue knowledge are clearly labelled',()=>{
 test('no matched records is not presented as proof of security',()=>{
  const r=fixture();r.results=[];const html=renderKnowledge(r);assert.match(html,/does not establish that the environment is secure/);
 });
+test('review coverage and version-excluded prerequisites stay distinct and source notes are escaped',()=>{
+ const r=fixture();r.catalog.reviewCoverage={reviewed:29,advisories:29,versionConflicts:['GHSA-test']};
+ r.results[0].upstream={versionNote:'<script>bad</script>',evidenceNote:'<img onerror="bad">'};
+ r.results[0].conditions[0].evaluation='not_evaluated_version_excluded';
+ const html=renderKnowledge(r);assert.match(html,/29\/29/);assert.match(html,/Not evaluated: version excluded/);assert.ok(!html.includes('<script>'));assert.ok(!html.includes('<img'));assert.match(html,/&lt;script&gt;/);
+});

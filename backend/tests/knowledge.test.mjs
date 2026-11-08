@@ -27,7 +27,7 @@ const record=(r,id)=>r.results.find(x=>x.recordId===id);
 const scheduler=r=>record(r,'FUXA-SCHEDULER-25939');
 
 test('reviewed catalog has valid primary sources, stable identity and no executable records',()=>{
- assert.equal(catalog.records.length,5);assert.equal(catalog.sources.length,5);assert.match(catalog.hash,/^[a-f0-9]{64}$/);assert.equal(validateCatalog(catalog),catalog);
+ assert.equal(catalog.records.length,32);assert.equal(catalog.sources.length,32);assert.match(catalog.hash,/^[a-f0-9]{64}$/);assert.equal(validateCatalog(catalog),catalog);
  const changed=structuredClone(catalog);changed.sources[0].url='http://localhost/secrets';assert.throws(()=>validateCatalog(changed),/source/);
 });
 test('catalog rejects duplicate records, missing provenance and executable instructions',()=>{
@@ -132,3 +132,4 @@ test('HTTP API builds from saved facts and rejects custom records, targets, prom
  response=await fetch(url+id+'/knowledge/latest?target=external');assert.equal(response.status,400);
  response=await fetch(url+'bad-id/knowledge/latest');assert.equal(response.status,400);
 });
+

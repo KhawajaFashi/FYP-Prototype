@@ -19,7 +19,7 @@
     "stack:down": "docker compose down",
     "test": "node --test scripts/*.test.mjs backend/tests/*.test.mjs && npm --prefix frontend test",
     "test:phase2:accuracy": "node scripts/verify-phase2-accuracy.mjs",
-    "test:knowledge": "node scripts/verify-knowledge.mjs",
+    "test:knowledge": "node scripts/verify-phase3.mjs",
     "test:planning": "node scripts/verify-planning.mjs",
     "test:planner": "docker compose exec -T planner python -m unittest -v test_app.py",
     "tank:build": "node scripts/build-tank.mjs",
@@ -28,7 +28,10 @@
     "tank:project": "node scripts/create-tank-project.mjs",
     "test:phase1:legacy": "node scripts/verify-phase1.mjs",
     "discovery:build": "node scripts/build-discovery.mjs",
-    "test:phase2:legacy": "node scripts/verify-phase2.mjs"
+    "test:phase2:legacy": "node scripts/verify-phase2.mjs",
+    "knowledge:refresh": "node scripts/refresh-knowledge.mjs",
+    "test:phase3": "node scripts/verify-phase3.mjs",
+    "test:knowledge:legacy": "node scripts/verify-knowledge.mjs"
   },
   "keywords": [],
   "author": "",
@@ -40,6 +43,7 @@
     "express": "^5.2.1",
     "jszip": "^3.10.2",
     "multer": "^2.4.0",
+    "semver": "7.8.6",
     "yaml": "2.9.1"
   },
   "devDependencies": {

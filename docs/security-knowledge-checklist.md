@@ -1,3 +1,5 @@
+Historical starter checklist. For the current official-source implementation and remaining reviews, use [Phase 3 checklist](phase3-checklist.md).
+
 # Security knowledge completion checklist
 
 Scope: attach reviewed, explainable security context to Phase 2 assets/topology.
@@ -60,3 +62,4 @@ discovery evidence were preserved.
 
 This establishes the knowledge-layer implementation for the fixed FYP-1 lab, not
 an exhaustive security assessment. See [implementation and use](security-knowledge.md).
+

@@ -1,3 +1,5 @@
+Current Phase 3 update: official MITRE/GitHub snapshots and npm SemVer now expand the starter catalog to 32 records. See [the current design](phase3-official-knowledge.md) and [Phase 3 checklist](phase3-checklist.md). The five-record and seven-service descriptions below are historical.
+
 # Security knowledge: factual context, not an attack planner
 
 Phase 2 remains the source of asset and topology facts. This phase attaches a
@@ -115,3 +117,4 @@ The remaining work is broader source coverage and later validation of candidate
 conditions. Automated feed ingestion, more products/protocols and large-scale
 knowledge coverage are not implemented. AI planning and attack execution belong
 to separate later phases. See [the checklist](security-knowledge-checklist.md).
+

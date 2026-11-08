@@ -1,0 +1,864 @@
+{
+  "schemaVersion": 1,
+  "scope": "FUXA vendor repository advisories only",
+  "reviews": [
+    {
+      "ghsaId": "GHSA-6jmq-9p92-9r5x",
+      "advisorySha256": "d776b53b73f470abac3f3153ce88e30ee293a14806a5a0258ac86f9dfd6a035e",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-6jmq-9p92-9r5x",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "Node-RED integration is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "A valid non-administrator account is available"
+        },
+        {
+          "id": "deployment_3",
+          "label": "Node-RED editor and flow-deployment interface is reachable"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-w872-7vc8-p4x3",
+      "advisorySha256": "f78cee820a7ca7a335d8200851394b7eb6b7eca67b863ed522ddf46cd8b9f473",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-w872-7vc8-p4x3",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "A low-privilege account is available"
+        },
+        {
+          "id": "deployment_2",
+          "label": "That account shares its password with the first user record"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The affected sign-in interface is reachable"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-grrr-5wwq-jq58",
+      "advisorySha256": "1644089115a05390604cd98c5698ae188fc5d1dd3e764aad47d606bb46132920",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-grrr-5wwq-jq58",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "security_enabled",
+          "label": "Application security is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "DAQ-store configurationString contains credentials or other secrets"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The settings interface is reachable by an untrusted caller"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-f8wq-2vj9-59jq",
+      "advisorySha256": "99fa545e5946f9078a313c927b232b7e877e3af06dff66ed447893b41eb60163",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-f8wq-2vj9-59jq",
+      "product": "FUXA",
+      "mappingReason": "The vendor description explicitly identifies the FUXA DAQ handler; the package field names its API route rather than a separate package.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "The DAQ query interface is reachable"
+        },
+        {
+          "id": "deployment_2",
+          "label": "The deployment processes caller-supplied DAQ tag identifiers"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-pmp3-h22v-22vv",
+      "advisorySha256": "085b8f52965d3d5752a819841c02a15c3f73afd38e3e0077c4c5f79e8ab63e55",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-pmp3-h22v-22vv",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "The sign-in interface is reachable"
+        },
+        {
+          "id": "deployment_2",
+          "label": "Account-existence information is meaningful in this deployment"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-f2c8-x9gv-37m8",
+      "advisorySha256": "c74974c9d3484ca90e790b2a0e84067de0576fec2afb05b1a8066c6e58bfb1d7",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-f2c8-x9gv-37m8",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "The affected API routes are reachable"
+        },
+        {
+          "id": "deployment_2",
+          "label": "The deployment relies on the application rate limiter for those routes"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-5h5x-9h7x-23f4",
+      "advisorySha256": "e50e2c358af0f86e4b8b340509938cd179835a3630b0f12e4fe33ca89b872972",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-5h5x-9h7x-23f4",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "Node-RED integration is enabled"
+        },
+        {
+          "id": "security_enabled",
+          "label": "Application security is enabled"
+        },
+        {
+          "id": "deployment_3",
+          "label": "Node-RED authentication mode is secure"
+        },
+        {
+          "id": "deployment_4",
+          "label": "The Node-RED administration interface is reachable"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-cqww-jqx5-p32v",
+      "advisorySha256": "8151d81dc9346bfc4fba8f71c929740169fb72743e8c7f1123eb8212f24c4247",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-cqww-jqx5-p32v",
+      "product": "FUXA",
+      "mappingReason": "The description locates the role-deletion and permission logic in FUXA server user-management modules.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "Role-based access control is in use"
+        },
+        {
+          "id": "deployment_2",
+          "label": "An administrator has deleted a role previously assigned to a user"
+        },
+        {
+          "id": "deployment_3",
+          "label": "A permission policy still references that deleted role"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ],
+      "evidenceNote": "The source states its proof of concept did not run successfully. The review maps the documented code-level issue; it does not upgrade that claim to a tested finding."
+    },
+    {
+      "ghsaId": "GHSA-8gwj-g6fx-96jr",
+      "advisorySha256": "679f30f798a0b394a0fe7c421bb3e2ff2b78d6ef2d3e798ac46f8f0f88f680bf",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-8gwj-g6fx-96jr",
+      "product": "FUXA",
+      "mappingReason": "The description identifies FUXA server/main.js and its static-resource routes.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "The static-resource routes are reachable"
+        },
+        {
+          "id": "deployment_2",
+          "label": "Sensitive files or snapshots exist in the served directories"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ],
+      "versionNote": "The affected range is <1.3.2 while patched metadata says >=1.3.3. The intervening release is not inferred to be safe from patch metadata."
+    },
+    {
+      "ghsaId": "GHSA-rh5p-m38p-2w75",
+      "advisorySha256": "d5a1addfab8d01f192d88b752418c8572c3714b1ee4be46f5d9ef0b6ec366fbe",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-rh5p-m38p-2w75",
+      "product": "FUXA",
+      "mappingReason": "The description explicitly identifies FUXA metadata-oriented Socket.IO read events.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "security_enabled",
+          "label": "Application security is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "Metadata-oriented Socket.IO read events are reachable by guest or non-admin users"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-wrg6-49wh-46pw",
+      "advisorySha256": "a68e5fc177e351bf25c29b05e6a898d1311aa297bbcfca890034685ab623a302",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-wrg6-49wh-46pw",
+      "product": "FUXA",
+      "mappingReason": "The description identifies the FUXA WebAPI Socket.IO event and its server-side request implementation.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "security_enabled",
+          "label": "Application security is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "An authenticated non-admin account is available"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The WebAPI Socket.IO request interface is reachable"
+        },
+        {
+          "id": "deployment_4",
+          "label": "FUXA can reach the server-side HTTP destination relevant to the claimed impact"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-rg7m-xwqc-mjw6",
+      "advisorySha256": "4f072f4bf00c17b6c98336078e88052e4e5afde7a5a551a7130ecdb2cf388fbd",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-rg7m-xwqc-mjw6",
+      "product": "FUXA",
+      "mappingReason": "The description explicitly identifies FUXA JWT refresh and heartbeat lifecycle logic.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "security_enabled",
+          "label": "Application security is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "A previously issued privileged token or refresh cookie is available"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The associated account was deleted, disabled or demoted"
+        },
+        {
+          "id": "deployment_4",
+          "label": "The refresh or heartbeat interface remains reachable"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-8ghr-w65f-j3qr",
+      "advisorySha256": "c0cd02d1649b92e016e31a9b1a14fe37d0e96e821e7b16155eaf10e19b831bf7",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-8ghr-w65f-j3qr",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "An authenticated non-admin account is available"
+        },
+        {
+          "id": "deployment_2",
+          "label": "The scheduler modification interface is reachable"
+        },
+        {
+          "id": "deployment_3",
+          "label": "Configured scheduled device actions or scripts exist for the claimed consequence"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-h9fj-c2qr-76g2",
+      "advisorySha256": "f3cfd1a9030258c280506d3274bdb051e9cb1116caab5c112435e581076f2c52",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-h9fj-c2qr-76g2",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "TDengine is configured as the DAQ backend"
+        },
+        {
+          "id": "deployment_2",
+          "label": "Historical DAQ data exists in TDengine"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The DAQ query interface is reachable"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-w86f-rf9w-h3x6",
+      "advisorySha256": "d80299b3b562b50b798773b8b0ebdab4795bb7353a403757fba63a5ad5c5dde3",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-w86f-rf9w-h3x6",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "The relevant WebAPI or device-property Socket.IO events are reachable"
+        },
+        {
+          "id": "deployment_2",
+          "label": "FUXA can reach the downstream HTTP, OPC UA or ODBC destination relevant to the claimed impact"
+        },
+        {
+          "id": "deployment_3",
+          "label": "Any credentials required by the downstream ODBC destination are available to the actor"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-r9g5-7q8j-958c",
+      "advisorySha256": "056fe3990202ea06a312ad194052611ff3817bffe1327b9802238d7b7e37c5ca",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-r9g5-7q8j-958c",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "security_enabled",
+          "label": "Application security is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "Protected project, alarm or scheduler read interfaces are reachable"
+        },
+        {
+          "id": "deployment_3",
+          "label": "Sensitive configuration exists in the corresponding resources"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-q3w6-q3hc-c5x6",
+      "advisorySha256": "3316ca3fd37b852fe186ea6ac49ff9173bd6453aae512b2a35944fb65f7472d3",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-q3w6-q3hc-c5x6",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "security_enabled",
+          "label": "Application security is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "The project-read interface is reachable by a guest-context caller"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The project contains sensitive scripts, device settings or alarm definitions"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-rg3m-cfq7-g6h6",
+      "advisorySha256": "0862d45b3673643ec658dc5aa7fc419eb444d9bc6625eb8f868ca6c51b0401ea",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-rg3m-cfq7-g6h6",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "security_enabled",
+          "label": "Application security is enabled"
+        },
+        {
+          "id": "accessible_script",
+          "label": "An existing server-side script is accessible without restrictive permissions"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The actor knows the required script identity"
+        },
+        {
+          "id": "deployment_4",
+          "label": "The script test-mode interface is reachable"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-fwcm-rqvw-j3p7",
+      "advisorySha256": "5977f6a92b05d0080dfa5a362a8ce0ff98bc1dc54dc7eaf1acc493f096523cd0",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-fwcm-rqvw-j3p7",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "The tag-value read interface is reachable"
+        },
+        {
+          "id": "deployment_2",
+          "label": "Relevant tag identifiers are known"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The supplied script reference is absent or does not name an existing script"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-p69w-mmfv-xrfj",
+      "advisorySha256": "23550b6bc4625b312a8520ef18d9808ca835c703861e387f95a865bf96fff972",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-p69w-mmfv-xrfj",
+      "product": "FUXA",
+      "mappingReason": "The description identifies FUXA authentication routing and its embedded Node-RED integration; this is an application advisory, not a generic Node-RED package mapping.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "Node-RED integration is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "The Node-RED administration interface is reachable"
+        },
+        {
+          "id": "deployment_3",
+          "label": "Command-capable or privileged Node-RED functionality exists for the claimed execution consequence"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ],
+      "versionConflict": true,
+      "versionNote": "Structured affected-version metadata names v1.2.11, while the description names FUXA 1.3.0-2706. Both are retained; affected-version applicability requires publisher clarification."
+    },
+    {
+      "ghsaId": "GHSA-c8m8-3jcr-6rj5",
+      "advisorySha256": "1e5cef499859346bbc52155925a6ad4dc93fe76f037b74c53690ed7c0f983da9",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-c8m8-3jcr-6rj5",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "Application authentication is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "A deployment-specific JWT secret was not configured"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The authentication/token interfaces are reachable"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-68m5-5w2h-h837",
+      "advisorySha256": "23fc2968db6b07cab3a8fa6d8bb4c0e98724df5902af64f14b2832f1eaa938cd",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-68m5-5w2h-h837",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "An authenticated administrator account is available"
+        },
+        {
+          "id": "deployment_2",
+          "label": "Affected file-management interfaces are reachable"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The service account can write the target location"
+        },
+        {
+          "id": "deployment_4",
+          "label": "Modified executable files are subsequently loaded for the claimed execution consequence"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-c869-jx4c-q5fc",
+      "advisorySha256": "c24beddfd465359e6409e341abf61397fec7da26ecb896276a7c09bd4eef16f3",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-c869-jx4c-q5fc",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "The scheduler modification interface is reachable"
+        },
+        {
+          "id": "deployment_2",
+          "label": "Configured device actions or scripts exist for the claimed downstream consequence"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-ggxw-g3cp-mgf8",
+      "advisorySha256": "1f16c1b8ccac41f8e3a7d7cacf40186884109f9bede6cbc76a22c9f0329a0922",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-ggxw-g3cp-mgf8",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "The device-tag Socket.IO write interface is reachable"
+        },
+        {
+          "id": "deployment_2",
+          "label": "A relevant device/tag or driver is configured"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-88qh-cphv-996c",
+      "advisorySha256": "ff384d68667c7b30d3659c66ec7a2300917cc16f49b9a10e0f12215e5c6c4ee1",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-88qh-cphv-996c",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "The upload interface is reachable"
+        },
+        {
+          "id": "deployment_2",
+          "label": "The service account can write the relevant target files"
+        },
+        {
+          "id": "deployment_3",
+          "label": "Modified application files are subsequently loaded for the claimed execution consequence"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-32cc-x95p-fxcg",
+      "advisorySha256": "2bb0bdc570862f85a66066b86e3645051e3b2fd25ab18912167a1abf93495b22",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-32cc-x95p-fxcg",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "Application authentication is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "A deployment-specific JWT secret was not configured"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The affected token and administration interfaces are reachable"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-v4p5-w6r3-2x4f",
+      "advisorySha256": "5194c6f91f5a7e816ce5b3e6012e7a6f51c726dd7aa430d898dd0c372b98504b",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-v4p5-w6r3-2x4f",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "Node-RED integration is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "The Node-RED deployment interface is reachable"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-c5gq-4h56-4mmx",
+      "advisorySha256": "637ee982ac0cf36aa454bf8087e418ae61f930521cb8ea34f27e443c7d1d98bc",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-c5gq-4h56-4mmx",
+      "product": "FUXA",
+      "mappingReason": "The vendor package identity and description identify the FUXA application.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "The settings interface is reachable"
+        },
+        {
+          "id": "deployment_2",
+          "label": "Administrative database credentials are present in the returned configuration"
+        },
+        {
+          "id": "deployment_3",
+          "label": "The database is reachable and accepts those credentials for any claimed downstream impact"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    },
+    {
+      "ghsaId": "GHSA-vwcg-c828-9822",
+      "advisorySha256": "9d92ed97f2322119130ebda28cf00704b27cef8339f9cb3f2f674006e497199b",
+      "reviewedAt": "2026-12-05",
+      "sourceUrl": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-vwcg-c828-9822",
+      "product": "FUXA",
+      "mappingReason": "The description explicitly identifies FUXA heartbeat refresh authentication logic.",
+      "evidenceSections": [
+        "Summary / Description",
+        "Details / Impact"
+      ],
+      "prerequisites": [
+        {
+          "id": "deployment_1",
+          "label": "Application authentication is enabled"
+        },
+        {
+          "id": "deployment_2",
+          "label": "The heartbeat/token refresh interface is reachable"
+        },
+        {
+          "id": "attacker_access",
+          "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this"
+        }
+      ]
+    }
+  ]
+}

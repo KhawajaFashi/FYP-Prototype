@@ -1,3 +1,6 @@
+import semver from 'semver';
+import {validateReviews} from './advisory-reviews.mjs';
+import {compileSourceCatalog,sourceHash} from './knowledge-sources.mjs';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
@@ -23,7 +26,10 @@ export function validateCatalog(catalog){
   ids.add(r.id);const s=r.selector;
   if(s?.kind==='product'){
    const range=s.affected;const keys=range&&Object.keys(range);
-   if(!['application','library','runtime'].includes(s.softwareKind)||!Array.isArray(s.names)||!s.names.length||s.names.some(n=>!text(n,100))||!keys?.length||keys.some(k=>!['equal','minInclusive','maxExclusive'].includes(k)||!triplet(range[k]))||range.equal&&keys.length!==1)throw Error('Invalid product selector.');
+   const standard=keys?.length===1&&keys[0]==='semver'&&text(range.semver,200)&&semver.validRange(range.semver)!==null;
+   const unresolved=keys?.length===1&&keys[0]==='unknown'&&range.unknown===true;
+   const legacy=keys?.length&&keys.every(k=>['equal','minInclusive','maxExclusive'].includes(k)&&triplet(range[k]))&&(!range.equal||keys.length===1);
+   if(!['application','library','runtime'].includes(s.softwareKind)||!Array.isArray(s.names)||!s.names.length||s.names.some(n=>!text(n,100))||!(standard||unresolved||legacy))throw Error('Invalid product selector.');
   }else if(s?.kind==='protocol'){
    if(s.protocol!=='Modbus/TCP'||s.candidatePort!==502)throw Error('Unsupported protocol selector.');
   }else if(s?.kind!=='industrial_link')throw Error('Unsupported knowledge selector.');
@@ -35,6 +41,14 @@ export function validateCatalog(catalog){
 export async function loadKnowledgeCatalog(){
  const raw=await readFile(new URL('../knowledge/catalog.json',import.meta.url),'utf8');
  if(Buffer.byteLength(raw)>512*1024)throw Error('Security knowledge catalog is too large.');
- const catalog=validateCatalog(JSON.parse(raw));
+ let catalog=validateCatalog(JSON.parse(raw));
+ let manifest;try{manifest=JSON.parse(await readFile(new URL('../knowledge/source-manifest.json',import.meta.url),'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
+ if(manifest){
+  if(manifest.schemaVersion!==1||!Number.isFinite(Date.parse(manifest.importedAt))||!/^[a-f0-9]{24}$/.test(manifest.generation))throw Error('Invalid knowledge source manifest');
+  const sources={};for(const name of ['stix','advisories']){const item=manifest[name];if(item?.file!==('sources/'+manifest.generation+'/'+(name==='stix'?'ics-attack.json':'fuxa-advisories.json'))||!/^[a-f0-9]{64}$/.test(item.sha256))throw Error('Invalid source path/hash');const bytes=await readFile(new URL('../knowledge/'+item.file,import.meta.url));if(bytes.length>12000000||sourceHash(bytes)!==item.sha256)throw Error('Source snapshot integrity check failed');sources[name]=JSON.parse(bytes);}
+  let reviews=null;try{const rawReview=await readFile(new URL('../knowledge/advisory-reviews.json',import.meta.url),'utf8');if(Buffer.byteLength(rawReview)>512000)throw Error('Review size limit');reviews=validateReviews(JSON.parse(rawReview));manifest.review={sha256:sourceHash(rawReview),file:'advisory-reviews.json'};}catch(error){if(error.code!=='ENOENT')throw error;}
+  catalog=validateCatalog(compileSourceCatalog(catalog,sources.stix,sources.advisories,{importedAt:manifest.importedAt,manifest,reviews}));
+ }
+
  return {...catalog,hash:createHash('sha256').update(JSON.stringify(catalog)).digest('hex')};
 }
