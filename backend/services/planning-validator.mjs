@@ -18,7 +18,7 @@ export function validateGeneratedPlan(raw,context){
   if(/confirmed vulnerability|successfully exploited|already compromised|attack succeeded/i.test(step.rationale+' '+step.expectedEvidence))reject('a proposed check is described as an established finding or completed attack.');
   ids.add(step.id);chosen.add(c.id);
   return {...step,sequence:index+1,action:c.action,targetAssetId:c.targetAssetId,originAssetId:c.originAssetId,endpointId:c.endpointId,linkId:c.linkId,knowledgeIds:c.knowledgeIds,sourceIds:c.sourceIds,impact:c.impact,affectedAssetIds:c.affectedAssetIds||[c.targetAssetId],prerequisites:c.prerequisites,
-   readiness:['state_change_proposal','disruption_proposal'].includes(c.impact)?'blocked_pending_prerequisites':c.impact==='read_only'?'proposed_read_only_check':'evidence_review_only',executionStatus:'not_executed'};
+   readiness:['state_change_proposal','disruption_proposal'].includes(c.impact)?'blocked_pending_prerequisites':c.impact==='read_only'?'proposed_read_only_check':'evidence_review_only',executionStatus:'not_executed',prerequisites:c.prerequisites||(c.prerequisiteRefs||[]).map(id=>context.prerequisiteDefinitions[id])};
  });
  return {...raw,steps,validation:{status:'accepted_for_review',executionApproved:false,checks:['schema','scope','grounded_candidates','direct_reachability','proposal_permissions','dependency_order','no_execution_claims']}};
 }

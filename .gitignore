@@ -18,3 +18,5 @@ frontend/tests/.store-*/
 **/.venv/
 
 .tank-audit-*
+.nmap-audit-BUFe1c
+output

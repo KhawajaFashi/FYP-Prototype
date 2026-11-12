@@ -7,7 +7,7 @@ export class PlanningClient {
  }
  async request(route,body){
   let response;
-  try{response=await this.fetch(this.url+route,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(body?280000:10000)});}
+  try{response=await this.fetch(this.url+route,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(body?330000:10000)});}
   catch{throw new PackageError('The local AI planner is unavailable or timed out. Start the planner and Ollama; no substitute plan was generated.',503,'PLANNER_UNAVAILABLE');}
   let value;try{const text=await response.text();if(text.length>150000)throw Error();value=JSON.parse(text);if(!value||typeof value!=='object'||Array.isArray(value))throw Error();}catch{throw new PackageError('The planner returned an unreadable response. No plan was accepted.',502,'PLAN_PROVIDER_RESPONSE');}
   if(!response.ok)throw new PackageError(value.detail?.message||'The local planner could not generate a plan.',response.status,value.detail?.code||'PLANNER_PROVIDER_ERROR');

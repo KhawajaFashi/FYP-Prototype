@@ -17,6 +17,7 @@ export class PlanningService {
   if(current.runId!==knowledge.runId||current.isStale||current.catalog.hash!==knowledge.catalog.hash)throw new PackageError('The source context changed or became stale during generation. Refresh it before planning again.',409,'PLANNING_CONTEXT_STALE');
   const report={schemaVersion:1,reportType:'ai_attack_plan',runId,sandboxId:id,capturedAt:new Date().toISOString(),status:'accepted_for_review',aiGenerated:true,
    knowledgeRunId:knowledge.runId,discoveryRunId:knowledge.discovery.runId,catalogHash:knowledge.catalog.hash,contextHash:hash,request,
+   codeAnalysisRunId:knowledge.codeContext?.analysisRunId||null,
    assets:knowledge.assets,networks:knowledge.networks,links:knowledge.links,context,provider:answer.generator,...validated,overview:validated.summary,
    boundaries:{aiPlanning:true,attackExecution:false,networkProbing:false,toolsAvailable:[],automaticFallback:false},
    summary:{steps:validated.steps.length,blockedSteps:validated.steps.filter(s=>s.readiness==='blocked_pending_prerequisites').length,executedSteps:0},

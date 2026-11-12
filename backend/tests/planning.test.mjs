@@ -37,7 +37,7 @@ test('stale, partial and overdue security context are rejected before inference'
  for(const change of [{isStale:true},{sourceReviewOverdue:true},{discovery:{status:'partial'}}])assert.throws(()=>buildPlanningContext({...knowledge(),...change},request()),e=>e.code==='PLANNING_CONTEXT_STALE');
 });
 test('candidate generation excludes old advisories, preserves unknowns and never invents transitive reachability',()=>{
- const c=context();assert.ok(c.excludedKnowledge.some(k=>k.id==='excluded'));assert.ok(c.candidates.every(k=>!k.knowledgeIds.includes('excluded')));
+ const c=context();assert.ok(c.excludedKnowledge.some(k=>k.recordId==='OLD-ADVISORY'));assert.ok(c.candidates.every(k=>!k.knowledgeIds.includes('excluded')));
  assert.ok(c.knownReachablePaths.some(p=>p.target==='conduit'));assert.ok(!c.knownReachablePaths.some(p=>p.target==='plc'));
  assert.ok(!c.candidates.some(k=>k.action==='assess_read_access'&&k.targetAssetId==='plc'));assert.ok(c.candidates.some(k=>k.prerequisites.includes('Write authorization')));
 });
@@ -47,6 +47,11 @@ test('interface aliases do not create duplicate logical service checks',()=>{
 
 test('configured links alone cannot create a direct active-check candidate',()=>{
  const k=knowledge();k.assets[1].endpoints[0].checkedFrom=[];const c=buildPlanningContext(k,request()).context;assert.ok(!c.candidates.some(k=>k.action==='assess_read_access'&&k.targetAssetId==='conduit'));
+});
+test('passive Zeek-only industrial communication can support a failure proposal without inventing reachability',()=>{
+ const k=knowledge();k.links[0].evidence=[{kind:'passive_zeek',uid:'zeek-observation'}];k.assets.forEach(a=>a.endpoints.forEach(e=>{e.checkedFrom=[];}));
+ const c=buildPlanningContext(k,{...request(),allowDisruptionProposals:true}).context;
+ assert.ok(c.candidates.some(c=>c.action==='propose_link_failure_test'));assert.equal(c.knownReachablePaths.length,0);assert.ok(!c.candidates.some(c=>c.action==='assess_read_access'));
 });
 test('state-change and interruption proposals require explicit permissions and complete affected scope',()=>{
  assert.ok(context().candidates.every(c=>!c.impact.endsWith('_proposal')));

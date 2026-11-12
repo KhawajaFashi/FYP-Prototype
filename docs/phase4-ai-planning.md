@@ -1,3 +1,15 @@
+# Code aware handoff update
+
+The Phase 3 extension supplies bounded source paths/configuration and richer
+Nmap/Zeek/catalog evidence. Current implementation and demonstration instructions
+are in [phase3-code-context.md](phase3-code-context.md). Source-aware reports block
+planning when source matching or freshness is unavailable. Old runtime-only
+artifacts remain historical; rebuild knowledge before the current demonstration.
+The handoff uses deterministic relevance, shared repeated facts, measured bytes,
+a token estimate and reported actual Ollama tokens. Detailed graphs stay outside
+the prompt; retrieval accepts recorded node IDs only. No executor or model tools
+were added. See the revision-specific native evidence for actual validation.
+
 # Phase 4: local AI attack planning
 
 Phase 4 creates bounded assessment proposals for the fixed FYP-1 lab. It does not

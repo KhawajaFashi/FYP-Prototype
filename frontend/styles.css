@@ -263,3 +263,11 @@ tbody tr:hover { background: #fcfdff; }
 .workspace-content .danger-button{margin-top:20px}
 @media(max-width:700px){.workspace-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.workspace-nav{flex-direction:row;overflow:auto;padding:10px;border-right:0;border-bottom:1px solid #e4eaf2}.workspace-nav button{white-space:nowrap}.workspace-content{padding:20px}.sandbox-workspace>.modal-heading{padding:20px}}
 .sandbox-workspace [aria-label="Infrastructure connection"]>small{display:block;margin:12px 0}.sandbox-workspace #verify-infrastructure{display:block;margin-top:12px}
+
+.application-analysis {margin: 1.5rem 0; padding-bottom: 1rem; border-bottom: 1px solid #dde3eb;}
+.application-analysis details {margin: .8rem 0;}
+.application-path li {padding: .7rem 0;}
+.application-path p {overflow-wrap:anywhere;}
+.code-excerpt {white-space:pre-wrap;overflow-wrap:anywhere;max-height:18rem;overflow:auto;}
+.application-analysis p {overflow-wrap:anywhere;}
+.application-path li:not(:last-child)::after {content: "\2193 Reviewed outline with inferred dispatch";display:block;margin-top:1rem;color:#718096;font-size:.85rem;}

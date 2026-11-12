@@ -1,4 +1,5 @@
 import {PlanningService} from './planning.service.mjs';
+import {ApplicationAnalysisService} from './application-analysis.service.mjs';
 import { randomUUID } from 'node:crypto';
 import { SandboxModel, SANDBOX_ID } from '../models/sandbox.model.mjs';
 import { SandboxRuntimeService } from './sandbox-runtime.service.mjs';
@@ -14,7 +15,8 @@ export class SandboxService {
     this.model = new SandboxModel(directory);
     this.runtime = new SandboxRuntimeService(this.model);
     this.discovery = new DiscoveryService(this.model,this.runtime);
-    this.knowledge = new KnowledgeService(this.model,this.runtime,this.discovery);
+    this.analysis = new ApplicationAnalysisService(this.model,this.runtime,this.discovery);
+    this.knowledge = new KnowledgeService(this.model,this.runtime,this.discovery,this.analysis);
     this.planning = new PlanningService(this.model,this.runtime,this.knowledge);
     // Operations run in order: no simultaneous duplicates or half-deleted reads.
     this.operations = new SerialMutations();

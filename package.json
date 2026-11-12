@@ -30,8 +30,10 @@
     "discovery:build": "node scripts/build-discovery.mjs",
     "test:phase2:legacy": "node scripts/verify-phase2.mjs",
     "knowledge:refresh": "node scripts/refresh-knowledge.mjs",
-    "test:phase3": "node scripts/verify-phase3.mjs",
-    "test:knowledge:legacy": "node scripts/verify-knowledge.mjs"
+    "test:phase3": "node scripts/verify-code-aware.mjs",
+    "test:knowledge:legacy": "node scripts/verify-knowledge.mjs",
+    "test:phase3:code": "node scripts/verify-code-aware.mjs",
+    "test:phase3:catalog": "node scripts/verify-phase3.mjs"
   },
   "keywords": [],
   "author": "",
@@ -39,6 +41,8 @@
   "type": "module",
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1146.0",
+    "acorn": "8.15.0",
+    "acorn-walk": "8.3.4",
     "dotenv": "^18.0.5",
     "express": "^5.2.1",
     "jszip": "^3.10.2",

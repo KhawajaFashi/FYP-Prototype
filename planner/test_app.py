@@ -24,7 +24,7 @@ class PlannerTests(unittest.TestCase):
             self.payload = json.loads(request.content)
             if mode == "timeout":
                 raise httpx.ReadTimeout("timeout")
-            data = {"done": True, "message": {"content": json.dumps({"title": "Proposal", "summary": "Review context", "steps": [{"id": "s1", "candidateId": "c01", "dependsOn": [], "rationale": "Review recorded evidence.", "expectedEvidence": "Verified prerequisites."}], "limitations": ["No execution."]})}}
+            data = {"done": True, "prompt_eval_count": 7500 if mode == "large-prompt" else 6851 if mode == "calibrated-prompt" else 150, "eval_count": 100, "message": {"content": json.dumps({"title": "Proposal", "summary": "Review context", "steps": [{"id": "s1", "candidateId": "c01", "dependsOn": [], "rationale": "Review recorded evidence.", "expectedEvidence": "Verified prerequisites."}], "limitations": ["No execution."]})}}
             if mode == "malformed":
                 data["message"]["content"] = "not json"
             if mode == "tool":
@@ -68,6 +68,34 @@ class PlannerTests(unittest.TestCase):
             self.assertEqual(result.status_code, 503)
             self.assertEqual(result.json()["detail"]["code"], "MODEL_UNAVAILABLE")
             self.assertTrue(all(r.url.path == "/api/tags" for r in self.calls))
+
+    def test_code_context_and_unknowns_reach_the_actual_provider_payload(self):
+        data = self.request_data()
+        data["context"].update({"codeContext": {"sourceId": "source-hash", "paths": [{"id": "native_control", "unresolved": ["Actor authorization"]}]}, "contextReduction": {"schemaVersion": 1}})
+        with self.client() as client:
+            result = client.post("/v1/plan", json=data)
+            self.assertEqual(result.status_code, 200)
+            prompt = self.payload["messages"][1]["content"]
+            self.assertIn("source-hash", prompt)
+            self.assertIn("Actor authorization", prompt)
+            self.assertNotIn("tools", self.payload)
+
+    def test_reduced_context_cannot_bypass_the_input_window_bound(self):
+        data = self.request_data()
+        data["context"].update({"contextReduction": {"schemaVersion": 1}, "oversized": "x" * 25000})
+        with self.client() as client:
+            self.assertEqual(client.post("/v1/plan", json=data).status_code, 413)
+            self.assertEqual(self.calls, [])
+
+    def test_actual_prompt_tokens_must_leave_the_reserved_response_capacity(self):
+        with self.client("large-prompt") as client:
+            response = client.post("/v1/plan", json=self.request_data())
+            self.assertEqual(response.status_code, 422)
+            self.assertEqual(response.json()["detail"]["code"], "MODEL_CONTEXT_TOO_LARGE")
+        with self.client("calibrated-prompt") as client:
+            response = client.post("/v1/plan", json=self.request_data())
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["generator"]["promptEvalCount"], 6851)
 
     def test_malformed_truncated_and_tool_call_outputs_are_rejected(self):
         for mode in ["malformed", "truncated", "tool"]:

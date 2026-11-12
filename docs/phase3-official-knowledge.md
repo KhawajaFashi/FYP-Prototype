@@ -1,3 +1,8 @@
+Code-aware extension: the reviewed catalog described here is preserved. Current
+source-analysis and handoff scope is documented in `phase3-code-context.md`, with
+separate acceptance in `phase3-checklist.md`. Catalog matching by itself does not
+complete the newly requested code-aware milestone.
+
 Current review update: all eight package mappings are individually resolved and all 29 advisory prerequisites are reviewed. One vendor version conflict remains explicitly unknown. See [the review rationale](phase3-advisory-review.md) and [current checklist](phase3-checklist.md).
 
 # Phase 3: official-source security knowledge foundation

@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {PackageError} from '../../shared/archive.mjs';
 const RUN=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 export class DiscoveryModel {
- constructor(sandboxModel,{collection='discovery'}={}){if(!['discovery','knowledge','planning'].includes(collection))throw new Error('Unsupported evidence collection.');this.collection=collection;this.sandboxes=sandboxModel;this.root=sandboxModel.directory+'-runtime';}
+ constructor(sandboxModel,{collection='discovery'}={}){if(!['discovery','knowledge','planning','analysis'].includes(collection))throw new Error('Unsupported evidence collection.');this.collection=collection;this.sandboxes=sandboxModel;this.root=sandboxModel.directory+'-runtime';}
  errorCode(code){return this.collection==='discovery'?code:code.replace('DISCOVERY',this.collection.toUpperCase());}
  async directory(id,create=false){
   await this.sandboxes.findById(id);this.sandboxes.location(id);

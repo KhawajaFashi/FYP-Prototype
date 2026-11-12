@@ -1,0 +1,147 @@
+{
+  "at": "2026-12-06T10:36:48.106Z",
+  "checks": [
+    {
+      "name": "Native upload stages a separate current tank and starts eight services",
+      "passed": true
+    },
+    {
+      "name": "Current Nmap and Zeek evidence is captured before source analysis",
+      "passed": true
+    },
+    {
+      "name": "Native source analysis verifies actual deployed files and shows read and control paths",
+      "passed": true
+    },
+    {
+      "name": "Code-aware knowledge preserves reviewed exclusions, conflict and unknown prerequisites",
+      "passed": true
+    },
+    {
+      "name": "Objective retrieval and measured context preserve source identity and unknowns",
+      "passed": true
+    },
+    {
+      "name": "A dedicated planner receives the code-aware context and produces an unexecuted local-model proposal",
+      "passed": true
+    },
+    {
+      "name": "Native export is reproducible and the process state is unchanged",
+      "passed": true
+    }
+  ],
+  "modelMode": "real_local_ollama",
+  "processStatePreserved": true,
+  "comparison": {
+    "objective": "control_authorization",
+    "baselineDefinition": "Same saved discovery/catalog with source context removed, using the same deterministic reducer; not a model accuracy comparison",
+    "runtimeOnlyBytes": 16545,
+    "enrichedBytes": 18522,
+    "budget": {
+      "schemaVersion": 1,
+      "method": "deterministic_objective_regions",
+      "limits": {
+        "modelWindow": 8192,
+        "outputReserve": 1000,
+        "systemSchemaReserve": 700,
+        "safetyReserve": 300,
+        "inputEstimateLimit": 6192,
+        "bytesPerEstimatedToken": 3
+      },
+      "estimateMethod": "UTF-8 JSON bytes / 3 calibrated estimate, not exact tokenization. Actual provider token counts recorded.",
+      "original": {
+        "bytes": 16714,
+        "candidates": 7,
+        "securityRecords": 8
+      },
+      "omitted": {
+        "candidateIds": [
+          "c01",
+          "c05",
+          "c06",
+          "c07"
+        ],
+        "securityAssessmentIds": [
+          "20a56ea8d4e8b286fb604a32",
+          "e169543dbc94fa102621fa6a",
+          "d0cc6b7f5b2a64566cb4ec0b"
+        ],
+        "recordDescriptions": true,
+        "sourceFiles": 12,
+        "fullGraphNodes": 695,
+        "rawPacketPayloads": true,
+        "sourceComments": true,
+        "conditionEvidenceExamples": true
+      },
+      "retrieval": "Recorded node IDs only, maximum eight; no paths, shell or model tools",
+      "criticalUnknownsPreserved": true,
+      "unknownQualification": "Included unknowns retained; omitted records remain in saved knowledge.",
+      "measurement": {
+        "bytes": 18522,
+        "estimatedTokens": 6174
+      }
+    },
+    "codePaths": [
+      "native_control",
+      "http_control"
+    ],
+    "universalAccuracyClaim": false
+  },
+  "provider": {
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "modelDigest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+    "promptVersion": "crucible-phase4-v1",
+    "durationMs": 204403,
+    "promptEvalCount": 6761,
+    "outputEvalCount": 353,
+    "modelContextWindow": 8192,
+    "systemUtf8Bytes": 1521,
+    "schemaUtf8Bytes": 868,
+    "contextUtf8Bytes": 18522,
+    "responseHash": "9a18fc54e42f8cf1fd973dd4da3e83f36e0b8f18d14e51b9e2642f6517d676bb"
+  },
+  "processState": {
+    "before": {
+      "level": 50,
+      "inflow": 0,
+      "outflow": 0,
+      "scan": 56,
+      "volume": 3000,
+      "capacity": 6000,
+      "fillRunning": 0,
+      "drawRunning": 0,
+      "automatic": 0,
+      "trip": 0,
+      "highAlarm": 0,
+      "lowAlarm": 0,
+      "plantOnline": 1,
+      "plcLink": 5,
+      "timeScale": 360,
+      "schema": 3
+    },
+    "after": {
+      "level": 50,
+      "inflow": 0,
+      "outflow": 0,
+      "scan": 754,
+      "volume": 3000,
+      "capacity": 6000,
+      "fillRunning": 0,
+      "drawRunning": 0,
+      "automatic": 0,
+      "trip": 0,
+      "highAlarm": 0,
+      "lowAlarm": 0,
+      "plantOnline": 1,
+      "plcLink": 5,
+      "timeScale": 360,
+      "schema": 3
+    }
+  },
+  "desktopDiagnostics": "Debugger ending on ws://127.0.0.1:2698/9a8d5d22-da84-43db-9da7-16339e15d660\r\nFor help, see: https://nodejs.org/learn/getting-started/debugging\r\n",
+  "desktopExit": {
+    "code": 0,
+    "signal": null
+  }
+}

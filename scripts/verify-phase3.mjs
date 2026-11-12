@@ -7,8 +7,9 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {createBackend} from '../backend/app.mjs';
 import {evaluateDiscovery} from '../backend/services/discovery-accuracy.mjs';
 import {runDocker} from '../backend/services/docker-client.mjs';
+import {runtimeSourceReader} from '../backend/services/application-analysis.service.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url)),temporary=await mkdtemp(path.join(root,'.nmap-audit-'));
-const folder=path.join(root,'docs/knowledge-evidence/reviewed-prerequisites');await mkdir(folder,{recursive:true});
+const folder=path.join(root,'docs/phase3-code-evidence/catalog-compatibility');await mkdir(folder,{recursive:true});
 const {_electron}=createRequire(path.join(root,'frontend/package.json'))('playwright');
 const evidence={at:new Date().toISOString(),checks:[]};let desktop,server,service,id;
 async function check(name,fn){console.log('STEP '+name);await fn();evidence.checks.push({name,passed:true});console.log('PASS '+name);}
@@ -61,7 +62,7 @@ try{
   const report=await service.knowledge.build(id);service.knowledge.runtime.docker=docker;
   assert.equal(report.summary.records,32);assert.equal(report.catalog.reviewCoverage.reviewed,29);assert.equal(report.catalog.reviewCoverage.resolvedPackageMappings,8);assert.equal(report.summary.not_applicable,28);assert.equal(report.summary.insufficient_information,1);assert.equal(report.summary.confirmedVulnerabilities,0);assert.ok(report.catalog.upstream.stix.sha256);
   assert.equal(JSON.stringify(await service.discovery.store.latest(id)),original);
-  assert.ok(beforeCalls.every(args=>['ps','inspect','network','volume'].includes(args[0])),'Context building must not run probes or exec targets');
+  assert.ok(beforeCalls.every(args=>['ps','inspect','network','volume'].includes(args[0])||args[0]==='exec'&&args.at(-1)===runtimeSourceReader()),'Context building may use only the fixed filesystem reader; no probes or application-module execution');
   await page.getByRole('button',{name:'Close discovery',exact:true}).click();await page.getByRole('tab',{name:'Security knowledge',exact:true}).click();await page.getByRole('button',{name:'Security knowledge',exact:true}).click();
   await page.getByText('Showing saved security context.',{exact:true}).waitFor();await page.getByRole('button',{name:'Build security context',exact:true}).click();await page.getByText('Security context built. No tests were executed.',{exact:true}).waitFor();
   assert.ok((await page.locator('#knowledge-results').textContent()).includes('29/29'));assert.ok((await page.locator('#knowledge-results').textContent()).includes('Structured affected-version metadata'));await page.locator('.knowledge-card').filter({has:page.locator('.knowledge-label.not_applicable')}).first().locator('details').evaluate(e=>e.open=true);assert.ok((await page.locator('#knowledge-results').textContent()).includes('Not evaluated: version excluded'));await page.screenshot({path:path.join(folder,'knowledge-official.png'),fullPage:true});

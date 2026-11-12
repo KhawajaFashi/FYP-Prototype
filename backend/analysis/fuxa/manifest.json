@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "profile": "fuxa-server-industrial-v1",
+  "product": "FUXA",
+  "version": "1.3.6-3032",
+  "languages": [
+    "JavaScript"
+  ],
+  "frameworks": [
+    "Express",
+    "Socket.IO"
+  ],
+  "excludedLanguages": [
+    "Angular/TypeScript client and generated browser bundles are outside this bounded server analysis"
+  ],
+  "upstream": "https://github.com/frangoteam/FUXA",
+  "revision": {
+    "kind": "image_file_snapshot",
+    "imageId": "sha256:eda1af7c7ea342917f5172b5c13dea071b9aba0a6db82c6e202c5d66e5adfd10",
+    "baseImage": "frangoteam/fuxa@sha256:d748811cdd7aa715ee6ed9149987f1e84260e47a4e78b7bf42e2472024c462eb",
+    "gitCommit": null,
+    "method": "docker cp from a never-started, network-none container of the maintained derived image"
+  },
+  "capturedAt": "2026-12-06T08:54:04.570Z",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "api/apikeys/verify-api-or-token.js",
+      "sha256": "337380e7ef83b53999afb3a034360148e1adc067f1e1a5de325f959c6f0c93d5",
+      "bytes": 1754
+    },
+    {
+      "path": "api/command/index.js",
+      "sha256": "3c9d219ecbae2b3caba45edcaaaf07fda17a72f73ed908e3c6f142a9188932be",
+      "bytes": 7216
+    },
+    {
+      "path": "api/index.js",
+      "sha256": "34f11cad9edb302c2c6022e414eda539eb33a1c7dfa25b78396d53a553a21481",
+      "bytes": 16605
+    },
+    {
+      "path": "api/jwt-helper.js",
+      "sha256": "46e88a697dc89f31d8afe49eb910ef6f831db6946ebb816ab7f534348407740b",
+      "bytes": 4047
+    },
+    {
+      "path": "main.js",
+      "sha256": "f021f3d1fa74fc23c98d18967784b1e5269e9ace3e50059d2fa0720041224e20",
+      "bytes": 22613
+    },
+    {
+      "path": "package.json",
+      "sha256": "f40a6b180b99bd2afdea49400f2ed1cf503d4cf304fd4072a4e42cad2810cf2c",
+      "bytes": 1788
+    },
+    {
+      "path": "runtime/devices/index.js",
+      "sha256": "3fcd28276c5dff88e5002e3aaafbfd37dace2480c91a99c23bc39266d4fb6da1",
+      "bytes": 16540
+    },
+    {
+      "path": "runtime/devices/modbus/datatypes.js",
+      "sha256": "5ffb02659b51d3ca31913f10569966e40d65c434b8401625d4a336b4ba040eb5",
+      "bytes": 3346
+    },
+    {
+      "path": "runtime/devices/modbus/index.js",
+      "sha256": "a3fa0967642a299d4bdd4e3f5dc417fbd064454209676c7f1f9eff026cba0c11",
+      "bytes": 36179
+    },
+    {
+      "path": "runtime/events.js",
+      "sha256": "1d205ed7d3a0ce137989b37fba72bdda994474cb1136fec4214db19e0f49dd4a",
+      "bytes": 1477
+    },
+    {
+      "path": "runtime/index.js",
+      "sha256": "8b4f42465dd1c03513a251bf9f516aaa4fc2e94dfdefd27349d7a4f49ced7f54",
+      "bytes": 34659
+    },
+    {
+      "path": "settings.default.js",
+      "sha256": "219ecde6ba8ae3ca6703cde19590cd757f0a6350f1013ac2086a41054fa36358",
+      "bytes": 5738
+    }
+  ]
+}

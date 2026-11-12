@@ -37,6 +37,9 @@ export function createSandboxRouter(service) {
   router.post('/sandboxes/:id/knowledge',knowledge.build);
   router.get('/sandboxes/:id/knowledge/latest',knowledge.latest);
   router.get('/sandboxes/:id/knowledge/history',knowledge.history);
+  router.post('/sandboxes/:id/analysis',knowledge.analyze);
+  router.get('/sandboxes/:id/analysis/latest',knowledge.analysis);
+  router.post('/sandboxes/:id/analysis/retrieve',knowledge.retrieve);
   router.get('/planner/status',planning.status);
   router.post('/sandboxes/:id/plans',planning.generate);
   router.get('/sandboxes/:id/plans/latest',planning.latest);

@@ -1,7 +1,61 @@
+# Phase 3 code aware FYP 1 acceptance update
+
+6 December 2026. The previous acceptance below covered runtime/catalog matching.
+The new source-aware milestone adds the following requirements for the fixed
+FUXA petroleum demonstration. Its final native acceptance is recorded separately.
+
+- [x] Establish actual selected FUXA source from the maintained image and retain hashes/license.
+- [x] Distinguish the differing local checkout from deployed image source despite equal version strings.
+- [x] Parse bounded server JavaScript with Acorn without executing application modules.
+- [x] Persist a versioned graph with file/line provenance and static/inferred/unresolved relationships.
+- [x] Review an industrial polling read, native control request and HTTP tag read/write paths.
+- [x] Correlate selected source files, stored configuration and Phase 2 runtime evidence.
+- [x] Detect selected-source, package configuration, settings, project database and discovery changes.
+- [x] Preserve catalog review hashes, exclusions, vendor conflicts and unknown actor prerequisites.
+- [x] Add individual prerequisite/source-coverage explanations without claiming exploitation.
+- [x] Provide sanitized node-ID retrieval and focused native graph inspection.
+- [x] Build deterministic objective regions with byte/token accounting and omission reporting.
+- [x] Retain Nmap/Zeek examples, applicability explanations and reviewed-source metadata in handoff.
+- [x] Recognize passive-Zeek-only link evidence without inventing active reachability.
+- [x] Preserve proposal-only planning, scope checks, history and exports.
+- [x] Final real-model native workflow and installed verification accepted.
+
+See [design, source identity, scope and demonstration](phase3-code-context.md)
+and [native results](phase3-code-evidence/workflow.json). Only a successful, revision-matched run is acceptance. Final executed test counts and prompt measurements must come from
+those saved results, not the older catalog checklist below.
+
 # Phase 3 — fixed FYP-1 knowledge acceptance
 
 Completed review update, 5 December 2026. Scope: source-backed security context
 for the supported FUXA/Modbus petroleum environment. AI planning is separate.
+
+## Executed code aware acceptance
+
+The installed primary project passed **207 JavaScript checks** (173 backend/scripts,
+34 frontend), **12 Python planner checks**, and **seven native end-to-end checks**.
+The corrected native pump path uses coils, with the prepared fill/draw bindings
+checked independently against the project configuration. Twelve selected source
+files match the running application; the graph contains 695 nodes,
+845 relationships and four bounded path views.
+
+For control authorization, the runtime-only reduced baseline was
+16,545 bytes and the source-enriched context was
+18,522 bytes. The provider reported
+6,761 prompt tokens and 353
+output tokens; inference took 204.4 seconds.
+The accepted proposal is unexecuted. Export matched the saved context, and tank
+inventory, flows, pump-running states and automatic/trip state remained unchanged.
+The audit removed its own temporary deployment and dedicated planner. All seven
+retained catalog/workspace native checks also passed; their new evidence is in
+`phase3-code-evidence/catalog-compatibility`, without replacing the old records.
+
+This meets the clarified Phase 3 FYP-1 criterion for the supported image/server
+paths. It does not establish universal analysis, effective authorization,
+full advisory localization, model accuracy across objectives or attack execution.
+Source snapshots and existing catalog/earlier phase evidence are preserved.
+
+The historical catalog acceptance below remains useful but is not the sole basis
+for this new milestone.
 
 ## Implemented and tested
 

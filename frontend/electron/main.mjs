@@ -146,6 +146,9 @@ function registerHandlers() {
     if(!destination.toLowerCase().endsWith('.json'))throw new Error('Save plans with a .json extension.');
     await writeFile(destination,JSON.stringify(report,null,2));return {cancelled:false};
   });
+  handle('sandboxes:analyze',id=>{store.location(id);return backend.analyzeApplication(id);});
+  handle('sandboxes:analysis',id=>{store.location(id);return backend.applicationAnalysis(id);});
+  handle('sandboxes:retrieve-code',payload=>{store.location(payload?.id);return backend.retrieveCode(payload.id,payload.nodeIds);});
   handle('sandboxes:build-knowledge',id=>{store.location(id);return backend.buildKnowledge(id);});
   handle('sandboxes:knowledge',id=>{store.location(id);return backend.knowledge(id);});
   handle('sandboxes:export-knowledge',async id=>{

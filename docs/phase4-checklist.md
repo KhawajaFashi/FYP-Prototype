@@ -1,3 +1,8 @@
+Code-aware handoff update, 6 December 2026: the implementation now consumes the
+extended Phase 3 context. The November validation below is historical. Use
+`npm run test:phase3:code` and `docs/phase3-code-evidence` for current end-to-end
+source-aware acceptance; do not treat those older counts as the new results.
+
 # Phase 4 AI attack planning checklist
 
 Scope: local-model planning for the maintained FYP-1 environment. Execution is separate.
