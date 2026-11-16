@@ -195,3 +195,64 @@ This is one objective on the maintained scenario, not general model accuracy.
 The seven retained catalog/workspace compatibility checks also passed. Their new
 results are under `phase3-code-evidence/catalog-compatibility`, preserving the
 previous `knowledge-evidence/reviewed-prerequisites` acceptance artifacts.
+
+
+## Existing uploaded FUXA compatibility
+
+The original derived image identity remains the import provenance. On 6 December
+2026 the existing image `sha256:ffd7659ae49ea2296b758074809a68322a0779ea1a76aa7b2c1865bbe4d3b4bf`
+was reviewed separately using approved-file copies from a never-started,
+network-none container. All twelve selected source hashes match this profile.
+Its `/usr/local/bin/node` SHA-256 is
+`94efd062ed066c1a0b332e18249859c905e920eeada5df55d24c99b919629a90`, identical to
+the original reviewed image. The manifest records this additional immutable image;
+version strings and mutable tags never grant reader trust. Live source hashes
+are still checked on each analysis. This does not add support for arbitrary images.
+
+The original warnings combined an unrecognized older image with a report linked
+to a superseded discovery. A display race could also leave the old graph visible
+after a build refreshed it in the backend. Build now refreshes both views and
+ignores delayed initial reads. Warning text differentiates an expired scan from
+an analysis requiring rebuilding or an image requiring review.
+
+## Supervisor demonstration in simple words
+
+1. Open Sandboxes, select FUXA petroleum terminal and run Discover assets.
+   This collects a current picture of deployed services and communication.
+2. Open Security knowledge and click Build security context promptly after
+   discovery. This also refreshes missing/outdated source analysis automatically.
+   For a separate demonstration of source parsing, click Analyze application
+   first, then Build security context. A separate Analyze after Build creates
+   newer evidence and requires another Build.
+3. Show Matching source verified and 12 selected files match. We compared actual
+   file hashes from the running application with the selected analyzed files;
+   matching a version name alone would not be enough.
+4. Expand Industrial read polling. Explain: FUXA repeatedly asks the controller
+   for current measurements. The code path includes readHoldingRegisters.
+5. Expand Native FUXA control request. Explain the outline as: user pump request,
+   server handler, permission check, device selection, Modbus coil write.
+   The dynamic choice of device is inferred. Click Inspect code reference to
+   show the file, line and bounded sanitized excerpt behind a step. This locates
+   relevant code; it does not prove a complete execution trace or bypass.
+6. Expand Linked runtime evidence. Configuration states the intended endpoint;
+   Nmap records bounded reachability checks; Zeek records normal communication
+   that was observed. Code and runtime evidence support different claims.
+   A normal read does not prove that an unauthorized person can write.
+7. Open Evidence and prerequisites on a matched result, then Reviewed sources.
+   Explain which facts match, what remains unknown, and which reviewed vendor,
+   MITRE or protocol source supports the context. The two matches are context
+   matches, not two confirmed vulnerabilities. The conflicting vendor advisory
+   deliberately remains unknown.
+8. Export context JSON. The saved knowledge includes the selected source identity,
+   paths, source references, runtime facts and applicability reasoning. For the
+   next phase the backend reduces these into an objective-specific AI context:
+   selected assets/connections, versions, relevant code paths and excerpts,
+   configuration qualifications, security sources, excluded advisories and
+   missing prerequisites. The detailed entire graph/source is not sent.
+   AI planning and attack execution remain separate from this Phase 3 demo.
+
+If discovery is over five minutes old, run it again and rebuild. If a newer scan
+already exists, only rebuilding is needed. A source/configuration change also
+requires rebuilding; a genuinely unreviewed image needs source review rather
+than repeated scans. Close/reopen the Security knowledge dialog after updating
+the renderer (reload the desktop with Ctrl+R if it still has older JavaScript).

@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 
 export const digest=value=>createHash('sha256').update(typeof value==='string'||Buffer.isBuffer(value)?value:JSON.stringify(value)).digest('hex');
-export const ANALYSIS_ENGINE_VERSION='fuxa-source-analysis-v2';
+export const ANALYSIS_ENGINE_VERSION='fuxa-source-analysis-v3';
 const SAFE=/^[a-zA-Z0-9_./:@ -]{1,180}$/;
 export function expression(n){
  if(!n)return '';if(n.type==='Identifier')return n.name;if(n.type==='ThisExpression')return 'this';

@@ -19,7 +19,16 @@
     "imageId": "sha256:eda1af7c7ea342917f5172b5c13dea071b9aba0a6db82c6e202c5d66e5adfd10",
     "baseImage": "frangoteam/fuxa@sha256:d748811cdd7aa715ee6ed9149987f1e84260e47a4e78b7bf42e2472024c462eb",
     "gitCommit": null,
-    "method": "docker cp from a never-started, network-none container of the maintained derived image"
+    "method": "docker cp from a never-started, network-none container of the maintained derived image",
+    "compatibleImages": [
+      {
+        "imageId": "sha256:ffd7659ae49ea2296b758074809a68322a0779ea1a76aa7b2c1865bbe4d3b4bf",
+        "selectedFiles": "All twelve approved file SHA-256 values equal this manifest",
+        "readerExecutableSha256": "94efd062ed066c1a0b332e18249859c905e920eeada5df55d24c99b919629a90",
+        "method": "docker cp from never-started network-none image; Node executable bytes equal primary reviewed image",
+        "reviewedAt": "2026-12-06"
+      }
+    ]
   },
   "capturedAt": "2026-12-06T08:54:04.570Z",
   "license": "MIT",

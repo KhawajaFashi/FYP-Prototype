@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "Native Electron IPC loads existing sandbox context",
+    "Twelve selected files match legacy runtime",
+    "Both warning banners absent",
+    "Native control path and sanitized code reference available"
+  ]
+}

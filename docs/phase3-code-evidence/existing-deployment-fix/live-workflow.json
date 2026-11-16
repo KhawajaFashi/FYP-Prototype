@@ -1,0 +1,40 @@
+{
+  "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+  "startedAt": "2026-12-06T11:32:20.222Z",
+  "checks": [
+    {
+      "analysisRunId": "c1c6fa50-7f9c-4228-afa2-4171b55f8439",
+      "matchedFiles": 12,
+      "status": "supported",
+      "analysisStale": false,
+      "analysisReasons": [],
+      "knowledgeStale": false,
+      "knowledgeReasons": [],
+      "codeAvailable": true,
+      "discoveryRunId": "63855537-c752-4d40-bac5-70430c439896"
+    },
+    {
+      "analysisRunId": "c1c6fa50-7f9c-4228-afa2-4171b55f8439",
+      "matchedFiles": 12,
+      "status": "supported",
+      "analysisStale": false,
+      "analysisReasons": [],
+      "knowledgeStale": false,
+      "knowledgeReasons": [],
+      "codeAvailable": true,
+      "discoveryRunId": "63855537-c752-4d40-bac5-70430c439896"
+    },
+    {
+      "analysisRunId": "c1c6fa50-7f9c-4228-afa2-4171b55f8439",
+      "matchedFiles": 12,
+      "status": "supported",
+      "analysisStale": false,
+      "analysisReasons": [],
+      "knowledgeStale": false,
+      "knowledgeReasons": [],
+      "codeAvailable": true,
+      "discoveryRunId": "63855537-c752-4d40-bac5-70430c439896"
+    }
+  ],
+  "passed": true
+}

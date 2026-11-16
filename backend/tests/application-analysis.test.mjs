@@ -107,3 +107,13 @@ test('catalog exclusions, conflicts and actor unknowns survive code enrichment a
  assert.equal(context.contextReduction.measurement.bytes,Buffer.byteLength(JSON.stringify(context)));
  enriched.codeContext.catalogHash='different';assert.throws(()=>buildPlanningContext(enriched,{objective:'control_authorization',originAssetId:'uploaded-application',targetAssetIds:['uploaded-application']}),e=>e.code==='PLANNING_CODE_UNAVAILABLE');
 });
+
+
+test('reviewed legacy image is supported by exact selected file hashes, not its tag or version',async()=>{
+ const {service,app,current}=setup();app.image.id=source.manifest.revision.compatibleImages[0].imageId;
+ const good=await service.analyze('sandbox');assert.equal(good.status,'supported');assert.equal(good.summary.matchedFiles,12);
+ current.files[0].sha256='c'.repeat(64);const bad=await service.analyze('sandbox');assert.equal(bad.status,'limited');assert.equal(bad.runtime.fileVerification,'mismatch');
+});
+test('unreviewed image explains why another discovery cannot establish source identity',async()=>{
+ const {service,app,calls}=setup();app.image.id='sha256:'+('c'.repeat(64));const r=await service.analyze('sandbox');assert.equal(calls.length,0);assert.match(r.runtime.unavailable,/repeating discovery will not resolve/);
+});

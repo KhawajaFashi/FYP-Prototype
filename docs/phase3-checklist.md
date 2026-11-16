@@ -102,3 +102,22 @@ vulnerabilities. These exclusions apply to individual reported ranges, not overa
 Rebuild saved security context after this update; changed review hashes mark older
 contexts outdated. This completes the requested Phase 3 source-review work while
 preserving uncertainty, not an exhaustive or certified security assessment.
+
+
+## Existing deployment compatibility and warning repair — 6 December 2026
+
+- [x] Audit the existing `crucible-tank-fuxa:phase1` immutable image without starting an audit application.
+- [x] All twelve selected source hashes match the retained profile; the Node interpreter bytes match the previously reviewed image.
+- [x] Register only that reviewed immutable image as compatible; unreviewed images and modified source remain limited.
+- [x] Refresh the displayed graph after Build security context; reject delayed initial graph reads.
+- [x] Show specific freshness remedies for newer discovery, changed analysis, expired evidence and catalog review.
+- [x] Repeat discovery and context build on the existing user deployment: 12 matched files, supported analysis, available code context and no stale reasons in three repeated reads.
+- [x] Verify both reported warning banners are absent through native Electron IPC and inspect a sanitized code reference.
+- [x] Complete JavaScript regressions: 175 backend/scripts plus 37 frontend checks pass (212 total).
+
+Evidence: `phase3-code-evidence/existing-deployment-fix/`. The original deployment
+was not replaced or reset. Discovery still becomes historical after five minutes;
+that is an intentional freshness policy, not a missing-source defect. The one
+conflicting vendor advisory remains insufficient-information by design. The AI
+model was not rerun for this compatibility/UI repair; earlier real-model evidence
+is retained separately.

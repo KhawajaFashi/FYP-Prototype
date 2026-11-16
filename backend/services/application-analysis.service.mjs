@@ -38,12 +38,13 @@ export class ApplicationAnalysisService {
   const app=snapshot.assets.find(a=>a.id==='uploaded-application');let live=null,unavailable=null;
   try{
    if(!app?.runtimeId||!(/^[a-f0-9]{12,64}$/).test(app.runtimeId))throw Error('No owned runtime identity');
-   if(app.image?.id!==source.identity.revision.imageId)throw Error('Unsupported runtime image; do not invoke an unverified runtime executable');
+   const trustedImages=[source.identity.revision.imageId,...(source.manifest.revision.compatibleImages||[]).map(x=>x.imageId)];
+   if(!trustedImages.includes(app.image?.id))throw Object.assign(Error('Unsupported runtime image'),{code:'UNREVIEWED_RUNTIME_IMAGE'});
    await this.runtime.verifyResources(id);
    const raw=await this.runtime.docker(['exec','--user','1000:1000','--env','NODE_OPTIONS=','--env','NODE_PATH=',app.runtimeId,'node','-e',runtimeSourceReader()],{timeout:15000});
    if(Buffer.byteLength(raw.stdout)>600000)throw Error('Reader exceeded bound');live=JSON.parse(raw.stdout);
    if(!Array.isArray(live.files)||live.files.length!==APPROVED.length||live.files.some(f=>!APPROVED.includes(f.path)))throw Error('Invalid runtime files');
-  }catch{live=null;unavailable='Runtime file verification unavailable; source is not asserted to match deployment';}
+  }catch(error){live=null;unavailable=error.code==='UNREVIEWED_RUNTIME_IMAGE'?'This runtime image has not been reviewed for source verification. Review its immutable image identity and selected file hashes; repeating discovery will not resolve this.':'Runtime file verification failed. Check that the owned FUXA container is running and readable, then rebuild security context.';}
   const installed=app?.software?.entries.find(e=>e.name==='FUXA'&&e.source==='installed_package_metadata');
   const match=!!live&&source.identity.matchingProfile&&installed?.version===source.identity.version&&source.identity.files.every(f=>live.files.find(x=>x.path===f.path)?.sha256===f.sha256);
   const settings=live?.settings?configurationFacts(Buffer.from(live.settings,'base64').toString('utf8')):{facts:{},unresolved:true};

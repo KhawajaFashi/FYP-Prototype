@@ -21,3 +21,23 @@ test('review coverage and version-excluded prerequisites stay distinct and sourc
  r.results[0].conditions[0].evaluation='not_evaluated_version_excluded';
  const html=renderKnowledge(r);assert.match(html,/29\/29/);assert.match(html,/Not evaluated: version excluded/);assert.ok(!html.includes('<script>'));assert.ok(!html.includes('<img'));assert.match(html,/&lt;script&gt;/);
 });
+
+
+import {openKnowledge,contextRefreshMessage} from '../src/knowledge.js';
+test('fresh discovery with old analysis requests a rebuild rather than another scan',()=>{
+ const r=fixture();r.isStale=true;r.staleReasons=['application_analysis_changed'];assert.match(contextRefreshMessage(r),/Build security context/);assert.ok(!contextRefreshMessage(r).includes('Run discovery'));
+ r.staleReasons=['newer_discovery'];assert.match(contextRefreshMessage(r),/another scan is not needed/);
+ r.staleReasons=['snapshot_older_than_five_minutes'];assert.match(contextRefreshMessage(r),/five minutes/);
+});
+test('limited source context exposes its concrete runtime verification remedy safely',()=>{
+ const r=fixture();r.codeContext={available:false,runtime:{unavailable:'Unreviewed image <script>bad</script>'}};const html=renderKnowledge(r);assert.match(html,/Unreviewed image/);assert.ok(!html.includes('<script>'));
+});
+test('building knowledge refreshes its graph and ignores the delayed initial graph',async()=>{
+ const elements=new Map();const element=()=>({disabled:false,innerHTML:'',textContent:'',listeners:{},addEventListener(name,fn){this.listeners[name]=fn;}});
+ const dialog={isConnected:true,classList:{add(){}},setAttribute(){},querySelector(id){if(!elements.has(id))elements.set(id,element());return elements.get(id);},close(){}};
+ let resolveOldGraph;const oldGraph=new Promise(r=>resolveOldGraph=r);let reads=0;
+ const graph=(id)=>({runId:id,status:'supported',source:{id,version:'1.3.6',origin:'retained_pinned_image_source'},runtime:{fileVerification:'selected_files_exact_match'},summary:{matchedFiles:12},graph:{nodes:[],edges:[]},paths:[],correlations:[],configuration:{},limitations:[]});
+ const fresh={...fixture(),codeContext:{available:true,analysisRunId:'new',sourceId:'new'}};
+ globalThis.window={crucible:{sandboxes:{applicationAnalysis:async()=>++reads===1?oldGraph:graph('new'),knowledge:async()=>fixture(),buildKnowledge:async()=>fresh}}};
+ try{openKnowledge({sandbox:{id:'sandbox',name:'FUXA'},showModal:()=>dialog});await new Promise(r=>setImmediate(r));await elements.get('#build-knowledge').listeners.click();resolveOldGraph(graph('old'));await new Promise(r=>setImmediate(r));assert.match(elements.get('#application-analysis').innerHTML,/Revision: new/);assert.ok(!elements.get('#application-analysis').innerHTML.includes('Revision: old'));assert.match(elements.get('#knowledge-results').innerHTML,/matching selected source available/);}finally{delete globalThis.window;}
+});
