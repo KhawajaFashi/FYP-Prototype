@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-07T10:23:45.324Z",
+  "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+  "aiPlanningRun": false,
+  "attackExecution": false,
+  "checks": [
+    {
+      "name": "Fresh Nmap/Zeek discovery on existing FUXA without lifecycle changes",
+      "passed": true
+    },
+    {
+      "name": "Joern generates FUXA graph with source/runtime hashes and four focused path views",
+      "passed": true
+    },
+    {
+      "name": "Reviewed security knowledge keeps runtime evidence, exclusions and unknown advisory",
+      "passed": true
+    },
+    {
+      "name": "Native Electron graph, cached analysis, sanitized retrieval and JSON export",
+      "passed": true
+    },
+    {
+      "name": "Runtime remains started and temporary Joern analysis containers are cleaned up",
+      "passed": true
+    }
+  ],
+  "applicationBaseline": "{\"BlockIO\":\"1.16MB / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"db3c745c29747c86c4992ae37cf7b73c21f9e5c945b1ac0d308c167c4adc91f8\",\"ID\":\"db3c745c2974\",\"MemPerc\":\"14.73%\",\"MemUsage\":\"18.86MiB / 128MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-ingress-operations-8080-1\",\"NetIO\":\"25.2MB / 10.2MB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"807kB / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"9ebfcefe7ee181137c37a523f99e55a1f9febad66710c65d981f4bc864c25021\",\"ID\":\"9ebfcefe7ee1\",\"MemPerc\":\"16.98%\",\"MemUsage\":\"21.74MiB / 128MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-ingress-uploaded-application-1881-1\",\"NetIO\":\"744MB / 23.4MB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"2MB / 0B\",\"CPUPerc\":\"0.24%\",\"Container\":\"46b06434686ba4ccb2b00523fd4002a50f6a49902936b4173216000c825a7e70\",\"ID\":\"46b06434686b\",\"MemPerc\":\"3.78%\",\"MemUsage\":\"19.34MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-modbus-conduit-1\",\"NetIO\":\"58.9MB / 61.3MB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"774kB / 0B\",\"CPUPerc\":\"0.05%\",\"Container\":\"b033ea5f3cfba00c4b258822ed50aadb6f1ba49c15b234e019606cb9c7f5ccb9\",\"ID\":\"b033ea5f3cfb\",\"MemPerc\":\"6.29%\",\"MemUsage\":\"32.2MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-operations-1\",\"NetIO\":\"268MB / 33.2MB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"1.81MB / 0B\",\"CPUPerc\":\"1.08%\",\"Container\":\"e2aee3631bc322e6ea76ce5f3d4600cd64e8582fc2d6640c11fc7c1c021ab531\",\"ID\":\"e2aee3631bc3\",\"MemPerc\":\"4.26%\",\"MemUsage\":\"21.83MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-plc-1\",\"NetIO\":\"250MB / 173MB\",\"PIDs\":\"4\"}\n{\"BlockIO\":\"995kB / 0B\",\"CPUPerc\":\"0.15%\",\"Container\":\"e1509f0298b3b33f6e3634b27438e09c620799e4cdf54c71b3e8c32d49dc3af0\",\"ID\":\"e1509f0298b3\",\"MemPerc\":\"4.03%\",\"MemUsage\":\"20.62MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-scada-conduit-1\",\"NetIO\":\"678MB / 277MB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"1.84MB / 0B\",\"CPUPerc\":\"0.61%\",\"Container\":\"b7e17675b672e165bc107d8a4f685061fcdcb0e245ca3e4391cac50ad82b9ded\",\"ID\":\"b7e17675b672\",\"MemPerc\":\"2.76%\",\"MemUsage\":\"14.15MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-tank-process-1\",\"NetIO\":\"149MB / 211MB\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"4.45MB / 930kB\",\"CPUPerc\":\"0.23%\",\"Container\":\"675c9f0db88d034a41bf46a276a8e25b7d98506671b877e2089bc6419f5a4577\",\"ID\":\"675c9f0db88d\",\"MemPerc\":\"17.00%\",\"MemUsage\":\"87.05MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-uploaded-application-1\",\"NetIO\":\"51MB / 1.45GB\",\"PIDs\":\"18\"}\n",
+  "analysisRequestWallSeconds": 34.53895250000001,
+  "engine": {
+    "name": "Joern",
+    "image": "ghcr.io/joernio/joern@sha256:1d16959d367d06e43e804d9b55e436e0acaf6633123b813743b9b665b40d522c",
+    "version": "4.0.702",
+    "analyzerVersion": "joern-source-analysis-v1",
+    "runnerHash": "faf15279f37e9800d194069172a73cf3c9d38df4dcea776ce7c624be1c2730d4",
+    "sourceId": "3fc64e669cd75600f97f1d659277e9ee2ce479028fb98263ae455211d3e91b44",
+    "cacheHit": false
+  },
+  "resources": {
+    "wallSeconds": 27.857474762000493,
+    "containerCpuSeconds": 50.174493,
+    "averageOneCoreCpuPercent": 180.11141867187996,
+    "childCpuSeconds": 44.961927,
+    "largestChildPeakRssMiB": 326.07421875,
+    "containerPeakBytes": 1281167360,
+    "cpuLimitCores": 2,
+    "memoryLimitMiB": 4096,
+    "measurement": "cgroup v2 memory.peak and cpu.stat for this disposable analysis container; includes parsing, export and interchange reduction",
+    "applicationExecuted": false,
+    "network": "none",
+    "totalJobWallSeconds": 31.196
+  },
+  "coverage": {
+    "files": 11,
+    "nodes": 1691,
+    "edges": 2153,
+    "rawNodes": 29552,
+    "rawEdges": 221061,
+    "omittedNodes": 0,
+    "omittedEdges": 0,
+    "complete": false,
+    "includedRepresentations": [
+      "AST ancestry",
+      "CALL targets",
+      "REF method references"
+    ],
+    "excludedRepresentations": [
+      "Full CFG/DDG display",
+      "Dependencies not included in the selected source snapshot",
+      "Client TypeScript"
+    ]
+  },
+  "cachedAnalysisRequestWallSeconds": 4.658877100000012,
+  "applicationAfter": "{\"BlockIO\":\"1.16MB / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"db3c745c29747c86c4992ae37cf7b73c21f9e5c945b1ac0d308c167c4adc91f8\",\"ID\":\"db3c745c2974\",\"MemPerc\":\"14.91%\",\"MemUsage\":\"19.09MiB / 128MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-ingress-operations-8080-1\",\"NetIO\":\"25.2MB / 10.2MB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"807kB / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"9ebfcefe7ee181137c37a523f99e55a1f9febad66710c65d981f4bc864c25021\",\"ID\":\"9ebfcefe7ee1\",\"MemPerc\":\"16.53%\",\"MemUsage\":\"21.16MiB / 128MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-ingress-uploaded-application-1881-1\",\"NetIO\":\"745MB / 23.4MB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"2MB / 0B\",\"CPUPerc\":\"0.17%\",\"Container\":\"46b06434686ba4ccb2b00523fd4002a50f6a49902936b4173216000c825a7e70\",\"ID\":\"46b06434686b\",\"MemPerc\":\"3.76%\",\"MemUsage\":\"19.24MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-modbus-conduit-1\",\"NetIO\":\"59MB / 61.3MB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"774kB / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"b033ea5f3cfba00c4b258822ed50aadb6f1ba49c15b234e019606cb9c7f5ccb9\",\"ID\":\"b033ea5f3cfb\",\"MemPerc\":\"5.27%\",\"MemUsage\":\"26.96MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-operations-1\",\"NetIO\":\"269MB / 33.2MB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"1.88MB / 0B\",\"CPUPerc\":\"0.73%\",\"Container\":\"e2aee3631bc322e6ea76ce5f3d4600cd64e8582fc2d6640c11fc7c1c021ab531\",\"ID\":\"e2aee3631bc3\",\"MemPerc\":\"4.42%\",\"MemUsage\":\"22.62MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-plc-1\",\"NetIO\":\"251MB / 173MB\",\"PIDs\":\"4\"}\n{\"BlockIO\":\"995kB / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"e1509f0298b3b33f6e3634b27438e09c620799e4cdf54c71b3e8c32d49dc3af0\",\"ID\":\"e1509f0298b3\",\"MemPerc\":\"4.09%\",\"MemUsage\":\"20.92MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-scada-conduit-1\",\"NetIO\":\"679MB / 277MB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"1.84MB / 0B\",\"CPUPerc\":\"0.52%\",\"Container\":\"b7e17675b672e165bc107d8a4f685061fcdcb0e245ca3e4391cac50ad82b9ded\",\"ID\":\"b7e17675b672\",\"MemPerc\":\"2.87%\",\"MemUsage\":\"14.69MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-tank-process-1\",\"NetIO\":\"149MB / 211MB\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"4.58MB / 930kB\",\"CPUPerc\":\"0.41%\",\"Container\":\"675c9f0db88d034a41bf46a276a8e25b7d98506671b877e2089bc6419f5a4577\",\"ID\":\"675c9f0db88d\",\"MemPerc\":\"16.98%\",\"MemUsage\":\"86.96MiB / 512MiB\",\"Name\":\"crucible_sb_5db6f2eb1d4741828e4127c5d5f78286-uploaded-application-1\",\"NetIO\":\"51.1MB / 1.45GB\",\"PIDs\":\"18\"}\n",
+  "passed": true
+}

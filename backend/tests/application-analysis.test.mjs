@@ -1,9 +1,10 @@
 import test from 'node:test';
 import {parse} from 'acorn';
+import {projectJoernGraph} from '../services/joern-graph.mjs';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {digest,extractApplicationGraph,focusedPaths,configurationFacts} from '../services/application-graph.mjs';
+import {digest,focusedPaths,configurationFacts} from '../services/application-graph.mjs';
 import {loadApplicationSource,ApplicationAnalysisService,enrichKnowledge,safeSnippet,runtimeSourceReader} from '../services/application-analysis.service.mjs';
 import {buildPlanningContext} from '../services/planning-context.mjs';
 import {matchSecurityKnowledge} from '../services/knowledge-matcher.mjs';
@@ -11,9 +12,8 @@ import {loadKnowledgeCatalog} from '../services/knowledge-catalog.mjs';
 
 const model={findById:async()=>({files:[],fingerprint:'package-v1'}),readContents:async()=>new Map()};
 const source=await loadApplicationSource(model,'id');
-const graph=extractApplicationGraph(source.files,source.identity);
-const small=(text)=>extractApplicationGraph([{path:'test.js',sha256:digest(text),text}],{id:'fixture'});
-
+const joernFacts=JSON.parse(await readFile(new URL('./fixtures/joern-fuxa.json',import.meta.url)));
+const graph=projectJoernGraph(joernFacts,source.files,source.identity);
 test('actual image snapshot has an explicit source identity and exact bounded file hashes',()=>{
  assert.equal(source.identity.version,'1.3.6-3032');assert.equal(source.identity.matchingProfile,true);assert.equal(source.files.length,12);assert.equal(source.identity.revision.gitCommit,null);assert.ok(source.files.every(f=>/^[a-f0-9]{64}$/.test(f.sha256)));
 });
@@ -28,25 +28,22 @@ test('prepared pump configuration selects coils while inventory measurements use
  const project=JSON.parse(await readFile(new URL('../../sandbox/scenarios/petroleum-tank/components/fuxa/project.json',import.meta.url)));
  assert.equal(project.devices.tank.tags.fillDemand.memaddress,'0');assert.equal(project.devices.tank.tags.drawDemand.memaddress,'0');assert.equal(project.devices.tank.tags.level.memaddress,'400000');
 });
-test('real source extraction records route guards and dynamic device dispatch separately',()=>{
+test('Joern source locations and call witnesses remain distinguishable from unresolved targets',()=>{
  assert.ok(graph.nodes.some(n=>n.kind==='security_check'&&n.label==='isSocketWriteAuthorized'));
- assert.ok(graph.nodes.some(n=>n.kind==='dynamic_call'&&n.label.includes('activeDevices[*].setValue')));
- assert.ok(graph.edges.some(e=>e.kind==='dynamic_dispatch'&&e.certainty==='unresolved'));
- assert.ok(graph.nodes.every(n=>n.provenance.fileHash&&n.provenance.startLine&&n.provenance.method));
- assert.ok(graph.edges.every(e=>e.provenance.sourceId&&e.provenance.fileHash));
+ assert.ok(graph.edges.some(e=>e.kind==='calls'&&e.joernEvidence.type==='CALL'));
+ for(const e of graph.edges.filter(e=>e.kind==='calls'))assert.ok(joernFacts.edges.some(raw=>raw.label==='CALL'&&String(raw.source)===e.joernEvidence.source&&String(raw.target)===e.joernEvidence.target));
+ assert.ok(graph.nodes.every(n=>n.provenance.fileHash&&n.provenance.cpgNodeId&&n.provenance.method.startsWith('Joern')));
+ assert.equal(graph.coverage.complete,false);
 });
-test('AST extraction ignores route-looking comments and strings and resolves lexical direct calls',()=>{
- const g=small('// app.post("/fake", danger)\nconst sample="function pretend(){}"; function read(){ return next(); } function next(){return 1;} app.get("/real", read);');
- assert.equal(g.nodes.filter(n=>n.kind==='http_route').length,1);assert.equal(g.nodes.find(n=>n.kind==='http_route').label,'GET /real');
- const a=g.nodes.find(n=>n.label==='read'),b=g.nodes.find(n=>n.label==='next');assert.ok(g.edges.some(e=>e.source===a.id&&e.target===b.id&&e.kind==='calls'));
+test('projection does not connect equal function names without a Joern CALL relationship',()=>{
+ const facts={nodes:[{id:1,label:'METHOD',p:{NAME:'same',FILENAME:'main.js',LINE_NUMBER:1,IS_EXTERNAL:false}},{id:2,label:'METHOD',p:{NAME:'same',FILENAME:'main.js',LINE_NUMBER:2,IS_EXTERNAL:false}}],edges:[]};
+ const projected=projectJoernGraph(facts,source.files,source.identity);assert.equal(projected.nodes.length,2);assert.equal(projected.edges.length,0);
 });
-test('a callback parameter shadows an outer function instead of inventing a call edge',()=>{
- const g=small('function target(){} function wrapper(target){target();}');const a=g.nodes.find(n=>n.label==='wrapper'),b=g.nodes.find(n=>n.label==='target');assert.ok(!g.edges.some(e=>e.source===a.id&&e.target===b.id&&e.kind==='calls'));
+test('bounded projection discloses omissions and rejects broken graph references',()=>{
+ const limited=projectJoernGraph(joernFacts,source.files,source.identity,{maxNodes:2,maxEdges:1});assert.ok(limited.coverage.omittedNodes>0);
+ assert.throws(()=>projectJoernGraph({nodes:[],edges:[{source:1,target:2,label:'CALL'}]},source.files,source.identity),e=>e.code==='JOERN_EVIDENCE');
 });
-test('unsupported syntax and resource truncation are disclosed rather than complete graphs',()=>{
- const unsupported=small('interface Test { field: string }');assert.equal(unsupported.coverage.files,0);assert.ok(unsupported.limitations[0].reason.includes('Unsupported'));
- const limited=extractApplicationGraph([{path:'x.js',sha256:'hash',text:'function a(){} function b(){} function c(){}'}],{id:'s'},{maxNodes:2,maxEdges:2});assert.ok(limited.coverage.omittedNodes>0);assert.equal(limited.coverage.complete,false);
-});
+
 test('configuration inspection exposes only approved literal declarations and cannot execute input',()=>{
  const c=configurationFacts('module.exports={nodeRedEnabled:false,secretCode:"do-not-disclose",secureEnabled:loadSecret()}; globalThis.executed=true;');
  assert.equal(c.facts.nodeRedEnabled.value,false);assert.equal(c.facts.secretCode,undefined);assert.equal(c.facts.secureEnabled,undefined);assert.equal(globalThis.executed,undefined);
@@ -64,7 +61,7 @@ function setup(){
  const snapshot={schemaVersion:1,runId:randomUUID(),sandboxId:'sandbox',status:'complete',capturedAt:new Date().toISOString(),inventoryFingerprint:'inventory',assets:[app],links:[],observations:[],scope:{applicationService:app.id}};
  const current={files:source.identity.files.map(f=>({path:f.path,sha256:f.sha256})),settings:Buffer.from('module.exports={nodeRedEnabled:false};').toString('base64'),settingsHash:'settings',overrideHash:null,overrides:{},projectHash:'project',config:{type:'ModbusTCP',enabled:true,address:'modbus-conduit:502',port:502,tagIds:['level','receiptRequest']}};
  const calls=[];const runtime={operation:async(_id,_name,fn)=>fn(),verifyResources:async()=>{},recordEvent:async()=>{},docker:async args=>{calls.push(args);return {stdout:JSON.stringify(current)};}};
- const discovery={latest:async()=>snapshot};const service=new ApplicationAnalysisService(model,runtime,discovery);let saved;
+ const discovery={latest:async()=>snapshot};const service=new ApplicationAnalysisService(model,runtime,discovery);service.generateGraph=async()=>structuredClone(graph);let saved;
  service.store={save:async(_id,r)=>{saved=r;},latest:async()=>saved};
  return {service,snapshot,current,calls,app};
 }
@@ -116,4 +113,9 @@ test('reviewed legacy image is supported by exact selected file hashes, not its 
 });
 test('unreviewed image explains why another discovery cannot establish source identity',async()=>{
  const {service,app,calls}=setup();app.image.id='sha256:'+('c'.repeat(64));const r=await service.analyze('sandbox');assert.equal(calls.length,0);assert.match(r.runtime.unavailable,/repeating discovery will not resolve/);
+});
+
+
+test('a changed analysis-engine identity invalidates the saved graph even when source and runtime match',async()=>{
+ const {service}=setup();await service.analyze('sandbox');service.joern.identity=async()=>({name:'Joern',runnerHash:'changed'});assert.ok((await service.latest('sandbox')).staleReasons.includes('source_configuration_or_runtime_changed'));
 });

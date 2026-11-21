@@ -1,3 +1,57 @@
+# Phase 3 — Joern acceptance (current)
+
+7 December 2026. The current source graph engine is **Joern 4.0.702**.
+The Acorn graph implementation recorded below is historical and has been removed
+from the production analysis path. Acorn remains only for safe settings parsing
+and sanitizing bounded code excerpts. AI planning is a separate phase and was not
+run as part of this Joern acceptance.
+
+- [x] Pin the official Joern container by immutable digest and record tool/runner identity.
+- [x] Replace custom AST call-graph construction with real Joern CPG generation.
+- [x] Preserve Joern node IDs, source hashes/locations and CALL/AST/REF witnesses.
+- [x] Keep unresolved external/dynamic targets explicit; do not invent same-name call edges.
+- [x] Retain the full CPG artifact and its SHA-256 locally; expose a bounded UI projection.
+- [x] Retain matching-source verification and Docker/Nmap/Zeek runtime correlations.
+- [x] Cache by source/tool/runner identity; verify cached graph and CPG hashes.
+- [x] Run Joern on demand, offline, non-root, without host mounts or application execution.
+- [x] Bound analysis to two CPU cores, 4 GiB container memory and a 240-second job timeout.
+- [x] Record CPU, elapsed time and cgroup peak memory; remove the labelled job after completion/failure.
+- [x] Verify all four FUXA focused code views against actual Joern output.
+- [x] Complete installed native Phase 3 acceptance on the existing uploaded FUXA.
+- [x] Complete final installed regression checks after the engine-freshness refinement: 178 backend/scripts plus 38 frontend checks (216 total).
+
+The isolated service acceptance measured **48.43 seconds** end to end
+(42.32 seconds inside the job), **74.50 CPU core-seconds**,
+and **1224.8 MiB peak container memory**.
+Average CPU was 176.0% of one core (about 88.0% of the two-core cap).
+An unchanged graph loaded in **0.047 seconds** with zero Docker calls.
+This cache time excludes separate runtime-evidence verification and desktop/API overhead.
+The installed native workflow has its own measurements in the evidence directory.
+
+Installed acceptance passed all **five workflow checks**, including native graph
+inspection, cached re-analysis, sanitized retrieval, context rebuild and export.
+The first installed cold analysis request took **34.54 seconds**;
+its job used **50.17 CPU core-seconds** and peaked at
+**1221.8 MiB**. The final native cached analysis
+request took **4.87 seconds**, including runtime verification
+and UI/API overhead. The sandbox container IDs, start times and restart counts
+were unchanged. No Joern helper remained, and no AI model or attack ran.
+First cold results are preserved in `phase3-joern-evidence/initial-installed`;
+`workflow.json` records the final cache-backed acceptance after freshness checks.
+
+Source scope is eleven selected FUXA JavaScript files plus package metadata,
+not all client/dependency code. Joern produced 29,552 CPG nodes and 221,061
+relationships; the UI projection contains 1,691 nodes and 2,153 relationships.
+These counts are scope statistics, not a claim of analysis completeness.
+
+Evidence: [Joern acceptance](phase3-joern-evidence/workflow.json),
+[isolated engine/cache measurements](phase3-joern-evidence/engine-workflow.json).
+Setup and limitations: [current design](phase3-code-context.md).
+
+---
+
+## Historical implementation and earlier acceptance
+
 # Phase 3 code aware FYP 1 acceptance update
 
 6 December 2026. The previous acceptance below covered runtime/catalog matching.

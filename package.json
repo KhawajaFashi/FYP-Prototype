@@ -30,10 +30,12 @@
     "discovery:build": "node scripts/build-discovery.mjs",
     "test:phase2:legacy": "node scripts/verify-phase2.mjs",
     "knowledge:refresh": "node scripts/refresh-knowledge.mjs",
-    "test:phase3": "node scripts/verify-code-aware.mjs",
+    "test:phase3": "node scripts/verify-joern.mjs",
     "test:knowledge:legacy": "node scripts/verify-knowledge.mjs",
-    "test:phase3:code": "node scripts/verify-code-aware.mjs",
-    "test:phase3:catalog": "node scripts/verify-phase3.mjs"
+    "test:phase3:code": "node scripts/verify-joern.mjs",
+    "test:phase3:catalog": "node scripts/verify-phase3.mjs",
+    "joern:pull": "docker pull ghcr.io/joernio/joern@sha256:1d16959d367d06e43e804d9b55e436e0acaf6633123b813743b9b665b40d522c",
+    "test:phase3:joern": "node scripts/verify-joern.mjs"
   },
   "keywords": [],
   "author": "",

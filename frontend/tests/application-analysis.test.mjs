@@ -11,3 +11,7 @@ test('source and graph text cannot inject markup or link actions',()=>{
 test('limited and stale analysis is labelled instead of being presented as verified',()=>{
  const f=fixture();f.status='limited';assert.match(renderApplicationGraph(f),/Limited analysis/);f.isStale=true;assert.match(renderApplicationGraph(f),/Outdated analysis/);
 });
+
+test('Joern engine provenance and recorded resource measurements are visible without implying a new job',()=>{
+ const f=fixture();f.graph.engine={name:'Joern',version:'4.0.702',cacheHit:true};f.graph.coverage={rawNodes:29552,rawEdges:221061};f.graph.resources={wallSeconds:42.3,containerCpuSeconds:74.5,containerPeakBytes:1284341760};const html=renderApplicationGraph(f);assert.match(html,/Graph engine: Joern 4.0.702/);assert.match(html,/Reused matching source graph/);assert.match(html,/core-seconds/);assert.match(html,/cache reads do not rerun Joern/);
+});

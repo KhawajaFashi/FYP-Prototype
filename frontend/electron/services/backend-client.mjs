@@ -87,10 +87,10 @@ export class BackendClient {
   plannerStatus() {return this.request('/api/planner/status');}
   generatePlan(id,request) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/plans',{method:'POST',timeout:360000,headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});}
   plan(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/plans/latest');}
-  analyzeApplication(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/analysis',{method:'POST',timeout:60000});}
+  analyzeApplication(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/analysis',{method:'POST',timeout:270000});}
   applicationAnalysis(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/analysis/latest',{timeout:30000});}
   retrieveCode(id,nodeIds) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/analysis/retrieve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nodeIds}),timeout:30000});}
-  buildKnowledge(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/knowledge',{method:'POST',timeout:90000});}
+  buildKnowledge(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/knowledge',{method:'POST',timeout:270000});}
   knowledge(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/knowledge/latest');}
   knowledgeHistory(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/knowledge/history');}
   discoveryHistory(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/discovery/history');}

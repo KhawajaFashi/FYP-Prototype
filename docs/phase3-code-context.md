@@ -1,3 +1,139 @@
+# Current Phase 3 code graph — Joern
+
+7 December 2026. Joern 4.0.702 replaces the custom Acorn graph generator.
+Earlier design/acceptance notes below are preserved as history. The current
+implementation, setup, evidence boundaries and measurements are described here.
+
+## What generates the graph
+
+The official image is pinned to:
+`ghcr.io/joernio/joern@sha256:1d16959d367d06e43e804d9b55e436e0acaf6633123b813743b9b665b40d522c`.
+The packaged `io.joern.joern-cli-4.0.702.jar` identifies its release. Joern's
+`joern-parse --language JAVASCRIPT` generates a CPG and applies its default
+layers. `joern-export --repr all --format graphson` exports the graph.
+
+A fixed Python job reduces the interchange format without resolving calls.
+The backend adapter projects Joern methods, call sites and source locations;
+CALL targets come exclusively from Joern CALL edges. AST ancestry and method
+references retain their own edge types and raw CPG witnesses. They are never
+relabeled as runtime calls. Source-specific display labels identify routes,
+socket registrations, communication operations and security-related calls.
+These labels are CRUCIBLE annotations, not a second call-resolution engine.
+
+The four focused views are reviewed selections of Joern locations. Their
+ordered display is not proof of a complete execution chain. External methods
+and dynamic device selection can remain unresolved, even where the source
+contains a relevant definition. Full control/data-flow and taint findings are
+not claimed by this UI projection. The original CPG retains Joern's wider
+representations for inspection; no AI inference runs during graph generation.
+
+## Runtime evidence and freshness
+
+The existing selected-source manifest, exact live file checks, stored settings
+qualifications, package/project/database hashes, and saved Phase 2 discovery
+remain in use. Every code location carries its source revision, file hash,
+line/column and original CPG node ID. Runtime link evidence remains explicitly
+separate: configured endpoint, active Nmap/protocol checks and passive Zeek
+observations. A source call site or a normal network exchange does not prove
+unauthorized permission, vulnerability or attacker access.
+
+The graph cache key binds source identity, pinned image, analysis version and
+fixed runner hash. Cached graph and CPG bytes are SHA-256 verified before reuse.
+A changed source revision cannot reuse the old graph. Runtime/configuration or
+discovery changes refresh the analysis report while reusing an unchanged source
+graph. Engine/runner identity changes invalidate saved analysis too. There is
+no custom graph fallback when Joern is unavailable. Existing old reports remain
+historical and require a rebuild to obtain a Joern report.
+
+## Execution, resources and storage
+
+Joern runs as an on-demand disposable Docker job with no network, user 1000:1000,
+all capabilities dropped, no-new-privileges, no host bind mounts, two CPU cores,
+4 GiB container memory and a 256-process limit. Its JVM heap is bounded to
+1.5 GiB. The job does not import application modules, install dependencies or
+start FUXA. The job filesystem is disposable and writable for Joern output;
+it is not described as a read-only filesystem. Fixed source files are copied
+through the Docker CLI rather than mounting arbitrary host paths.
+
+The job timeout is 240 seconds. Its labelled container is checked and removed
+on success or failure; unrelated containers are not removed. The large GraphSON
+interchange is discarded after tool-fact extraction. Only the projected graph,
+full binary CPG, hashes and measurement metadata are cached locally under the
+sandbox analysis directory (`joern-<cache key>`). The full CPG can contain source
+information and stays local; it is not sent to the AI or exposed by code-snippet
+retrieval. Different source revisions create separate retained cache entries.
+
+CPU is measured through cgroup `cpu.stat`; peak container memory comes from
+cgroup v2 `memory.peak`, including interchange reduction. The report also records
+largest-child RSS, which is a different metric. CPU core-seconds divided by job
+wall time gives average use of one core; it can exceed 100% with the two-core
+cap. These job measurements exclude the host Docker VM and other services.
+The service/native workflow records extra orchestration time separately.
+When cached, Joern is not started and has no persistent idle process. The pinned
+image occupies about 6.13 GB according to local Docker image accounting;
+that disk footprint is separate from runtime memory use.
+
+## Executed measurements and acceptance
+
+All five installed phase-only acceptance checks passed on the existing uploaded
+FUXA. The first cold request took 34.54 seconds, with
+27.86 seconds inside the analysis job,
+50.17 CPU core-seconds and
+1221.8 MiB cgroup peak memory. Average job CPU
+was 180.1% of one core, under its two-core cap.
+A separately timed cold service run took 48.43 seconds with 1224.8 MiB peak;
+results vary with host load and filesystem/JVM warming. Direct cached graph
+loading took 0.047 seconds without Docker calls. The final native cached request
+took 4.87 seconds including live runtime verification.
+
+Regression suite: 178 backend/scripts and 38 frontend tests passed. Graph source
+identity, engine changes, missing-tool failure, labelled cleanup, source mismatch,
+unknown prerequisites and UI/export behavior are covered. No model was called.
+See [installed workflow](phase3-joern-evidence/workflow.json),
+[first cold run](phase3-joern-evidence/initial-installed/workflow.json) and
+[engine/cache measurements](phase3-joern-evidence/engine-workflow.json).
+
+## Setup and demonstration
+
+1. Install the pinned tool with `npm run joern:pull` if it is not already present.
+2. Run CRUCIBLE's normal backend/desktop workflow and start the prepared FUXA
+   environment. No Joern service is added to always-running Docker Compose.
+3. Run discovery, then open Security knowledge and Build security context.
+   Analyze application can also be used separately; rebuild context afterwards.
+4. Show the Joern engine/version, source match, raw/projected graph counts,
+   focused locations, code references and runtime link evidence.
+5. Re-analyze unchanged code to demonstrate cached graph reuse. Rebuilding
+   context alone can reuse the existing current analysis report as well.
+6. Export security context JSON; source/engine provenance, runtime evidence and
+   unresolved prerequisites remain visible. AI planning stays separate.
+
+Repeat installed phase-only acceptance with:
+`npm run test:phase3 -- --sandbox <running FUXA sandbox UUID>`.
+This performs discovery, source analysis, knowledge matching, native inspection,
+cache reuse and export without running a model, attacks, pump controls or resets.
+The separately invoked older real-model integration script remains a different
+acceptance activity; its historical results are not claimed as new Joern/model
+validation.
+
+## Scope and official references
+
+The current source profile is twelve approved FUXA server files (eleven JS plus
+package metadata). Matching-source/runtime verification remains specific to the
+reviewed FUXA images. Adding Joern does not automatically provide source for
+arbitrary uploaded images or establish support for every frontend/language.
+Dependencies, the Angular client, effective account permissions, runtime traces
+and universal vulnerability detection are outside this acceptance.
+
+- [Joern source and Apache-2.0 licence](https://github.com/joernio/joern)
+- [JavaScript frontend](https://docs.joern.io/frontends/javascript/)
+- [Graph export](https://docs.joern.io/export/)
+- [Unresolved/external calls](https://joern.io/blog/interproc-dataflow-2024/)
+- [CPG schema](https://cpg.joern.io/)
+
+---
+
+## Historical custom graph design — superseded
+
 # Code aware security context for FYP 1
 
 ## What changed
