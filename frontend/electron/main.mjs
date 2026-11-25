@@ -9,7 +9,7 @@ import { BackendClient } from './services/backend-client.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const startURL = 'crucible://app/index.html';
-const resources = new Map(['index.html', 'styles.css', 'favicon.svg', 'vendor/jszip.min.js', 'src/app.js', 'src/sandbox-workspace.js', 'src/storage.js', 'src/package.js', 'src/sandbox-state.js', 'src/discovery.js', 'src/knowledge.js', 'src/planning.js'].map(resource => [resource, path.join(root, resource)]));
+const resources = new Map(['index.html', 'styles.css', 'favicon.svg', 'vendor/jszip.min.js', 'src/app.js', 'src/sandbox-workspace.js', 'src/storage.js', 'src/package.js', 'src/sandbox-state.js', 'src/discovery.js', 'src/knowledge.js', 'src/analysis-graph.js', 'src/planning.js'].map(resource => [resource, path.join(root, resource)]));
 resources.set('shared/package.js', path.join(root, '..', 'shared', 'package.js'));
 let window;
 let store;

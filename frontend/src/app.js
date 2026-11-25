@@ -1,10 +1,9 @@
 import {organizeSandboxWorkspace} from './sandbox-workspace.js';
 import {openPlanning} from './planning.js';
-import {openKnowledge} from './knowledge.js';
+import {mountKnowledge} from './knowledge.js';
 import { MAX_BYTES, MAX_FILES, normalizeEntries, inspectPackage, readableSize } from './package.js';
 import { listApplications, saveApplication, removeApplication } from './storage.js';
 import { SandboxState } from './sandbox-state.js';
-import {openDiscovery} from './discovery.js';
 
 const icons = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
@@ -429,6 +428,9 @@ function renderSandboxModal(dialog, sandbox) {
   // Background refreshes must not replace a confirmation or an in-flight action.
   if (dialog.querySelector('#confirm-delete') || dialog.dataset.requestBusy === 'true') return;
   const focusedTab=dialog.contains(document.activeElement)?document.activeElement?.dataset?.workspaceTab:null;
+  const previousAnalysis=dialog.querySelector('#analysis-workspace');
+  const analysisFocus=previousAnalysis?.contains(document.activeElement)?document.activeElement:null;
+  if(previousAnalysis)previousAnalysis.remove();
   const expanded=new Set([...dialog.querySelectorAll('details[open]')].map(d=>d.querySelector('summary')?.textContent.trim()));
   const previousLogs=dialog.querySelector('#runtime-logs')?.textContent||'';
   const labels = {running: 'Healthy', unverified: 'Running · health unverified', degraded: 'Needs attention', unknown: 'Status unavailable', provisioning: 'Starting…', stopping: 'Stopping…', resetting: 'Resetting…', verifying:'Checking connection…', discovering:'Discovering…', building_knowledge:'Matching security context…', planning:'Generating AI plan…', failed: 'Failed', stopped: 'Stopped', not_provisioned: 'Not provisioned'};
@@ -441,19 +443,19 @@ function renderSandboxModal(dialog, sandbox) {
     <div class="runtime-controls"><button class="primary-button" id="start-runtime" ${busy || ['running','unverified'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Start sandbox</button><button class="secondary-button" id="stop-runtime" ${busy || ['stopped','not_provisioned'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Stop sandbox</button><button class="secondary-button" id="refresh-runtime">Check status</button></div>
     <div class="runtime-controls">${(sandbox.containers || []).filter(c => c.service?.startsWith('ingress-') && c.state === 'running').map(c => {const name=c.service.replace(/^ingress-(uploaded-)?/, '').replace(/-\d+$/, '');return `<button class="secondary-button" data-endpoint="${escape(c.service)}" ${busy ? 'disabled' : ''}>${escape(name==='operations'?'Open process dashboard':'Open '+name)}</button>`;}).join('')}</div>
     ${sandbox.deploymentMode === 'fixed-industrial' || sandbox.application ? `<section class="context-note" aria-label="Infrastructure connection"><strong>Fixed industrial environment</strong><p>Your application connects to the simulated controller from the control zone.</p><p id="connection-result">${escape(({application_verified:'Application communication verified',network_verified:'Network path verified. Application integration is not confirmed.',failed:'Infrastructure connection failed.'})[sandbox.connectionVerification?.status] || 'Connection has not been checked for this run.')}</p>${sandbox.connectionVerification?.checkedAt ? `<small>Result from last check · ${date(Date.parse(sandbox.connectionVerification.checkedAt))}</small>` : ''}${sandbox.connectionVerification && sandbox.connectionVerification.status !== 'application_verified' ? `<details><summary>Connection details</summary><p>${escape(sandbox.connectionVerification.error || sandbox.connectionVerification.network?.modbus?.error || sandbox.connectionVerification.network?.scada?.error || sandbox.connectionVerification.application?.error || 'The application did not return matching process readings.')}</p></details>` : ''}<button class="secondary-button" id="verify-infrastructure" ${busy || !sandbox.application || !['running','unverified','degraded'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Verify infrastructure connection</button></section>` : ''}
-    <section class="context-note"><strong>Discovery and topology</strong><p>Inventory assets, inspect network zones and check read-only communication paths.</p><div class="runtime-controls"><button class="primary-button" id="discover-assets" ${busy || !['running','unverified','degraded'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Discover assets</button><button class="secondary-button" id="view-topology">View topology</button></div></section>
-    <section class="context-note"><strong>Security knowledge</strong><p>Match saved discovery facts to reviewed advisories and industrial security context.</p><button class="secondary-button" id="view-knowledge" ${busy?'disabled':''}>Security knowledge</button></section>
+    <section id="analysis-workspace"></section>
     <section class="context-note"><strong>AI attack planning</strong><p>Generate an evidence-based proposal with local Ollama. Review only; execution is separate.</p><button class="secondary-button" id="view-planning" ${busy?'disabled':''}>AI attack planning</button></section>
     <details><summary>Maintenance</summary><p>Reset removes the scenario’s saved runtime data and restores its starting configuration. The uploaded package is kept.</p><button class="secondary-button" id="reset-runtime" ${busy ? 'disabled' : ''}>Reset to baseline</button><button class="secondary-button" id="logs-runtime">View logs</button><pre id="runtime-logs" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre></details>
     ${fileDetails(sandbox.files || [])}<div id="runtime-error-msg" role="status"></div><div class="modal-actions"><button class="danger-button" id="remove-sandbox" ${busy || sandbox.status === 'invalid' ? 'disabled' : ''}>Remove sandbox</button><button class="secondary-button" data-close>Close</button></div><div id="delete-confirmation"></div>`;
-  organizeSandboxWorkspace(dialog,focusedTab);
+  if(previousAnalysis)dialog.querySelector('#analysis-workspace').replaceWith(previousAnalysis);
+  organizeSandboxWorkspace(dialog,focusedTab,tab=>{
+    if(tab==='analysis'){const host=dialog.querySelector('#analysis-workspace');if(!host.analysisController)mountKnowledge({sandbox,container:host});}
+  });
+  if(analysisFocus?.isConnected)analysisFocus.focus({preventScroll:true});
   for(const details of dialog.querySelectorAll('details'))if(expanded.has(details.querySelector('summary')?.textContent.trim()))details.open=true;
   dialog.querySelector('#runtime-logs').textContent=previousLogs;
   dialog.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
   dialog.querySelector('#view-planning').addEventListener('click',()=>openPlanning({sandbox,showModal}));
-  dialog.querySelector('#view-knowledge').addEventListener('click',()=>openKnowledge({sandbox,showModal}));
-  dialog.querySelector('#discover-assets').addEventListener('click',()=>openDiscovery({sandbox,showModal,runImmediately:true}));
-  dialog.querySelector('#view-topology').addEventListener('click',()=>openDiscovery({sandbox,showModal}));
   dialog.querySelector('#verify-infrastructure')?.addEventListener('click', async event => {
     dialog.dataset.requestBusy='true';
     event.target.disabled=true;event.target.textContent='Checking connection…';

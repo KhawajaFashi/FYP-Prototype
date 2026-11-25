@@ -12,7 +12,8 @@
     "dev:web": "node server.mjs",
     "web": "node server.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:desktop": "node scripts/smoke-electron.mjs"
+    "test:desktop": "node scripts/smoke-electron.mjs",
+    "test:analysis-ui": "node scripts/verify-analysis-ui.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

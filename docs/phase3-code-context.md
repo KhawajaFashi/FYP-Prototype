@@ -98,14 +98,18 @@ See [installed workflow](phase3-joern-evidence/workflow.json),
 1. Install the pinned tool with `npm run joern:pull` if it is not already present.
 2. Run CRUCIBLE's normal backend/desktop workflow and start the prepared FUXA
    environment. No Joern service is added to always-running Docker Compose.
-3. Run discovery, then open Security knowledge and Build security context.
-   Analyze application can also be used separately; rebuild context afterwards.
-4. Show the Joern engine/version, source match, raw/projected graph counts,
-   focused locations, code references and runtime link evidence.
-5. Re-analyze unchanged code to demonstrate cached graph reuse. Rebuilding
-   context alone can reuse the existing current analysis report as well.
-6. Export security context JSON; source/engine provenance, runtime evidence and
-   unresolved prerequisites remain visible. AI planning stays separate.
+3. Open the sandbox's **Analysis** workspace and click **Run analysis** (or
+   **Refresh analysis** for an existing snapshot). Discovery, source analysis and
+   security matching run in sequence, with progress shown in the same workspace.
+4. Start with Summary. Open Assets for the inventory and Security for filtered
+   results and a single selected detail panel. Evidence contains provenance,
+   individual conditions, connection checks, tools, resource use and limitations.
+5. Open **Graph** on demand. Application code shows a bounded selection of actual
+   Joern relationships, with search, node selection, zoom and code retrieval.
+   Industrial network shows the saved topology. Unresolved calls remain explicit;
+   no visual edges are invented between disconnected code locations.
+6. Use Export for the saved security context or discovery JSON. AI planning
+   remains a separate workspace and is not invoked by Run analysis.
 
 Repeat installed phase-only acceptance with:
 `npm run test:phase3 -- --sandbox <running FUXA sandbox UUID>`.

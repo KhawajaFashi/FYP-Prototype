@@ -158,7 +158,7 @@ contexts outdated. This completes the requested Phase 3 source-review work while
 preserving uncertainty, not an exhaustive or certified security assessment.
 
 
-## Existing deployment compatibility and warning repair � 6 December 2026
+## Existing deployment compatibility and warning repair — 6 December 2026
 
 - [x] Audit the existing `crucible-tank-fuxa:phase1` immutable image without starting an audit application.
 - [x] All twelve selected source hashes match the retained profile; the Node interpreter bytes match the previously reviewed image.
@@ -175,3 +175,24 @@ that is an intentional freshness policy, not a missing-source defect. The one
 conflicting vendor advisory remains insufficient-information by design. The AI
 model was not rerun for this compatibility/UI repair; earlier real-model evidence
 is retained separately.
+
+
+## Analysis workspace UX update — 7 December 2026
+
+- [x] Combine discovery and security context into one Analysis workspace/action.
+- [x] Show a compact summary first; move provenance and coverage behind Evidence.
+- [x] Provide filterable, paginated results with one selected detail panel.
+- [x] Provide an on-demand interactive Joern graph and separate network view.
+- [x] Retain assets, connection settings, unknown prerequisites, source records and exports.
+- [x] Consolidate freshness/verification warnings without suppressing their meaning.
+- [x] Prevent delayed initial/graph reads from replacing a newer analysis.
+- [x] Verify keyboard navigation, compact viewport and partial-failure behavior.
+- [x] Installed regression suite: 178 backend/scripts + 38 frontend checks pass.
+- [x] Ten native UX fixture checks and five real FUXA workflow checks pass.
+
+The phases remain distinct saved backend records. The UI sequences the existing
+APIs; AI planning and execution are not part of this action. Evidence:
+`analysis-ui-evidence/mock-workflow.json` (explicit UI fixtures) and
+`analysis-ui-evidence/live/workflow.json` (actual FUXA deployment).
+The actual run preserved all eight sandbox container IDs, start times and restart
+counts. Earlier phase evidence is retained.

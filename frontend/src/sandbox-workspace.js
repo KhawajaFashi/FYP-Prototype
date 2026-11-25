@@ -1,11 +1,12 @@
 // Present existing operations in separate panels; lifecycle logic stays in app.js.
-export function organizeSandboxWorkspace(dialog, focusedTab=null) {
-  const selected=dialog.dataset.workspaceTab||'overview';
+export function organizeSandboxWorkspace(dialog, focusedTab=null,onSelect=()=>{}) {
+  const previous=dialog.dataset.workspaceTab;
+  const selected=['discovery','knowledge'].includes(previous)?'analysis':previous||'overview';
   const focused=focusedTab||document.activeElement?.dataset?.workspaceTab;
   dialog.classList.add('sandbox-workspace');
   const heading=dialog.querySelector('.modal-heading');
   const title=heading.querySelector('h2');title.id='sandbox-workspace-title';dialog.setAttribute('aria-labelledby',title.id);
-  const tabs=[['overview','Overview'],['services','Services'],['discovery','Discovery'],['knowledge','Security knowledge'],['planning','AI planning'],['maintenance','Maintenance']];
+  const tabs=[['overview','Overview'],['services','Services'],['analysis','Analysis'],['planning','AI planning'],['maintenance','Maintenance']];
   const layout=document.createElement('div');layout.className='workspace-layout';
   const nav=document.createElement('nav');nav.className='workspace-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Application workspace');nav.setAttribute('aria-orientation','vertical');
   const main=document.createElement('div');main.className='workspace-content';
@@ -21,9 +22,10 @@ export function organizeSandboxWorkspace(dialog, focusedTab=null) {
   for(const controls of [...dialog.children].filter(n=>n.classList.contains('runtime-controls')))panels.get('overview').append(controls);
   move('[aria-label="Infrastructure connection"]','overview');
   move('.container-list','services');
-  for(const [selector,id] of [['#discover-assets','discovery'],['#view-knowledge','knowledge'],['#view-planning','planning']]){
+  for(const [selector,id] of [['#view-planning','planning']]){
     const section=dialog.querySelector(selector)?.closest('section');if(section)panels.get(id).append(section);
   }
+  move('#analysis-workspace','analysis');
   for(const details of [...dialog.children].filter(n=>n.tagName==='DETAILS'))panels.get('maintenance').append(details);
   move('#remove-sandbox','maintenance');move('#delete-confirmation','maintenance');
   const foot=dialog.querySelector('.modal-actions');if(foot)foot.classList.add('workspace-footer');
@@ -32,6 +34,7 @@ export function organizeSandboxWorkspace(dialog, focusedTab=null) {
     dialog.dataset.workspaceTab=panels.has(id)?id:'overview';
     for(const button of nav.children){const active=button.dataset.workspaceTab===dialog.dataset.workspaceTab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;if(active&&focus)button.focus();}
     for(const [key,panel] of panels)panel.hidden=key!==dialog.dataset.workspaceTab;
+    onSelect(dialog.dataset.workspaceTab);
   }
   nav.addEventListener('click',event=>{const button=event.target.closest('[data-workspace-tab]');if(button)select(button.dataset.workspaceTab);});
   nav.addEventListener('keydown',event=>{

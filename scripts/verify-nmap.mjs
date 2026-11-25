@@ -22,10 +22,10 @@ try{
   await page.getByRole('button',{name:'Start sandbox',exact:true}).click();await page.getByText('Application communication verified',{exact:true}).waitFor({timeout:180000});assert.equal((await service.runtime.containers(id)).length,8);
  });
  await check('Workspace panels separate phases, preserve navigation on refresh and support keyboard navigation',async()=>{
-  assert.equal(await page.getByRole('tab',{name:'Overview',exact:true}).getAttribute('aria-selected'),'true');assert.equal(await page.getByRole('button',{name:'Discover assets',exact:true}).isVisible(),false);
+  assert.equal(await page.getByRole('tab',{name:'Overview',exact:true}).getAttribute('aria-selected'),'true');assert.equal(await page.getByRole('button',{name:'Run analysis',exact:true}).isVisible(),false);
   await page.getByRole('tab',{name:'Services',exact:true}).click();await page.getByText('Tank controller',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Start sandbox',exact:true}).isVisible(),false);
   await delay(16000);assert.equal(await page.getByRole('tab',{name:'Services',exact:true}).getAttribute('aria-selected'),'true');
-  await page.getByRole('tab',{name:'Services',exact:true}).focus();await page.keyboard.press('ArrowDown');assert.equal(await page.getByRole('tab',{name:'Discovery',exact:true}).getAttribute('aria-selected'),'true');
+  await page.getByRole('tab',{name:'Services',exact:true}).focus();await page.keyboard.press('ArrowDown');assert.equal(await page.getByRole('tab',{name:'Analysis',exact:true}).getAttribute('aria-selected'),'true');
   await page.getByRole('tab',{name:'Maintenance',exact:true}).click();assert.equal(await page.getByRole('button',{name:'Remove sandbox',exact:true}).isVisible(),true);
   await page.getByRole('tab',{name:'Overview',exact:true}).click();assert.equal(await page.getByRole('button',{name:'Remove sandbox',exact:true}).isVisible(),false);
   await page.screenshot({path:path.join(folder,'workspace-overview.png'),fullPage:true});
@@ -33,7 +33,12 @@ try{
  });
  let snapshot;
  await check('Nmap discovery and read-only OT enrichment match the independent petroleum oracle',async()=>{
-  await page.getByRole('tab',{name:'Discovery',exact:true}).click();await page.getByRole('button',{name:'Discover assets',exact:true}).click();await page.getByText('Discovery completed.',{exact:true}).waitFor({timeout:240000});
+  // Phase 2 remains independently testable; the combined UI does not make it depend on Joern.
+  await service.discovery.run(id);
+  await page.getByRole('button',{name:'Close sandbox details',exact:true}).click();
+  await page.getByRole('button',{name:(await service.model.findById(id)).name,exact:true}).click();
+  await page.getByRole('tab',{name:'Analysis',exact:true}).click();
+  await page.getByRole('tab',{name:'Graph',exact:true}).click();await page.getByRole('button',{name:'Industrial network',exact:true}).click();await page.locator('.topology-canvas').waitFor();
   snapshot=await service.discovery.latest(id);assert.equal(snapshot.status,'complete',JSON.stringify(snapshot.passive?.errors));assert.ok(snapshot.passive.observations.some(o=>o.kind==='modbus'));assert.ok(Date.parse(snapshot.passive.captureEndedAt)<=Date.parse(snapshot.activeStartedAt));assert.equal(snapshot.isStale,false);assert.equal(snapshot.assets.length,8);
   assert.ok(snapshot.scope.engines.length>0);assert.ok(snapshot.scope.engines.every(e=>e.name==='Nmap'&&e.version==='7.99'&&e.serviceDetection===false));
   assert.ok(snapshot.observations.every(o=>o.engine==='Nmap'));
@@ -49,10 +54,10 @@ try{
  });
  await check('Native JSON export includes Nmap provenance and no arbitrary scan controls',async()=>{
   const destination=path.join(temporary,'export.json');await desktop.evaluate(({dialog},filename)=>{dialog.showSaveDialog=async()=>({canceled:false,filePath:filename});},destination);
-  await page.getByRole('button',{name:'Export JSON',exact:true}).click();await page.getByText('Discovery JSON exported.',{exact:true}).waitFor();const exported=JSON.parse(await readFile(destination,'utf8'));assert.equal(exported.runId,snapshot.runId);assert.equal(exported.scope.arbitraryTargetsAllowed,false);assert.ok(exported.scope.engines.every(e=>e.name==='Nmap'));
+  await page.getByRole('button',{name:/^Export/}).click();await page.getByRole('button',{name:'Discovery JSON',exact:true}).click();await page.getByText('Export saved.',{exact:true}).waitFor();const exported=JSON.parse(await readFile(destination,'utf8'));assert.equal(exported.runId,snapshot.runId);assert.equal(exported.scope.arbitraryTargetsAllowed,false);assert.ok(exported.scope.engines.every(e=>e.name==='Nmap'));
  });
  await check('Saved discovery survives reopening and temporary Nmap probes leave no containers',async()=>{
-  await page.getByRole('button',{name:'Close discovery',exact:true}).click();await page.getByRole('button',{name:'View topology',exact:true}).click();await page.getByText('Showing recorded discovery.',{exact:true}).waitFor();assert.ok((await page.locator('#discovery-results').textContent()).includes('Nmap 7.99'));
+  await page.getByRole('button',{name:'Close sandbox details',exact:true}).click();await page.getByRole('button',{name:(await service.model.findById(id)).name,exact:true}).click();await page.getByRole('tab',{name:'Analysis',exact:true}).click();await page.getByRole('tab',{name:'Evidence',exact:true}).click();await page.getByRole('tab',{name:'Run details',exact:true}).click();await page.getByText('7.99',{exact:true}).waitFor();
   const probes=await runDocker(['ps','-aq','--filter',`label=io.crucible.discovery=${id}`]);assert.equal(probes.stdout.trim(),'');assert.deepEqual(errors,[]);
  });
  await writeFile(path.join(folder,'snapshot.json'),JSON.stringify(snapshot,null,2));
