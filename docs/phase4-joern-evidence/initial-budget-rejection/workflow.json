@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-07T16:42:37.069Z",
+  "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+  "realBackend": true,
+  "aiPlanningRun": true,
+  "attackExecution": false,
+  "checks": [
+    {
+      "name": "One desktop action runs discovery, source analysis and context matching",
+      "passed": true
+    },
+    {
+      "name": "Compact summary has one current-state indicator and no automatic graph/text dump",
+      "passed": true
+    },
+    {
+      "name": "On-demand Joern graph retains real edges, code inspection and industrial topology",
+      "passed": true
+    },
+    {
+      "name": "Security applicability, unknown conditions and explicit JSON export remain intact",
+      "passed": true
+    },
+    {
+      "name": "Joern handoff preserves unknowns, excludes advisories and rejects out-of-scope requests",
+      "passed": true
+    }
+  ],
+  "totalAnalysisSeconds": 70.7645746,
+  "engine": {
+    "name": "Joern",
+    "image": "ghcr.io/joernio/joern@sha256:1d16959d367d06e43e804d9b55e436e0acaf6633123b813743b9b665b40d522c",
+    "version": "4.0.702",
+    "analyzerVersion": "joern-source-analysis-v1",
+    "runnerHash": "faf15279f37e9800d194069172a73cf3c9d38df4dcea776ce7c624be1c2730d4",
+    "sourceId": "3fc64e669cd75600f97f1d659277e9ee2ce479028fb98263ae455211d3e91b44",
+    "cacheHit": true
+  },
+  "resources": {
+    "wallSeconds": 27.857474762000493,
+    "containerCpuSeconds": 50.174493,
+    "averageOneCoreCpuPercent": 180.11141867187996,
+    "childCpuSeconds": 44.961927,
+    "largestChildPeakRssMiB": 326.07421875,
+    "containerPeakBytes": 1281167360,
+    "cpuLimitCores": 2,
+    "memoryLimitMiB": 4096,
+    "measurement": "cgroup v2 memory.peak and cpu.stat for this disposable analysis container; includes parsing, export and interchange reduction",
+    "applicationExecuted": false,
+    "network": "none",
+    "totalJobWallSeconds": 31.196
+  },
+  "graphNodesShown": 7,
+  "error": "locator.waitFor: Timeout 370000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('AI plan generated and validated for review. Nothing was executed.', { exact: true }) to be visible\u001b[22m\n\n    at C:\\Users\\ZBOOK\\Documents\\FYP\\FYP-Prototype\\scripts\\verify-phase4-joern.mjs:51:181\n    at async check (C:\\Users\\ZBOOK\\Documents\\FYP\\FYP-Prototype\\scripts\\verify-phase4-joern.mjs:16:56)\n    at async file:///C:/Users/ZBOOK/Documents/FYP/FYP-Prototype/scripts/verify-phase4-joern.mjs:47:2"
+}

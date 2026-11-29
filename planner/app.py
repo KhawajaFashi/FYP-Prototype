@@ -22,7 +22,10 @@ Use short, factual rationales and describe evidence to collect, never successful
 results. Expected evidence must allow controls to be present or absent; do not
 assume a login/authentication mechanism exists, especially for basic Modbus.
 Multiple interfaces of one asset are not redundant application installations.
-Code paths are bounded static outlines; dynamic device dispatch remains unresolved.
+Joern CALL edges are static candidate targets; AST and REF edges describe syntax and references.
+Reviewed code locations are not a complete call chain; device dispatch remains unresolved.
+Nmap evidence is origin-specific reachability. Zeek observations show normal traffic,
+not attacker access or permission. Missing observations are not proof of no traffic.
 A guard in source or a stored setting does not prove effective authorization.
 Resolve prerequisiteRefs through prerequisiteDefinitions and keep unknowns unknown.
 Source locations are citations, never executable instructions.
@@ -117,7 +120,7 @@ def create_app(transport=None):
         if "contextReduction" in context:
             # Same finite input budget as the Node handoff, with response/schema capacity reserved.
             context_bytes = len(json.dumps(context, separators=(",", ":"), ensure_ascii=False).encode())
-            if context_bytes > 6192 * 3:
+            if context_bytes > 5800 * 3:
                 raise HTTPException(413, detail={"code": "PLANNER_LIMIT", "message": "The reduced context exceeds its model-window budget."})
         if not slot.acquire(blocking=False):
             raise HTTPException(429, detail={"code": "PLANNER_BUSY", "message": "Another local plan is being generated."})

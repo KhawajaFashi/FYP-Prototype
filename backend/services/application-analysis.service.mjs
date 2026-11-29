@@ -1,3 +1,4 @@
+import {joernPlanningEvidence} from './planning-code-evidence.mjs';
 import {readFile,lstat} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {parse,tokenizer} from 'acorn';
@@ -84,7 +85,7 @@ export function safeSnippet(text,startLine,maxLines=5){
 }
 
 export function enrichKnowledge(report,analysis,retrieval){
- const value=structuredClone(report);value.schemaVersion=1;value.codeContext={schemaVersion:1,engine:analysis.graph.engine,resources:analysis.graph.resources,analysisRunId:analysis.runId,sourceId:analysis.source.id,sourceRevision:analysis.source.revision,source:analysis.source,configuration:analysis.configuration,runtime:analysis.runtime,inputFingerprint:analysis.inputFingerprint,discoveryRunId:analysis.discovery.runId,catalogHash:report.catalog.hash,available:analysis.status==='supported'&&!analysis.isStale,isStale:analysis.isStale,paths:analysis.paths,correlations:analysis.correlations,coverage:analysis.graph.coverage,snippets:retrieval?.items||[],retrievalHash:retrieval?.retrievalHash||null,limitations:analysis.limitations};
+ const value=structuredClone(report);value.schemaVersion=1;value.codeContext={schemaVersion:1,graphEvidence:joernPlanningEvidence(analysis),engine:analysis.graph.engine,resources:analysis.graph.resources,analysisRunId:analysis.runId,sourceId:analysis.source.id,sourceRevision:analysis.source.revision,source:analysis.source,configuration:analysis.configuration,runtime:analysis.runtime,inputFingerprint:analysis.inputFingerprint,discoveryRunId:analysis.discovery.runId,catalogHash:report.catalog.hash,available:analysis.status==='supported'&&!analysis.isStale,isStale:analysis.isStale,paths:analysis.paths,correlations:analysis.correlations,coverage:analysis.graph.coverage,snippets:retrieval?.items||[],retrievalHash:retrieval?.retrievalHash||null,limitations:analysis.limitations};
  for(const row of value.results){
   const pathIds=row.recordId==='ICS-MODIFY-PARAMETER'?['native_control','http_control']:row.recordId==='MODBUS-PROTOCOL-CONTEXT'?['industrial_read']:row.linkId?['industrial_read']:[];
   row.codeReferences=analysis.paths.filter(p=>pathIds.includes(p.id)).map(p=>({pathId:p.id,nodeIds:p.nodeIds,certainty:'reviewed_static_path_with_inferred_dispatch'}));

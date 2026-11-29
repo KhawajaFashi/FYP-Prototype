@@ -447,3 +447,17 @@ tbody tr:hover { background: #fcfdff; }
 .code-node-title{font-size:13px}.code-node-file{font-size:10px}
 @media(max-height:760px){.analysis-metrics{padding:13px 0;margin-bottom:15px}.analysis-metrics small{display:none}.analysis-preview-grid{margin-bottom:14px}.analysis-summary-note{display:none}.analysis-header{margin-bottom:15px}.analysis-tabs{margin-bottom:16px}.analysis-footnote{margin:11px 0!important}.analysis-preview{padding:14px}}
 .connection-evidence-table{overflow:auto;max-height:330px;border:1px solid #e3e9f1;border-radius:8px}.connection-evidence-table .analysis-table{border:0;min-width:440px}.connection-evidence-table .analysis-table td{overflow-wrap:anywhere}.evidence-content .list-pagination{margin-bottom:15px}
+
+/* Expanded graph uses the native dialog top layer and preserves the existing SVG. */
+.graph-workspace{display:flex;flex-direction:column;flex:1;min-height:0}
+.graph-view-actions{display:flex;justify-content:flex-end;margin-bottom:10px;flex-shrink:0}
+dialog.graph-large-dialog{position:fixed;inset:14px;box-sizing:border-box;width:calc(100vw - 28px);height:calc(100vh - 28px);max-width:none;max-height:none;padding:20px;margin:0;border:1px solid #dfe7f2;border-radius:14px;background:#fff;color:#304760;overflow:hidden;box-shadow:0 24px 90px #182b4940}
+dialog.graph-large-dialog[open]{display:flex;flex-direction:column}
+.graph-large-dialog::backdrop{background:#14243b80}
+.graph-large-dialog .graph-split{grid-template-columns:minmax(0,1fr) 290px;min-height:0;overflow:hidden}
+.graph-large-dialog .graph-workspace:not(.has-selection) .graph-split{grid-template-columns:minmax(0,1fr)}
+.graph-large-dialog .graph-workspace:not(.has-selection) .graph-inspector{display:none}
+.graph-large-dialog .graph-inspector{min-height:0;overflow:auto}
+.graph-large-dialog .code-graph{min-height:0}
+.graph-large-dialog .network-graph-panel .topology-canvas{height:100%;min-height:350px}
+@media(max-width:700px){dialog.graph-large-dialog{inset:6px;padding:12px;width:calc(100vw - 12px);height:calc(100vh - 12px)}.graph-large-dialog .graph-split{grid-template-columns:minmax(0,1fr);overflow:auto}.graph-large-dialog .graph-surface{min-height:55vh}.graph-large-dialog .graph-inspector{min-height:170px}}

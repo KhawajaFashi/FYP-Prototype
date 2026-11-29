@@ -67,6 +67,9 @@ function renderSecurity(state){
  return `<div class="pane-heading"><div><h3>Security context</h3><p>Applicability to this environment, not confirmed vulnerabilities.</p></div><label class="analysis-search"><span class="sr-only">Search security context</span><input type="search" data-search="security" value="${html(state.securityQuery)}" placeholder="Find a topic or advisory"></label></div><div class="filter-pills" role="group" aria-label="Security result filter">${[['relevant','Relevant'],['review','Needs review'],['excluded','Excluded']].map(([id,label])=>`<button aria-pressed="${state.securityFilter===id}" data-filter="${id}">${label}<span>${groups[id].length}</span></button>`).join('')}</div><div class="analysis-split"><div class="security-results"><div class="analysis-list-scroll">${page.map(r=>{const id=r.id||r.recordId+'|'+r.assetId+'|'+r.linkId;return `<button class="security-result ${id===state.resultId?'selected':''}" data-result="${html(id)}"><span><strong>${html(r.title)}</strong><small>${html(r.assetId)}${list(r.identifiers).length?' &middot; '+r.identifiers.map(html).join(', '):''}</small></span>${badge(labels[r.status]||r.status,r.status==='insufficient_information'?'attention':'neutral')}</button>`;}).join('')||'<div class="inspector-empty"><h3>No matching results</h3><p>Try another filter or search.</p></div>'}</div><div class="list-pagination"><span>${rows.length?state.securityPage*pageSize+1:0}&ndash;${Math.min((state.securityPage+1)*pageSize,rows.length)} of ${rows.length}</span><button class="text-button" data-page="previous" ${!state.securityPage?'disabled':''}>Previous</button><button class="text-button" data-page="next" ${state.securityPage>=pages-1?'disabled':''}>Next</button></div></div><aside class="analysis-inspector" aria-label="Security result details">${renderSecurityDetail(report,selected,state.detailTab,state.conditionIndex)}</aside></div>`;
 }
 function renderGraphView(state){
+ return `<section class="graph-workspace ${state.nodeId?'has-selection':''}"><div class="graph-view-actions"><button class="secondary-button" data-action="graph-large" aria-expanded="${!!state.graphLarge}">${state.graphLarge?'Exit large view':'Expand graph'} <span aria-hidden="true">${state.graphLarge?'&#8601;':'&#8599;'}</span></button></div>${renderGraphContent(state)}</section>`;
+}
+function renderGraphContent(state){
  const choices=`<div class="segmented-control" role="group" aria-label="Graph type"><button data-graph-mode="code" aria-pressed="${state.graphMode==='code'}">Application code</button><button data-graph-mode="network" aria-pressed="${state.graphMode==='network'}">Industrial network</button></div>`;
  if(state.graphMode==='network')return choices+(state.discovery?`<div class="network-graph-panel">${renderTopology(state.discovery)}<div class="graph-key"><span><i class="call"></i>Observed traffic</span><span>Probe confirmed</span><span>Dashed: configured only</span></div><p class="quiet">Network evidence from ${time(state.discovery.capturedAt)}. This is separate from the source-code graph.</p></div>`:empty('No topology yet','Run analysis to discover the industrial network.'));
  if(!state.analysis)return choices+empty(state.graphLoading?'Loading application graph':'No application graph yet',state.graphError||'Run analysis to create the source graph.',state.graphError?'<button class="secondary-button" data-action="load-graph">Try again</button>':'');
@@ -94,7 +97,7 @@ function renderEvidence(state){
 export function mountKnowledge({sandbox,container}){
  if(container.analysisController)return container.analysisController;
  const api=window.crucible.sandboxes;
- const state={view:'summary',report:null,discovery:null,analysis:null,error:null,busy:false,loading:true,phase:0,graphMode:'code',pathId:'industrial_read',nodeId:null,focusId:null,expanded:[],graphQuery:'',graphLoading:false,graphError:null,excerpt:null,excerptError:null,assetId:null,assetQuery:'',assetMore:false,securityFilter:'relevant',securityPage:0,securityQuery:'',resultId:null,detailTab:'details',conditionIndex:null,evidenceTab:'sources',connectionMode:'observed',connectionPage:0,exportOpen:false};
+ const state={view:'summary',report:null,discovery:null,analysis:null,error:null,busy:false,loading:true,phase:0,graphLarge:false,graphMode:'code',pathId:'industrial_read',nodeId:null,focusId:null,expanded:[],graphQuery:'',graphLoading:false,graphError:null,excerpt:null,excerptError:null,assetId:null,assetQuery:'',assetMore:false,securityFilter:'relevant',securityPage:0,securityQuery:'',resultId:null,detailTab:'details',conditionIndex:null,evidenceTab:'sources',connectionMode:'observed',connectionPage:0,exportOpen:false};
  let epoch=0,graphEpoch=0,destroyed=false;
  const alive=()=>!destroyed&&container.isConnected;
  const views=[['summary','Summary'],['assets','Assets'],['security','Security'],['graph','Graph'],['evidence','Evidence']];
@@ -108,6 +111,7 @@ export function mountKnowledge({sandbox,container}){
   const status=analysisStatus(state);
   container.innerHTML=`<header class="analysis-header"><div><span class="eyebrow">Environment intelligence</span><div class="analysis-title"><h2>Analysis</h2><span id="analysis-status">${badge(status.label,status.tone)}</span></div><p>Discover assets. Connect code. Review what matters.</p></div><div class="analysis-actions"><div class="export-control"><button class="secondary-button" data-action="export-menu" aria-expanded="${state.exportOpen}" ${state.busy||!state.report&&!state.discovery?'disabled':''}>Export <span aria-hidden="true">&#8964;</span></button>${state.exportOpen?`<div class="export-menu"><button data-action="export-context" ${!state.report?'disabled':''}>Security context JSON</button><button data-action="export-discovery" ${!state.discovery?'disabled':''}>Discovery JSON</button></div>`:''}</div><button class="primary-button" id="run-analysis" data-action="run" ${state.busy||sandbox.runtimeStatus&&!['running','unverified','degraded','discovering','analyzing_source','building_knowledge'].includes(sandbox.runtimeStatus)?'disabled':''}>${state.busy?'<span class="analysis-spinner" aria-hidden="true"></span> Analysing':state.report?'Refresh analysis':'Run analysis'}</button></div></header><div id="analysis-banner">${banner()}</div><div id="analysis-progress" role="status" aria-live="polite">${state.busy?`<ol class="analysis-steps">${['Discover assets','Analyse source','Build context'].map((label,i)=>`<li class="${state.phase===i+1?'active':state.phase>i+1?'done':''}"><span>${state.phase>i+1?'&#10003;':i+1}</span>${label}</li>`).join('')}</ol>`:''}</div><nav class="analysis-tabs" role="tablist" aria-label="Analysis views">${views.map(([id,label])=>`<button role="tab" aria-label="${label}" id="analysis-tab-${id}" aria-controls="analysis-content" aria-selected="${state.view===id}" tabindex="${state.view===id?0:-1}" data-view="${id}">${label}${id==='security'&&count(state.report,'insufficient_information')?`<span class="tab-count">${count(state.report,'insufficient_information')}</span>`:''}</button>`).join('')}</nav><section class="analysis-pane ${state.view}" id="analysis-content" role="tabpanel" aria-labelledby="analysis-tab-${state.view}">${renderPane()}</section><div class="analysis-live" role="status" aria-live="polite">${html(state.notice||'')}</div>`;
   installGraphInteraction(container);
+  if(state.graphLarge&&state.view==='graph')showLargeGraph();
   if(search){const input=container.querySelector(`[data-search="${search}"]`);if(input){input.focus({preventScroll:true});if(selection!==null)input.setSelectionRange(selection,selection);}}
   else if(focusedGraphSelect)container.querySelector('[data-graph-focus]')?.focus({preventScroll:true});
   else if(focusedTab){const selector=focusedTab.view?'[data-view="'+focusedTab.view+'"]':focusedTab.detail?'.inspector-tabs [data-detail-tab="'+focusedTab.detail+'"]':'[data-evidence-tab="'+focusedTab.evidence+'"]';container.querySelector(selector)?.focus({preventScroll:true});}
@@ -120,7 +124,20 @@ export function mountKnowledge({sandbox,container}){
   if(state.view==='graph')return renderGraphView(state);
   return renderEvidence(state);
  }
- function chooseView(view){if(!views.some(([id])=>id===view))return;state.view=view;state.exportOpen=false;render();container.querySelector('#analysis-tab-'+view)?.focus({preventScroll:true});if(view==='graph'&&state.graphMode==='code'&&!state.analysis)loadGraph();}
+ function showLargeGraph(){
+  if(container.querySelector('.graph-large-dialog'))return;
+  const workspace=container.querySelector('.graph-workspace');if(!workspace)return;
+  const dialog=document.createElement('dialog');dialog.className='graph-large-dialog';dialog.setAttribute('aria-label','Expanded graph');
+  dialog.append(workspace);container.append(dialog);
+  dialog.addEventListener('cancel',event=>{event.preventDefault();event.stopPropagation();closeLargeGraph();});
+  dialog.showModal();
+ }
+ function closeLargeGraph(){
+  const dialog=container.querySelector('.graph-large-dialog');state.graphLarge=false;
+  if(dialog){const workspace=dialog.querySelector('.graph-workspace');if(workspace)container.querySelector('.analysis-pane.graph')?.append(workspace);dialog.close();dialog.remove();}
+  const button=container.querySelector('[data-action="graph-large"]');if(button){button.innerHTML='Expand graph <span aria-hidden="true">&#8599;</span>';button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});}
+ }
+ function chooseView(view){if(!views.some(([id])=>id===view))return;if(view!=='graph')state.graphLarge=false;state.view=view;state.exportOpen=false;render();container.querySelector('#analysis-tab-'+view)?.focus({preventScroll:true});if(view==='graph'&&state.graphMode==='code'&&!state.analysis)loadGraph();}
  async function loadGraph(){
   if(state.graphLoading)return;const generation=++graphEpoch,operationEpoch=epoch;state.graphLoading=true;state.graphError=null;render();
   try{const value=await api.applicationAnalysis(sandbox.id);if(generation!==graphEpoch||operationEpoch!==epoch||!alive())return;state.analysis=value;}
@@ -139,12 +156,13 @@ export function mountKnowledge({sandbox,container}){
   finally{if(generation===epoch){state.busy=false;state.phase=0;render();}}
  }
  async function exportData(type){if(state.busy)return;state.exportOpen=false;state.notice='';render();try{const result=await (type==='context'?api.exportKnowledge(sandbox.id):api.exportDiscovery(sandbox.id));if(alive()){state.notice=result.cancelled?'Export cancelled.':'Export saved.';container.querySelector('.analysis-live').textContent=state.notice;}}catch(error){if(alive()){state.error=error.message;render();}}}
- function inspectNode(id){state.nodeId=id;state.excerpt=null;state.excerptError=null;container.querySelectorAll('[data-graph-node]').forEach(n=>{const selected=n.dataset.graphNode===id;n.classList.toggle('selected',selected);n.setAttribute('aria-pressed',String(selected));});updateInspector();}
+ function inspectNode(id){state.nodeId=id;container.querySelector('.graph-workspace')?.classList.add('has-selection');state.excerpt=null;state.excerptError=null;container.querySelectorAll('[data-graph-node]').forEach(n=>{const selected=n.dataset.graphNode===id;n.classList.toggle('selected',selected);n.setAttribute('aria-pressed',String(selected));});updateInspector();}
  function updateInspector(){const target=container.querySelector('.graph-inspector'),node=state.analysis?.graph.nodes.find(n=>n.id===state.nodeId);if(target)target.innerHTML=renderNodeInspector(node,{excerpt:state.excerpt,error:state.excerptError});}
  container.addEventListener('click',async event=>{
   const button=event.target.closest('button,[data-graph-node]');if(!button||button.disabled)return;const d=button.dataset;
   if(d.view){if(d.graphMode)state.graphMode=d.graphMode;chooseView(d.view);return;}
   if(d.copySource){try{await navigator.clipboard.writeText(d.copySource);state.notice='Source link copied.';}catch{state.notice='Could not copy the source link.';}const notice=container.querySelector('.analysis-live');if(notice)notice.textContent=state.notice;return;}
+  if(d.action==='graph-large'){if(state.graphLarge)closeLargeGraph();else{state.graphLarge=true;button.innerHTML='Exit large view <span aria-hidden="true">&#8601;</span>';button.setAttribute('aria-expanded','true');showLargeGraph();}return;}
   if(d.action==='run'){run();return;}
   if(d.action==='export-menu'){state.exportOpen=!state.exportOpen;render();if(state.exportOpen)container.querySelector('.export-menu button:not([disabled])')?.focus();return;}
   if(d.action==='export-context'){exportData('context');return;}

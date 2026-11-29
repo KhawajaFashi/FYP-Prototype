@@ -35,7 +35,8 @@
     "test:phase3:code": "node scripts/verify-joern.mjs",
     "test:phase3:catalog": "node scripts/verify-phase3.mjs",
     "joern:pull": "docker pull ghcr.io/joernio/joern@sha256:1d16959d367d06e43e804d9b55e436e0acaf6633123b813743b9b665b40d522c",
-    "test:phase3:joern": "node scripts/verify-joern.mjs"
+    "test:phase3:joern": "node scripts/verify-joern.mjs",
+    "test:phase4": "node scripts/verify-phase4-joern.mjs"
   },
   "keywords": [],
   "author": "",

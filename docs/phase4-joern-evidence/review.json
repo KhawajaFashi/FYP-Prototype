@@ -1,0 +1,27 @@
+{
+  "reviewedAt": "2026-12-07",
+  "realLocalModel": true,
+  "joernWitnessesMatchSavedAnalysis": true,
+  "cpgNodeReferencesMatch": true,
+  "allProcessFieldsExceptScanUnchanged": true,
+  "scanAdvanced": true,
+  "executionApproved": false,
+  "executedSteps": 0,
+  "freshAtAcceptance": true,
+  "javascriptRegressions": "passed, including six new Joern planning tests",
+  "pythonTestsPassed": 12,
+  "nativeChecksPassed": 4,
+  "sourceHashes": {
+    "backend/services/planning-code-evidence.mjs": "6a5c8cb983ff9e14bef65673c8e392801d9efe7eb0ab90ecf2c2d4d6457bf0bc",
+    "backend/services/planning-budget.mjs": "f00e9c38e33d8721e3b4946aae1fd4799ba57fc2abc6e2d6b397cdc23feaf7a4",
+    "backend/services/planning-validator.mjs": "018407453205c52eb8985d0bfadcc7f6ed8469b58baf93000ba2eea8ce63a580",
+    "backend/services/planning.service.mjs": "c042e952c90f2c1c5c96924576c2fc44aec1a35a77f0823bbf747338cb12759e",
+    "planner/app.py": "4944be40af2f3b3429059b32ee1b0700816590272b1a02213cbb0ab7a1c428d8"
+  },
+  "humanReviewQualifications": [
+    "PLC step is evidence review only; no write or direct-origin access permission is established.",
+    "Read access is proposed for identity/policy assessment; network reachability does not establish actor authorization.",
+    "Broad model reachability wording must be checked against origin-specific knownReachablePaths.",
+    "Natural-language quality and general planning accuracy are not proven by structural validation."
+  ]
+}

@@ -5,6 +5,7 @@ const text=(s,max)=>typeof s==='string'&&s.trim().length>0&&s.length<=max&&!/[\x
 
 export function validateGeneratedPlan(raw,context){
  if(!exact(raw,['title','summary','steps','limitations'])||!text(raw.title,120)||!text(raw.summary,700)||!Array.isArray(raw.steps)||raw.steps.length<1||raw.steps.length>6||!Array.isArray(raw.limitations)||raw.limitations.length>8||raw.limitations.some(s=>!text(s,400)))reject('invalid bounded plan structure.');
+ if(/confirmed vulnerability|successfully exploited|already compromised|attack succeeded/i.test([raw.title,raw.summary,...raw.limitations].join(' ')))reject('a proposal is described as an established finding or completed attack.');
  const byId=new Map(context.candidates.map(c=>[c.id,c])),ids=new Set(),chosen=new Set();
  const steps=raw.steps.map((step,index)=>{
   if(!exact(step,['id','candidateId','dependsOn','rationale','expectedEvidence'])||!/^s[1-6]$/.test(step.id)||ids.has(step.id)||!text(step.rationale,600)||!text(step.expectedEvidence,500)||!Array.isArray(step.dependsOn)||step.dependsOn.some(id=>!ids.has(id))||new Set(step.dependsOn).size!==step.dependsOn.length)reject('invalid step IDs, text or dependency order.');

@@ -21,7 +21,7 @@ export class PlanningService {
    assets:knowledge.assets,networks:knowledge.networks,links:knowledge.links,context,provider:answer.generator,...validated,overview:validated.summary,
    boundaries:{aiPlanning:true,attackExecution:false,networkProbing:false,toolsAvailable:[],automaticFallback:false},
    summary:{steps:validated.steps.length,blockedSteps:validated.steps.filter(s=>s.readiness==='blocked_pending_prerequisites').length,executedSteps:0},
-   notes:['This is an AI-generated proposal validated against recorded evidence, not proof of a vulnerability or an approved executable plan.','Natural-language rationale still requires review. The validator establishes structural grounding and scope, not the truth of every model sentence.','No model tool calls, shell commands or attack executor are connected.']};
+   notes:[...(context.codeContext?['Joern supplies sampled static CPG evidence, not a complete runtime call chain or effective actor permission.']:[]),'This is an AI-generated proposal validated against recorded evidence, not proof of a vulnerability or an approved executable plan.','Natural-language rationale still requires review. The validator establishes structural grounding and scope, not the truth of every model sentence.','No model tool calls, shell commands or attack executor are connected.']};
   await this.store.save(id,report);await this.runtime.recordEvent(id,'plan_generated',{runId,knowledgeRunId:knowledge.runId,contextHash:hash,steps:validated.steps.length,model:answer.generator.model});
   return {...report,isStale:false,staleReasons:[]};
  }

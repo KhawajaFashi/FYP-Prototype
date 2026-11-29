@@ -61,7 +61,7 @@ function setup(){
  const snapshot={schemaVersion:1,runId:randomUUID(),sandboxId:'sandbox',status:'complete',capturedAt:new Date().toISOString(),inventoryFingerprint:'inventory',assets:[app],links:[],observations:[],scope:{applicationService:app.id}};
  const current={files:source.identity.files.map(f=>({path:f.path,sha256:f.sha256})),settings:Buffer.from('module.exports={nodeRedEnabled:false};').toString('base64'),settingsHash:'settings',overrideHash:null,overrides:{},projectHash:'project',config:{type:'ModbusTCP',enabled:true,address:'modbus-conduit:502',port:502,tagIds:['level','receiptRequest']}};
  const calls=[];const runtime={operation:async(_id,_name,fn)=>fn(),verifyResources:async()=>{},recordEvent:async()=>{},docker:async args=>{calls.push(args);return {stdout:JSON.stringify(current)};}};
- const discovery={latest:async()=>snapshot};const service=new ApplicationAnalysisService(model,runtime,discovery);service.generateGraph=async()=>structuredClone(graph);let saved;
+ const discovery={latest:async()=>snapshot};const service=new ApplicationAnalysisService(model,runtime,discovery);service.generateGraph=async()=>({...structuredClone(graph),engine:{name:'Joern',sourceId:source.identity.id,version:'fixture'}});let saved;
  service.store={save:async(_id,r)=>{saved=r;},latest:async()=>saved};
  return {service,snapshot,current,calls,app};
 }

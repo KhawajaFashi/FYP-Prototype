@@ -274,14 +274,16 @@ unknowns for included records/candidates remain explicit. Critical uncertainty i
 not discarded to make a prompt fit; genuinely oversized scopes are rejected.
 
 Budget: configured 8,192-token model window, 1,000 output tokens, 700 for system
-and response-schema overhead, 300 safety tokens, and a 6,192-token input estimate.
+and response-schema overhead, 300 safety tokens, and a 5,800-token input-estimate cap. This adds measured headroom after the Joern
+handoff exceeded the actual-token reserve on 7 December; see the current
+[Phase 4 checklist](phase4-checklist.md) for the retained rejection and successful-run evidence.
 The estimate is UTF-8 JSON bytes divided by three, **not an exact Gemma tokenizer**.
 Actual bytes are measured; the planner records Ollama's actual prompt/output token
 counts and rejects a reported prompt that leaves insufficient response capacity.
 Budget reduction is deterministic and introduces no extra model service.
 
 The planner receives source identity, file hashes/locations, focused path steps,
-configuration qualifications, Nmap/Zeek examples, reviewed source metadata,
+configuration qualifications, Nmap/Zeek evidence and any retained examples, reviewed source metadata,
 applicability explanations, source conflicts and unknown prerequisites. Full
 source, secret values, raw packet payloads and arbitrary source instructions are
 not supplied. No model tools, target commands or executor are available.

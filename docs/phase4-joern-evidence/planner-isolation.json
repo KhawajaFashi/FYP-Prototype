@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-12-07T22:06:34.7116746+05:00",
+  "user": "1000:1000",
+  "readOnlyRoot": true,
+  "privileged": false,
+  "droppedCapabilities": [
+    "ALL"
+  ],
+  "mounts": [],
+  "networks": [
+    "fypprototype_default"
+  ],
+  "memoryLimit": 536870912,
+  "noExecutionApi": true
+}
