@@ -2,6 +2,27 @@
 
 Scope: local AI planning for the prepared FUXA petroleum terminal in the fixed FYP-1 sandbox. Attack execution is separate.
 
+## Workflow and broad-scope correction — 8 December 2026
+
+- [x] Reproduce the reported 22,158-byte six-asset input failure.
+- [x] Fit all six maintained assets for each default objective without increasing the model window or dropping relevant unknown conditions and exclusions.
+- [x] Retain software identity/version/provenance through lossless shared definitions; restore shared candidate origin before validation.
+- [x] Add Analysis -> **Plan security tests** and explicit **Refresh Analysis and plan** / **Use current Analysis** modes.
+- [x] Preserve selected scope, reject stale reuse and partial refresh, prevent duplicate clicks and stop later stages when the dialog closes during refresh.
+- [x] Collapse previous results and distinguish a failed new request from a saved old proposal.
+- [x] Add two broad-context tests and five orchestration tests; focused planning tests and the updated Python adapter pass; additional tests cover snapshot-only acceptance and mutation rejection.
+- [x] Time-only expiry during inference may retain an explicitly historical snapshot proposal after matching source/deployment/discovery/catalog revalidation; all real mutations or unavailable checks still reject it. New tests verify both branches.
+- [x] All three real native acceptance checks passed for the default six-asset attack-surface scope: full workflow, generated proposal and export/lifecycle preservation.
+- [x] All 15 native UI checks passed using labelled mock fixtures, including both workflow options, duplicate clicks, partial failure, stale reuse and synchronization back to Analysis.
+
+Latest real result: Gemma 4 12B generated three read-access proposals in 363.63 seconds, using 6,553 actual prompt tokens and 370 output tokens. The context was 17,341 bytes. All eight sandbox container identities/start times/restart counts were unchanged. Because the observations aged during inference, the plan is explicitly **snapshot_based**, never current evidence or execution approval.
+
+Manual review found one unsupported model rationale asserting that a known vulnerability exists. Saved security evidence does not establish that claim. The interface labels AI rationale as unverified and warns on this wording; the original model text remains in the immutable plan for audit. Scope/schema/workflow acceptance does not validate every natural-language assertion or general planning accuracy. See [review notes](planning-workflow-evidence/live/review.json).
+
+Long model requests now use a bounded native HTTP transport in both Node and Electron main, avoiding an additional fetch header deadline. Normal API requests retain their original transport. Deadline and delayed-response tests passed.
+
+The 7 December live result below remains valid historical evidence for three-target control-authorization planning. It did not verify the broad six-target selection shown in the user's screenshot. Current workflow evidence is saved separately in [planning-workflow-evidence/live](planning-workflow-evidence/live/workflow.json).
+
 ## Evidence handoff
 
 - [x] Consume fresh Phase 2 Nmap/Zeek facts and Phase 3 reviewed security knowledge.
@@ -21,7 +42,7 @@ Scope: local AI planning for the prepared FUXA petroleum terminal in the fixed F
 - [x] Retain authoritative prerequisites and references even when model prose omits them.
 - [x] Reject explicit completed-attack/finding claims in title, summary, limitations and steps. Natural-language accuracy still needs review.
 - [x] Bind response to request/context and record model digest, response hash, token counts and duration.
-- [x] Recheck context freshness after inference; reject changed or expired context before immutable storage.
+- [x] Recheck source, deployment and catalog after inference; reject changed or unverifiable evidence. Clock-only expiry can retain a permanently snapshot-qualified historical proposal.
 - [x] Explicit errors for unavailable models, malformed responses and budget failures; no fake AI fallback.
 
 ## Execution boundary
@@ -50,6 +71,12 @@ The model's broad wording about PLC reachability must be read against the author
 The first real attempt correctly rejected a 7,002-token input that left insufficient reserved output capacity. [Initial rejection evidence](phase4-joern-evidence/initial-budget-rejection/workflow.json) is retained. The revised reducer caps estimated input at 5,800 tokens / 17,400 UTF-8 bytes, reduces duplicated supporting examples and configuration-hash details, and retains required uncertainty. Actual provider tokens remain authoritative.
 
 A second attempt passed model-output validation but expired before final acceptance and was rejected without storing a current plan. [Freshness-rejection evidence](phase4-joern-evidence/freshness-rejection/workflow.json) is retained. The final workflow starts inference immediately after fresh Analysis, before lengthy screen inspection; the five-minute expiry policy was not relaxed. For a demonstration, refresh Analysis immediately before generating. If inference is too slow or context changes, refresh and retry; do not bypass the freshness rejection.
+
+## Runtime/error handling
+
+Local Gemma inference can exceed five minutes on this laptop. The adapter now has an eight-minute bound, Node waits 8.5 minutes and Electron waits nine minutes. Known model/provider errors have safe, actionable messages instead of a generic backend-failure message. These timeouts do not approve execution or make old network observations current.
+
+The full JavaScript regression run passed 188 backend/script and 44 frontend tests. The targeted timeout/error and workflow checks passed after the timeout correction. The Python adapter's 12 tests are also run against the installed service. Mock UI results are [labelled separately](planning-workflow-evidence/mock/mock-workflow.json); they are not real inference or new industrial-discovery evidence.
 
 ## Limits and next work
 

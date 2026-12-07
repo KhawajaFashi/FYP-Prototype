@@ -2,14 +2,21 @@
 
 Phase 4 produces a proposal for human review. It cannot execute an attack, change a pump, stop a service, or run a shell command.
 
-## Demonstration in Electron
+## Demonstration in Electron — workflow update, 8 December 2026
 
-1. Open the running FUXA petroleum terminal sandbox and select **Analysis**.
-2. Select **Run analysis** / **Refresh analysis**. This captures Nmap/Zeek facts, verifies the deployed source and builds security context in order.
-3. Open **Graph** to inspect the Joern source graph or industrial network. These remain different graphs: a code relationship is not a network connection.
-4. Select **AI planning**, then **AI attack planning**. Choose **Control authorization prerequisites**. Keep the origin as **uploaded-application** and select **uploaded-application**, **modbus-conduit**, and **plc** as targets.
-5. Leave optional parameter-change/failure proposals off for the first demonstration. Select **Generate AI plan** and allow several minutes for local inference.
-6. Review the proposed checks, prerequisites and evidence to collect. Export the JSON to show the exact context and model provenance. There is no Execute button or execution API.
+1. Open the running sandbox, select **Analysis**, then **Plan security tests**. The **AI planning** workspace entry remains available too.
+2. Choose **Refresh Analysis and plan** for a complete run, or **Use current Analysis — skip refresh** to reuse valid evidence without new scans or Joern analysis.
+3. Select an objective, assumed origin and permitted targets. All six maintained FUXA scenario assets fit the three default objectives with impact proposals off.
+4. Select **Generate AI plan**. Refresh mode performs discovery, source analysis, security matching and local AI generation in order, displaying the current stage. A failed stage stops later work. The original selected scope is checked against the refreshed assets and never silently expanded.
+5. Review the new proposal and export JSON. Earlier results are collapsed under **Previous saved plan**. An error explicitly says no new plan was saved.
+
+Reuse mode reads and validates saved Analysis, then requests planning; it does not refresh discovery, Joern or security knowledge. It cannot bypass stale, incomplete, changed-source or out-of-scope evidence. Analysis must be valid when planning starts. Source, deployment, discovery-run and catalog changes during inference still reject the result. If only the five-minute clock expires while the model is working, the unchanged source/deployment are rechecked and the result is explicitly labelled a snapshot-based proposal. It remains historical network evidence and must be refreshed before current decisions or future execution. No workflow executes attacks.
+
+The screenshot's 22,158-byte error was caused by the broad six-asset attack-surface selection exceeding the measured 17,400-byte input budget before inference. The earlier successful test had used three control-authorization targets. The revised reducer selects the HTTP-read region for attack-surface review, discloses omitted code regions, shares identical software records and candidate origin, and omits duplicated supporting link examples/display metadata. Versions, software provenance, scope, origin-specific reachability, unknown conditions, exclusions and the publisher conflict remain. These are explicit reductions, not a larger model window or a claim of exhaustive six-asset coverage.
+
+Full evidence remains in the saved Analysis and knowledge records. The model resolves software refs through softwareDefinitions and shared candidate origins through candidateDefaults; the validator restores authoritative origin references before checking scope. Larger or different scenarios can still be refused if required uncertainty does not fit.
+
+Run `npm run test:phase4 -- --sandbox <UUID>` for the integrated native workflow acceptance test. See [workflow evidence](planning-workflow-evidence/live/workflow.json).
 
 An origin is an assumed test position. It does not mean FUXA has been compromised.
 
@@ -17,7 +24,7 @@ An origin is an assumed test position. It does not mean FUXA has been compromise
 
 The backend selects a bounded region from saved evidence, not the entire source tree, packet capture or graph. It sends the objective and permitted scope; asset identities and versions; origin-specific direct reachability; sampled active Nmap and passive Zeek facts; reviewed security applicability, exclusions and unresolved conditions; configuration declarations; and selected Joern source locations with file hashes and CPG node IDs.
 
-Joern evidence includes its version, immutable image, runner hash, source identity, and a checksummed bounded set of actual CALL/AST/REF witnesses. One or more relationships and their endpoints are retrieved into the prompt. Omission counts are explicit. The graph-evidence SHA-256 binds the saved bounded parent evidence before prompt sampling; the complete reduced prompt has its own contextHash. The control-authorization objective focuses on the native FUXA pump-control region; the HTTP control region stays in Analysis and is disclosed as omitted from this objective's prompt. Other objectives select different regions.
+Joern evidence includes its version, immutable image, runner hash, source identity, and a checksummed bounded set of actual CALL/AST/REF witnesses. One or more relationships and their endpoints are retrieved into the prompt. Omission counts are explicit. The graph-evidence SHA-256 binds the saved bounded parent evidence before prompt sampling; the complete reduced prompt has its own contextHash. The control-authorization objective focuses on the native FUXA pump-control region; other control regions stay in Analysis and is disclosed as omitted from this objective's prompt. Other objectives select different regions.
 
 The ordered reviewed locations are not asserted to form a complete call chain. CALL is a static candidate target; AST is syntax ancestry; REF is a reference such as a registered callback. None proves effective permission, execution, a vulnerability, or an attacker pivot. Configuration and runtime correlations retain their qualifications. The model gets sanitized bounded snippets when the reserved input budget permits them.
 
@@ -27,7 +34,7 @@ The default prepared FUXA example can read holding registers and its pump-contro
 
 Electron collects scope. Node verifies current Analysis evidence, builds allowed assessment candidates and reduces the context. An isolated Python/FastAPI adapter requests structured JSON from local Ollama. The model selects and orders candidate IDs and writes short rationales and expected evidence. Node validates the response, adds authoritative references and prerequisites, and stores an immutable proposal.
 
-The validator rejects unknown/duplicate candidates, extra command/payload fields, foreign assets, unsupported direct paths, unauthorized impact proposals, invalid dependencies, request/provenance mismatches and explicit completed-attack claims. Source/catalog/discovery changes or expiration during inference reject the response before storage. Missing models, invalid JSON and insufficient context capacity produce errors with no fake fallback.
+The validator rejects unknown/duplicate candidates, extra command/payload fields, foreign assets, unsupported direct paths, unauthorized impact proposals, invalid dependencies, request/provenance mismatches and explicit completed-attack claims. Source/catalog/discovery changes during inference reject the response before storage. Clock-only expiry can retain a clearly labelled snapshot-based proposal after source and deployment revalidation; it does not become current network evidence. Missing models, invalid JSON and insufficient context capacity produce errors with no fake fallback.
 
 State-changing and disruption proposals require explicit opt-in and remain **blocked pending prerequisites**. Every saved step is **not_executed**, with **executionApproved: false**. The planner container has no Docker socket, mounts, target tools or execution route. Node's existing fixed runtime reader may inspect source freshness; it does not import the app or run attacks.
 
@@ -40,3 +47,5 @@ A successful real FUXA run establishes this maintained scenario's integration, r
 Phase 5/execution, action adapters, runtime approval and execution-result evidence remain separate. Comparative planner-quality studies and additional application profiles require further evaluation.
 
 Current evidence and exact verification results are linked from [the Phase 4 checklist](phase4-checklist.md).
+
+The local model has an eight-minute inference limit; the Node and Electron request deadlines allow additional response/validation time. A model timeout is reported explicitly, and an earlier saved proposal is never presented as the failed request's new result.

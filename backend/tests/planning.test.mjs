@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import os from 'node:os';
-import {mkdtemp,rm} from 'node:fs/promises';
+import {mkdtemp,rm,readFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {once} from 'node:events';
 import {buildPlanningContext,validatePlanningRequest} from '../services/planning-context.mjs';
 import {validateGeneratedPlan} from '../services/planning-validator.mjs';
 import {PlanningClient} from '../services/planning-client.mjs';
-import {PlanningService} from '../services/planning.service.mjs';
+import {PlanningService,onlyEvidenceAgeChanged} from '../services/planning.service.mjs';
 import {PlanningModel} from '../models/planning.model.mjs';
 import {SandboxModel} from '../models/sandbox.model.mjs';
 import {SandboxRuntimeService} from '../services/sandbox-runtime.service.mjs';
@@ -125,4 +125,16 @@ test('HTTP planning exposes generation and history but no execution route',async
  let r=await fetch(base+'/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request())});assert.equal(r.status,200);assert.equal((await r.json()).aiGenerated,true);
  r=await fetch(base+'/plans/execute',{method:'POST'});assert.equal(r.status,404);r=await fetch(base+'/plans/history');assert.equal((await r.json()).runs.length,1);
  r=await fetch(base+'/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...request(),commands:['bad']})});assert.equal(r.status,400);
+});
+
+
+test('clock expiry alone during inference retains an explicitly snapshot-based unexecuted proposal',async t=>{
+ const {service,k}=await setup(t);Object.assign(k,JSON.parse(await readFile(new URL('../../docs/phase4-joern-evidence/knowledge.json',import.meta.url))));
+ service.client.generate=async input=>{Object.assign(k,{isStale:true,discoveryStaleReason:'snapshot_older_than_five_minutes',staleReasons:['snapshot_older_than_five_minutes','application_analysis_changed'],analysisValidation:{runId:k.codeContext.analysisRunId,inputFingerprint:k.codeContext.inputFingerprint,staleReasons:['discovery_stale']}});return {requestId:input.requestId,contextHash:input.contextHash,attackExecution:false,generator,proposal:raw(input.context)};};
+ const p=await service.generate(id,{objective:'attack_surface',originAssetId:'uploaded-application',targetAssetIds:k.assets.filter(a=>!a.management&&a.state==='running').map(a=>a.id)});assert.equal(p.evidenceQualification.mode,'snapshot_based');assert.equal(p.isStale,true);assert.equal(p.validation.executionApproved,false);assert.ok(p.steps.every(s=>s.executionStatus==='not_executed'));assert.equal((await service.history(id)).length,1);k.isStale=false;assert.equal((await service.latest(id)).isStale,true);
+});
+test('snapshot qualification cannot mask changed or unverifiable deployment/source/catalog evidence',()=>{
+ const initial={runId:'k',catalog:{hash:'catalog'},discovery:{runId:'d'},codeContext:{analysisRunId:'a',inputFingerprint:'fingerprint'}};
+ const current={...structuredClone(initial),discoveryStaleReason:'snapshot_older_than_five_minutes',staleReasons:['snapshot_older_than_five_minutes','application_analysis_changed'],analysisValidation:{runId:'a',inputFingerprint:'fingerprint',staleReasons:['discovery_stale']}};assert.equal(onlyEvidenceAgeChanged(initial,current),true);
+ for(const mutate of [c=>c.runId='new',c=>c.catalog.hash='new',c=>c.discovery.runId='new',c=>c.analysisValidation.runId='new',c=>c.analysisValidation.inputFingerprint='new',c=>c.analysisValidation.staleReasons.push('source_configuration_or_runtime_changed'),c=>c.staleReasons.push('analysis_inputs_unavailable'),c=>c.discoveryStaleReason='runtime_changed',c=>delete c.analysisValidation]){const c=structuredClone(current);mutate(c);assert.equal(onlyEvidenceAgeChanged(initial,c),false);}
 });

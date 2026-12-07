@@ -449,13 +449,13 @@ function renderSandboxModal(dialog, sandbox) {
     ${fileDetails(sandbox.files || [])}<div id="runtime-error-msg" role="status"></div><div class="modal-actions"><button class="danger-button" id="remove-sandbox" ${busy || sandbox.status === 'invalid' ? 'disabled' : ''}>Remove sandbox</button><button class="secondary-button" data-close>Close</button></div><div id="delete-confirmation"></div>`;
   if(previousAnalysis)dialog.querySelector('#analysis-workspace').replaceWith(previousAnalysis);
   organizeSandboxWorkspace(dialog,focusedTab,tab=>{
-    if(tab==='analysis'){const host=dialog.querySelector('#analysis-workspace');if(!host.analysisController)mountKnowledge({sandbox,container:host});}
+    if(tab==='analysis'){const host=dialog.querySelector('#analysis-workspace');if(!host.analysisController)mountKnowledge({sandbox,container:host,onPlan:()=>openPlanning({sandbox,showModal,onAnalysisUpdated:result=>host.analysisController?.acceptResults(result)})});}
   });
   if(analysisFocus?.isConnected)analysisFocus.focus({preventScroll:true});
   for(const details of dialog.querySelectorAll('details'))if(expanded.has(details.querySelector('summary')?.textContent.trim()))details.open=true;
   dialog.querySelector('#runtime-logs').textContent=previousLogs;
   dialog.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
-  dialog.querySelector('#view-planning').addEventListener('click',()=>openPlanning({sandbox,showModal}));
+  dialog.querySelector('#view-planning').addEventListener('click',()=>openPlanning({sandbox,showModal,onAnalysisUpdated:result=>dialog.querySelector('#analysis-workspace')?.analysisController?.acceptResults(result)}));
   dialog.querySelector('#verify-infrastructure')?.addEventListener('click', async event => {
     dialog.dataset.requestBusy='true';
     event.target.disabled=true;event.target.textContent='Checking connection…';

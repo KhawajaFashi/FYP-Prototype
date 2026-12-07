@@ -36,14 +36,14 @@ export function budgetPlanningContext(context,knowledge){
  if(knowledge.codeContext){
   const c=knowledge.codeContext;
   if(!c.available||c.isStale||c.catalogHash!==knowledge.catalog.hash||c.discoveryRunId!==knowledge.discovery.runId)throw new PackageError('Analyze matching FUXA source and rebuild current security context before code-aware planning.',409,'PLANNING_CODE_UNAVAILABLE');
-  const ids=context.request.objective==='communication_resilience'?['industrial_read']:context.request.objective==='control_authorization'?['native_control']:['http_read','http_control','native_control'];
+  const ids=context.request.objective==='communication_resilience'?['industrial_read']:context.request.objective==='control_authorization'?['native_control']:['http_read'];
   const paths=c.paths.filter(p=>ids.includes(p.id));const refs=new Set(paths.flatMap(p=>p.nodeIds));
   out.codeContext={schemaVersion:2,engine:c.engine,graphEvidence:selectJoernEvidence(c,refs),analysisRunId:c.analysisRunId,sourceId:c.sourceId,sourceVersion:c.source.version,sourceOrigin:c.source.origin,sourceManifestHash:c.source.manifestHash,runtimeVerification:c.runtime.fileVerification,inputFingerprint:c.inputFingerprint,catalogHash:c.catalogHash,discoveryRunId:c.discoveryRunId,
    pathInterpretation:paths[0]?.relationships,unresolved:[...new Set(paths.flatMap(p=>p.unresolved))],
    paths:paths.map(p=>({id:p.id,status:p.status,steps:p.steps?.map((s,i)=>({id:s.nodeId,label:s.label,certainty:s.certainty,fileRef:'f'+[...new Set(paths.flatMap(p=>p.provenance.map(r=>r.file)))].indexOf(p.provenance[i].file),line:p.provenance[i].startLine,cpgNodeId:p.provenance[i].cpgNodeId}))})),
    files:[...new Map(paths.flatMap(p=>p.provenance.map(r=>[r.file,{path:r.file,sha256:r.fileHash}]))).values()].map((f,i)=>({id:'f'+i,...f})),
    configuration:{packageHash:c.configuration.packageConfigurationHash,settingsHash:c.configuration.settingsHash,overrideHash:c.configuration.overrideHash,projectHash:c.configuration.projectHash,projectDatabaseHash:c.configuration.projectDatabase?.databaseHash,facts:c.configuration.settingsFacts,tank:c.configuration.tank?{type:c.configuration.tank.type,enabled:c.configuration.tank.enabled,address:c.configuration.tank.address,port:c.configuration.tank.port,bindings:c.configuration.tank.bindings}:null,qualification:c.configuration.qualification},
-   correlations:c.correlations.filter(l=>focus.has(l.source)&&focus.has(l.target)).map(l=>({linkId:l.linkId,sourcePathIds:l.sourcePathIds,qualification:l.qualification})),
+   correlations:c.correlations.filter(l=>focus.has(l.source)&&focus.has(l.target)&&l.sourcePathIds.some(id=>ids.includes(id))).map(l=>({linkId:l.linkId,sourcePathIds:l.sourcePathIds,qualification:l.qualification})),
    snippets:c.snippets.filter(s=>refs.has(s.nodeId)).map(s=>({nodeId:s.nodeId,certainty:s.certainty,file:s.reference.file,line:s.reference.startLine,snippet:s.snippet.slice(0,250)})).slice(0,4),retrievalHash:c.retrievalHash,limitations:['Server JavaScript only; client, dependencies and full alias/taint flow excluded. No vulnerability finding or actor permission inferred. Source is an image-file snapshot, not an established Git commit.']};
  }
  // Exclusion IDs are retained. Repeated exclusion prose is represented once.
@@ -52,7 +52,7 @@ export function budgetPlanningContext(context,knowledge){
  out.contextReduction=reduction;
  reduction.unknownQualification='Included unknowns retained; omitted records remain in saved knowledge.';
  if(out.codeContext){out.securityContext.forEach(r=>r.conditions.forEach(c=>{delete c.evidence;}));reduction.omitted.conditionEvidenceExamples=true;}
- const within=()=>measure(out).estimatedTokens<=CONTEXT_LIMITS.inputEstimateLimit;
+ const within=()=>measure(out).bytes+(reduction.measurement?0:96)<=CONTEXT_LIMITS.inputEstimateLimit*CONTEXT_LIMITS.bytesPerEstimatedToken;
  if(!within()&&out.codeContext?.graphEvidence.edges.length>1){const g=out.codeContext.graphEvidence;g.omittedEdges+=g.edges.length-1;g.edges=g.edges.slice(0,1);const refs=new Set(g.edges.flatMap(e=>[e.source,e.target]));g.nodes=g.nodes.filter(n=>refs.has(n.id));}
  if(!within()&&out.codeContext){reduction.omitted.snippets=out.codeContext.snippets.slice(1).map(s=>s.nodeId);out.codeContext.snippets=out.codeContext.snippets.slice(0,1);}
  if(!within()&&out.discoveryEvidence){const d=out.discoveryEvidence;d.sampleOmissions.active+=Math.max(0,d.active.length-1);d.sampleOmissions.passive+=Math.max(0,d.passive.length-1);d.active=d.active.slice(0,1);d.passive=d.passive.slice(0,1);}
@@ -75,6 +75,24 @@ export function budgetPlanningContext(context,knowledge){
  }
  if(!within()&&out.codeContext){const c=out.codeContext.configuration;for(const key of ['packageHash','settingsHash','overrideHash','projectHash','projectDatabaseHash'])delete c[key];c.snapshotIdentity='Bound by inputFingerprint and saved knowledgeRunId';reduction.omitted.configurationHashDetails=true;reduction.omitted.snippets=out.codeContext.snippets.map(s=>s.nodeId);out.codeContext.snippets=[];}
  if(!within()&&out.discoveryEvidence){const d=out.discoveryEvidence;d.sampleOmissions.active+=d.active.length;d.sampleOmissions.passive+=d.passive.length;d.active=[];d.passive=[];reduction.omitted.discoveryExamples=true;}
+ // Remaining reductions remove duplicate examples/labels, never unknown conditions or reachability rules.
+ if(!within()){
+  reduction.omitted.linkEvidenceExamples=out.links.filter(l=>l.evidence?.length).map(l=>l.id);out.links.forEach(l=>delete l.evidence);
+  out.candidateDefaults={originAssetId:context.request.originAssetId};for(const c of out.candidates){if(c.originAssetId===out.candidateDefaults.originAssetId)delete c.originAssetId;for(const key of ['endpointId','linkId'])if(c[key]===null)delete c[key];}
+  reduction.sharedCandidateOrigin=true;
+ }
+ if(!within()&&out.codeContext&&context.request.objective==='attack_surface'){delete out.codeContext.configuration.tank;reduction.omitted.industrialTagConfiguration=true;}
+ if(!within()){out.sources=out.sources.map(({id,url,sha256})=>({id,url,sha256}));reduction.omitted.sourceDisplayMetadata=true;}
+ if(!within()){
+  const definitions={},ids=new Map();for(const a of out.assets)a.software=a.software.map(sw=>{const key=JSON.stringify(sw);if(!ids.has(key)){const id='sw'+(ids.size+1);ids.set(key,id);definitions[id]=sw;}return {ref:ids.get(key)};});out.softwareDefinitions=definitions;reduction.sharedSoftware=true;
+  // Numeric accounting policy stays in code; the model needs the measurement and disclosed omissions.
+  delete reduction.limits;delete reduction.estimateMethod;delete reduction.original;delete reduction.retrieval;
+ }
+ if(!within()){
+  out.knownReachablePaths.forEach(p=>p.evidence='Successful Phase 2 probe; actor authorization unknown');
+  out.exclusionRule='Excluded records are outside applicability, not overall safety; never use them as attack premises.';
+  for(const [key,value] of Object.entries(reduction.omitted))if(Array.isArray(value)&&!value.length)delete reduction.omitted[key];
+ }
  reduction.measurement=measure(out);
  // Fixed-width accounting stabilizes bytes after adding the measurement itself.
  for(let i=0;i<3;i++)reduction.measurement=measure(out);

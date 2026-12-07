@@ -40,13 +40,13 @@ export class KnowledgeService {
   if(this.analysis&&!report.codeContext)staleReasons.push('code_analysis_required');
   const sourceReviewOverdue=Date.now()-Date.parse(catalog.reviewedAt)>catalog.reviewAfterDays*86400000;
   if(sourceReviewOverdue)staleReasons.push('catalog_review_overdue');
-  return {...report,isStale:staleReasons.length>0,staleReasons,sourceReviewOverdue};
+  return {...report,isStale:staleReasons.length>0,staleReasons,sourceReviewOverdue,discoveryStaleReason:snapshot?.staleReason||null};
  }
  async latest(id){
   const report=await this.store.latest(id),catalog=await this.loadCatalog();
   let snapshot=null;try{snapshot=await this.discovery.latest(id);}catch{}
   const qualified=this.qualify(report,snapshot,catalog);
-  if(this.analysis&&report.codeContext){try{const analysis=await this.analysis.latest(id);if(analysis.isStale||analysis.runId!==report.codeContext.analysisRunId)qualified.staleReasons.push('application_analysis_changed');}catch{qualified.staleReasons.push('application_analysis_unavailable');}qualified.isStale=qualified.staleReasons.length>0;}
+  if(this.analysis&&report.codeContext){try{const analysis=await this.analysis.latest(id);qualified.analysisValidation={runId:analysis.runId,inputFingerprint:analysis.inputFingerprint,staleReasons:analysis.staleReasons||[]};if(analysis.isStale||analysis.runId!==report.codeContext.analysisRunId)qualified.staleReasons.push('application_analysis_changed');}catch{qualified.staleReasons.push('application_analysis_unavailable');}qualified.isStale=qualified.staleReasons.length>0;}
   return qualified;
  }
  history(id){return this.store.history(id);}

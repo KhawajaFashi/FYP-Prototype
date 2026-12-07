@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-07T19:05:19.283Z",
+  "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+  "realLocalModel": true,
+  "workflow": "refresh",
+  "attackExecution": false,
+  "checks": [
+    {
+      "name": "Analysis shortcut opens a full workflow and keeps the previous plan collapsed",
+      "passed": true
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'No new plan was saved. The source context changed or became stale during generation. Refresh it before planning again.'\n- 'AI plan generated and validated for review. Nothing was executed.'\n\n    at file:///C:/Users/ZBOOK/Documents/FYP/FYP-Prototype/scripts/verify-planning-workflow.mjs:15:280\n    at async check (file:///C:/Users/ZBOOK/Documents/FYP/FYP-Prototype/scripts/verify-planning-workflow.mjs:6:185)\n    at async file:///C:/Users/ZBOOK/Documents/FYP/FYP-Prototype/scripts/verify-planning-workflow.mjs:14:2",
+  "uiStatus": "No new plan was saved. The source context changed or became stale during generation. Refresh it before planning again."
+}

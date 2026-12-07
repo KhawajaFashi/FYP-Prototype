@@ -461,3 +461,5 @@ dialog.graph-large-dialog[open]{display:flex;flex-direction:column}
 .graph-large-dialog .code-graph{min-height:0}
 .graph-large-dialog .network-graph-panel .topology-canvas{height:100%;min-height:350px}
 @media(max-width:700px){dialog.graph-large-dialog{inset:6px;padding:12px;width:calc(100vw - 12px);height:calc(100vh - 12px)}.graph-large-dialog .graph-split{grid-template-columns:minmax(0,1fr);overflow:auto}.graph-large-dialog .graph-surface{min-height:55vh}.graph-large-dialog .graph-inspector{min-height:170px}}
+
+.planning-workflow{margin:18px 0}.planning-workflow>select{width:100%}.previous-plan{border:1px solid #e1e7f0;border-radius:9px;padding:14px;margin-top:18px}.previous-plan>summary{cursor:pointer;color:#6f829b}.plan-provenance{margin:14px 0}.planning-dialog #planning-progress{font-size:12px;line-height:1.6}.planning-dialog #planning-progress.error-message{padding:12px;border-radius:8px;background:#fff2ed;color:#a34f3b}

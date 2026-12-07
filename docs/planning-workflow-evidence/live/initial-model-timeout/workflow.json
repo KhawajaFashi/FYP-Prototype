@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-07T19:14:17.330Z",
+  "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+  "realLocalModel": true,
+  "workflow": "refresh",
+  "attackExecution": false,
+  "checks": [
+    {
+      "name": "Analysis shortcut opens a full workflow and keeps the previous plan collapsed",
+      "passed": true
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^AI (plan generated|snapshot proposal saved)/. Input:\n\n'No new plan was saved. The backend could not complete this operation.'\n\n    at file:///C:/Users/ZBOOK/Documents/FYP/FYP-Prototype/scripts/verify-planning-workflow.mjs:15:318\n    at async check (file:///C:/Users/ZBOOK/Documents/FYP/FYP-Prototype/scripts/verify-planning-workflow.mjs:6:185)\n    at async file:///C:/Users/ZBOOK/Documents/FYP/FYP-Prototype/scripts/verify-planning-workflow.mjs:14:2",
+  "uiStatus": "No new plan was saved. The backend could not complete this operation."
+}

@@ -1,3 +1,4 @@
+import {requestWithDeadline} from '../../../shared/http-request.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
 
 export class BackendError extends Error {
@@ -16,9 +17,9 @@ export class BackendClient {
   }
 
   async request(route, options = {}) {
-    const {timeout = this.timeout, ...fetchOptions} = options;
+    const {timeout = this.timeout, useNativeTransport = false, ...fetchOptions} = options;
     let response;
-    try { response = await this.fetch(this.url + route, {...fetchOptions, signal: AbortSignal.timeout(timeout)}); }
+    try { response = await (useNativeTransport && this.fetch === fetch ? requestWithDeadline : this.fetch)(this.url + route, {...fetchOptions, signal: AbortSignal.timeout(timeout)}); }
     catch (error) {
       if (error.name === 'TimeoutError' || error.name === 'AbortError') throw new BackendError('The backend request timed out. Refresh the sandbox list before retrying.', 'BACKEND_TIMEOUT');
       throw new BackendError('The backend is unavailable. Start the backend service and try again.', 'BACKEND_UNAVAILABLE');
@@ -85,7 +86,7 @@ export class BackendClient {
   discover(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/discovery',{method:'POST',timeout:240000});}
   discovery(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/discovery/latest');}
   plannerStatus() {return this.request('/api/planner/status');}
-  generatePlan(id,request) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/plans',{method:'POST',timeout:360000,headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});}
+  generatePlan(id,request) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/plans',{method:'POST',useNativeTransport:true,timeout:540000,headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});}
   plan(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/plans/latest');}
   analyzeApplication(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/analysis',{method:'POST',timeout:270000});}
   applicationAnalysis(id) {return this.request('/api/sandboxes/'+encodeURIComponent(id)+'/analysis/latest',{timeout:30000});}

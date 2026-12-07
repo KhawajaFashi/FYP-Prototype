@@ -1,0 +1,20 @@
+{
+  "reviewedAt": "2026-12-08",
+  "workflowPassed": true,
+  "realLocalModel": true,
+  "selectedTargets": 6,
+  "proposedSteps": 3,
+  "evidenceQualification": {
+    "mode": "snapshot_based",
+    "observationsAsOf": "2026-12-07T19:34:56.449Z",
+    "recheckedAt": "2026-12-07T19:41:22.229Z",
+    "sourceAndDeploymentUnchanged": true
+  },
+  "executionApproved": false,
+  "modelRationaleReview": [
+    "One rationale asserts a known vulnerability exists. This is unsupported by the saved security context and is not a confirmed finding.",
+    "Scope/schema validation does not establish the truth of every model sentence.",
+    "HTTP response proposals repeat reachability unless a defined identity/access-policy assessment is specified; reviewers should refine the test objective."
+  ],
+  "lifecyclePreserved": true
+}
