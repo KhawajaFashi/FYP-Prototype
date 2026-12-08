@@ -23,6 +23,16 @@ Long model requests now use a bounded native HTTP transport in both Node and Ele
 
 The 7 December live result below remains valid historical evidence for three-target control-authorization planning. It did not verify the broad six-target selection shown in the user's screenshot. Current workflow evidence is saved separately in [planning-workflow-evidence/live](planning-workflow-evidence/live/workflow.json).
 
+## Inline planning workspace — 8 December 2026
+
+- [x] Analysis shortcut and sidebar navigate to the same inline AI planning workspace, without a second dialog.
+- [x] Compact Setup, Plan and Evidence views; advanced controls and technical provenance shown on request.
+- [x] One selected-step inspector for overview, prerequisites and references.
+- [x] Drafts and in-flight work preserved through sidebar navigation and background status refreshes.
+- [x] 44 frontend regressions, 17 labelled mock native UI checks and three live saved-plan inspection/export checks passed.
+
+[Workspace guide](planning-workspace.md) · [Mock interaction evidence](planning-inline-evidence/mock-workflow.json) · [Live read-only evidence](planning-inline-evidence/live/workflow.json). No new inference, discovery or deployment was needed for this UI-only acceptance.
+
 ## Evidence handoff
 
 - [x] Consume fresh Phase 2 Nmap/Zeek facts and Phase 3 reviewed security knowledge.

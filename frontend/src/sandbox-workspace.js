@@ -22,9 +22,7 @@ export function organizeSandboxWorkspace(dialog, focusedTab=null,onSelect=()=>{}
   for(const controls of [...dialog.children].filter(n=>n.classList.contains('runtime-controls')))panels.get('overview').append(controls);
   move('[aria-label="Infrastructure connection"]','overview');
   move('.container-list','services');
-  for(const [selector,id] of [['#view-planning','planning']]){
-    const section=dialog.querySelector(selector)?.closest('section');if(section)panels.get(id).append(section);
-  }
+  move('#planning-workspace','planning');
   move('#analysis-workspace','analysis');
   for(const details of [...dialog.children].filter(n=>n.tagName==='DETAILS'))panels.get('maintenance').append(details);
   move('#remove-sandbox','maintenance');move('#delete-confirmation','maintenance');

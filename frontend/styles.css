@@ -463,3 +463,32 @@ dialog.graph-large-dialog[open]{display:flex;flex-direction:column}
 @media(max-width:700px){dialog.graph-large-dialog{inset:6px;padding:12px;width:calc(100vw - 12px);height:calc(100vh - 12px)}.graph-large-dialog .graph-split{grid-template-columns:minmax(0,1fr);overflow:auto}.graph-large-dialog .graph-surface{min-height:55vh}.graph-large-dialog .graph-inspector{min-height:170px}}
 
 .planning-workflow{margin:18px 0}.planning-workflow>select{width:100%}.previous-plan{border:1px solid #e1e7f0;border-radius:9px;padding:14px;margin-top:18px}.previous-plan>summary{cursor:pointer;color:#6f829b}.plan-provenance{margin:14px 0}.planning-dialog #planning-progress{font-size:12px;line-height:1.6}.planning-dialog #planning-progress.error-message{padding:12px;border-radius:8px;background:#fff2ed;color:#a34f3b}
+/* Inline planning workspace */
+.sandbox-workspace[data-workspace-tab=planning] .workspace-content{overflow:hidden;padding:24px 28px 12px}
+#workspace-panel-planning:not([hidden]),#planning-workspace{display:flex;flex-direction:column;flex:1;min-height:0;height:100%;min-width:0}
+.planning-shell{--a-muted:#8795a9;--a-border:#e3e9f2}
+.planning-shell .analysis-header{margin-bottom:14px}
+.planning-live{font-size:11px;line-height:1.5;color:#76889f;flex:none;margin:0 0 10px}.planning-live:empty{display:none}
+.planning-pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.planning-pane.setup{overflow:hidden}
+.planning-setup{display:grid;grid-template-columns:minmax(230px,.9fr) minmax(280px,1.1fr);gap:28px;overflow:auto;min-height:0;flex:1;padding:3px 2px 12px}
+.planning-config h3,.planning-scope h3,.planning-evidence h3{font-size:14px;font-weight:650;color:#405771;margin-bottom:6px}
+.planning-config>.field{margin-top:20px}.planning-config .field select{width:100%;min-height:39px;font-size:11px}
+.planning-config .field>label{font-size:11px;margin-bottom:7px}.planning-config .quiet{margin-top:7px}
+.planning-scope>.pane-heading{margin-bottom:12px}.planning-scope>.pane-heading p{font-size:10px;color:#8795a9;margin-top:6px}
+.planning-target-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}
+.planning-target{display:flex;gap:9px;align-items:center;border:1px solid #e1e8f2;border-radius:9px;padding:13px 10px;min-width:0;cursor:pointer;background:#fff}
+.planning-target:has(input:checked){border-color:#becff1;background:#f5f8ff}.planning-target input{accent-color:#416bd0;flex:none}
+.planning-target strong{display:block;font-size:11px;font-weight:550;line-height:1.4;color:#425a78}.planning-target small{display:block;font-size:9px;color:#90a0b5;margin-top:4px}
+.planning-advanced{margin-top:21px;border-top:1px solid #e6ebf3;padding-top:14px}.planning-advanced summary{font-size:11px;color:#6c83a0;cursor:pointer}.planning-advanced .field{margin:16px 0}.planning-advanced .checkbox-label{font-size:10px;margin:12px 0}
+.planning-setup-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex:none;padding:14px 0 3px;border-top:1px solid #e4eaf3}
+.planning-plan-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex:none;margin-bottom:13px}.planning-plan-heading h3{font-size:16px;color:#36506e}.planning-plan-heading p{font-size:11px;line-height:1.6;color:#8492a6;margin-top:5px}
+.planning-qualification{flex:none;font-size:10px;line-height:1.6;padding:9px 12px;background:#fff7e9;color:#927341;border-radius:7px;margin-bottom:14px}
+.planning-review-grid{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(280px,1.15fr);gap:16px;flex:1;min-height:0;overflow:hidden}
+.planning-step-list{overflow:auto;display:flex;flex-direction:column;gap:9px;min-height:0}.planning-step-list>button{display:flex;align-items:center;gap:11px;padding:15px 13px;border:1px solid #e1e7f1;border-radius:9px;background:#fff;text-align:left;cursor:pointer;flex:none}.planning-step-list>button[aria-pressed=true]{border-color:#aac0ed;background:#f2f6ff}.planning-step-number{flex:none;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#edf2fc;color:#5174b4;font-size:11px}.planning-step-list>button>span:nth-child(2){flex:1}.planning-step-list strong{display:block;font-size:11px;color:#425b7d;font-weight:600;line-height:1.5}.planning-step-list small{display:block;margin-top:5px;font-size:10px;color:#8999af}
+.planning-step-inspector{min-height:0;overflow:hidden;display:flex;flex-direction:column}.planning-step-content{overflow:auto;min-height:0;padding:16px}.planning-step-content h3{font-size:15px;color:#3e5779;margin-bottom:5px}.planning-target-title{color:#7a8da7;font-size:11px;margin-bottom:12px}.planning-step-content h4{font-size:10px;color:#536f93;margin:22px 0 7px}.planning-step-content h4 small{font-weight:400;color:#9a8b70;margin-left:5px}.planning-step-content>p:not(.planning-target-title){font-size:11px;line-height:1.75;color:#7689a4}.planning-step-content .quiet{margin-top:16px}
+.planning-evidence{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}.planning-evidence>section{padding:17px;border:1px solid #e1e8f2;border-radius:9px}.planning-evidence>section:last-child{grid-column:1/-1}.planning-progress-steps{padding:2px 0 12px}
+@media(max-width:1100px){.sandbox-workspace[data-workspace-tab=planning] .workspace-content{padding:20px 17px 10px}.planning-setup{gap:18px;grid-template-columns:minmax(210px,.9fr) minmax(240px,1.1fr)}.planning-target-grid{grid-template-columns:1fr}.planning-target{padding:9px 10px}.planning-review-grid{grid-template-columns:minmax(190px,.85fr) minmax(230px,1.15fr)}}
+@media(max-width:850px){.planning-setup{grid-template-columns:1fr;gap:20px}.planning-target-grid{grid-template-columns:1fr 1fr}.planning-review-grid{grid-template-columns:1fr;overflow:auto}.planning-step-list{max-height:170px;min-height:100px;flex:none}.planning-step-inspector{min-height:260px;overflow:visible}.planning-step-content{overflow:visible}.planning-setup-footer>.quiet{max-width:160px}.planning-evidence{grid-template-columns:1fr}.planning-evidence>section:last-child{grid-column:auto}}
+
+.planning-evidence>section{min-width:0}.planning-evidence dd,.planning-step-content dd{min-width:0;overflow-wrap:anywhere}

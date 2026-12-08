@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-07T20:51:26.350Z",
+  "realBackend": true,
+  "aiInference": false,
+  "newDiscovery": false,
+  "checks": [
+    {
+      "name": "Analysis shortcut navigates inline with exactly one sandbox dialog",
+      "passed": true
+    },
+    {
+      "name": "The actual saved FUXA proposal supports step inspection and on-demand evidence",
+      "passed": true
+    },
+    {
+      "name": "Native export is unchanged and the sandbox lifecycle is preserved",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

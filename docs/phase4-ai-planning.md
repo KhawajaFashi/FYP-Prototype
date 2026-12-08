@@ -4,11 +4,11 @@ Phase 4 produces a proposal for human review. It cannot execute an attack, chang
 
 ## Demonstration in Electron — workflow update, 8 December 2026
 
-1. Open the running sandbox, select **Analysis**, then **Plan security tests**. The **AI planning** workspace entry remains available too.
-2. Choose **Refresh Analysis and plan** for a complete run, or **Use current Analysis — skip refresh** to reuse valid evidence without new scans or Joern analysis.
-3. Select an objective, assumed origin and permitted targets. All six maintained FUXA scenario assets fit the three default objectives with impact proposals off.
+1. Open the running sandbox, select **Analysis**, then **Plan security tests**. This navigates to the inline **AI planning** workspace; no additional dialog opens. The sidebar entry opens the same workspace.
+2. In **Setup**, choose **Refresh Analysis and plan** for a complete run, or **Use current Analysis — skip refresh** to reuse valid evidence without new scans or Joern analysis.
+3. Select an objective and permitted targets. **Advanced settings** contains the assumed origin and optional impact proposals. All six maintained FUXA scenario assets fit the three default objectives with impact proposals off.
 4. Select **Generate AI plan**. Refresh mode performs discovery, source analysis, security matching and local AI generation in order, displaying the current stage. A failed stage stops later work. The original selected scope is checked against the refreshed assets and never silently expanded.
-5. Review the new proposal and export JSON. Earlier results are collapsed under **Previous saved plan**. An error explicitly says no new plan was saved.
+5. The completed proposal opens in **Plan**. Select one step to view its Overview, Prerequisites or References. **Evidence** contains model details, provenance, validation and limits; **Export plan JSON** stays in the header. Setup and target selections persist when navigating. During a new run or a failed refresh, an earlier result is explicitly labelled as the previous saved plan.
 
 Reuse mode reads and validates saved Analysis, then requests planning; it does not refresh discovery, Joern or security knowledge. It cannot bypass stale, incomplete, changed-source or out-of-scope evidence. Analysis must be valid when planning starts. Source, deployment, discovery-run and catalog changes during inference still reject the result. If only the five-minute clock expires while the model is working, the unchanged source/deployment are rechecked and the result is explicitly labelled a snapshot-based proposal. It remains historical network evidence and must be refreshed before current decisions or future execution. No workflow executes attacks.
 
