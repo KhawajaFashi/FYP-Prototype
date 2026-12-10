@@ -1,0 +1,50 @@
+[
+  {
+    "id": "db3c745c29747c86c4992ae37cf7b73c21f9e5c945b1ac0d308c167c4adc91f8",
+    "startedAt": "2026-12-10T13:22:33.164140933Z",
+    "restarts": 0,
+    "service": "ingress-operations-8080"
+  },
+  {
+    "id": "9ebfcefe7ee181137c37a523f99e55a1f9febad66710c65d981f4bc864c25021",
+    "startedAt": "2026-12-10T13:22:32.522405773Z",
+    "restarts": 0,
+    "service": "ingress-uploaded-application-1881"
+  },
+  {
+    "id": "46b06434686ba4ccb2b00523fd4002a50f6a49902936b4173216000c825a7e70",
+    "startedAt": "2026-12-10T13:20:06.048041754Z",
+    "restarts": 0,
+    "service": "modbus-conduit"
+  },
+  {
+    "id": "b033ea5f3cfba00c4b258822ed50aadb6f1ba49c15b234e019606cb9c7f5ccb9",
+    "startedAt": "2026-12-10T13:20:06.029525482Z",
+    "restarts": 0,
+    "service": "operations"
+  },
+  {
+    "id": "aa821747a63ef6239a7fd7303253b3e1bfd61e8abfe3e104000e379f45304859",
+    "startedAt": "2026-12-10T13:20:06.07238961Z",
+    "restarts": 0,
+    "service": "plc"
+  },
+  {
+    "id": "e1509f0298b3b33f6e3634b27438e09c620799e4cdf54c71b3e8c32d49dc3af0",
+    "startedAt": "2026-12-10T13:20:05.998715048Z",
+    "restarts": 0,
+    "service": "scada-conduit"
+  },
+  {
+    "id": "cd84dfd2429e36f2eea5df86f2de618a90c9e9d1661fc323174ced669e595530",
+    "startedAt": "2026-12-10T13:20:05.93719447Z",
+    "restarts": 0,
+    "service": "tank-process"
+  },
+  {
+    "id": "2ee2fac948a66757d86f7a14c483d1339f552157e8f543767427c5424f3dbdd5",
+    "startedAt": "2026-12-10T13:20:06.127049695Z",
+    "restarts": 0,
+    "service": "uploaded-application"
+  }
+]

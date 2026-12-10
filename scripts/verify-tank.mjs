@@ -12,7 +12,7 @@ const config=JSON.parse(await readFile(path.join(root,'sandbox/scenarios/petrole
 const receipt=config.inlet_rate_l_s*3.6,transfer=config.outlet_rate_l_s*3.6;
 const {_electron}=createRequire(path.join(root,'frontend/package.json'))('playwright');
 const temporary=await mkdtemp(path.join(root,'.tank-audit-'));
-const evidenceDir=path.join(root,'docs/tank-evidence/buncefield-v2');await mkdir(evidenceDir,{recursive:true});
+const evidenceDir=path.join(root,'docs/tank-evidence/recovery-v4');await mkdir(evidenceDir,{recursive:true});
 const evidence={at:new Date().toISOString(),checks:[],numericalRevision:config.numerical_revision,parameters:config,commands:'All operator commands in these checks are real pointer clicks on native FUXA SVG controls.'};
 let desktop,server,service,id,fuxa;
 async function check(name,fn){console.log('STEP '+name);await fn();evidence.checks.push({name,passed:true});console.log('PASS '+name);}
@@ -30,12 +30,13 @@ try{
  });
  const live=await service.runtime.status(id);const bindings=live.containers.find(c=>c.service==='ingress-uploaded-application-1881').publishers;
  const port=Object.values(bindings).flat().find(p=>p.HostIp==='127.0.0.1').HostPort;const url='http://127.0.0.1:'+port;evidence.fuxaUrl=url;
- const keys=['level','inflow','outflow','scan','volume','capacity','schema','timeScale','designMaxFlow','fillDemand','drawDemand','fillRunning','drawRunning','automatic','trip','highAlarm','plantOnline','plcLink'];
- async function tags(){const r=await fetch(url+'/api/getTagValue?ids='+encodeURIComponent(JSON.stringify(keys)));assert.equal(r.status,200);return Object.fromEntries((await r.json()).map(t=>[t.id,['fillDemand','drawDemand','fillRunning','drawRunning','automatic','trip','highAlarm','plantOnline'].includes(t.id)?t.value===true||t.value===1:t.value]));}
+ const keys=['lowAlarm','level','inflow','outflow','scan','volume','capacity','schema','timeScale','designMaxFlow','fillDemand','drawDemand','fillRunning','drawRunning','automatic','trip','highAlarm','plantOnline','plcLink'];
+ async function tags(){const r=await fetch(url+'/api/getTagValue?ids='+encodeURIComponent(JSON.stringify(keys)));assert.equal(r.status,200);return Object.fromEntries((await r.json()).map(t=>[t.id,['lowAlarm','fillDemand','drawDemand','fillRunning','drawRunning','automatic','trip','highAlarm','plantOnline'].includes(t.id)?t.value===true||t.value===1:t.value]));}
  async function click(control){await fuxa.locator('#'+control).click();}
  await check('Native FUXA renders bound tank graphics, actual readings and its Modbus connection indicator',async()=>{
   const window=desktop.waitForEvent('window');await desktop.evaluate(async({BrowserWindow},target)=>{const w=new BrowserWindow({show:false,width:1440,height:1080,webPreferences:{nodeIntegration:false,contextIsolation:true}});await w.loadURL(target);},url+'/home');fuxa=await window;fuxa.setDefaultTimeout(30000);
-  fuxa.on('pageerror',e=>(evidence.uiErrors||=[]).push(e.message));await fuxa.locator('#tank-level').waitFor();
+  await fuxa.addInitScript(()=>{window.__tankToneStarts=0;const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...args){window.__tankToneStarts++;return start.apply(this,args);};});
+  fuxa.on('pageerror',e=>(evidence.uiErrors||=[]).push(e.message));await fuxa.reload();await fuxa.locator('#tank-level').waitFor();
   await eventually(async()=>{const t=await tags();assert.equal(t.level,50);assert.equal(t.plcLink,5);assert.equal(t.plantOnline,true);assert.ok((await fuxa.locator('#level-value').textContent()).includes('50'));});
   await fuxa.screenshot({path:path.join(evidenceDir,'fuxa-initial.png'),fullPage:true});
  });
@@ -44,7 +45,7 @@ try{
   const result=await runDocker(['exec',plant.id,'python','-c',"import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:9001/state').read().decode())"]);
   const model=JSON.parse(result.stdout),t=await tags();
   assert.equal(model.capacity_l,6000000);assert.equal(model.volume_l,3000000);
-  assert.equal(model.simulation_time_scale,360);assert.equal(model.numerical_revision,'buncefield-derived-v2');
+  assert.equal(model.simulation_time_scale,360);assert.equal(model.numerical_revision,config.numerical_revision);
   assert.equal(t.capacity,6000);assert.equal(t.volume,3000);assert.equal(t.schema,3);assert.equal(t.timeScale,360);assert.equal(t.designMaxFlow,890);
   assert.ok((await fuxa.locator('body').textContent()).includes('Time ×360'));
   evidence.numericalContract={model,fuxa:t};
@@ -56,15 +57,36 @@ try{
  await check('FUXA transfer pump command produces outlet flow and a falling inventory',async()=>{
   const before=await tags();await click('draw-start');await eventually(async()=>{const t=await tags();assert.equal(t.outflow,transfer);assert.equal(t.drawRunning,true);assert.ok(t.level<before.level-2);evidence.transfer=t;});await click('draw-stop');await eventually(async()=>assert.equal((await tags()).outflow,0));
  });
+ await check('Low outlet cutoff permits operator receipt recovery without trapping the tank',async()=>{
+  await click('auto-start');await click('draw-start');
+  await eventually(async()=>{const t=await tags();assert.equal(t.automatic,false);assert.ok(t.level<=30.6);assert.equal(t.outflow,0);assert.equal(t.lowAlarm,true);evidence.lowCutoff=t;},60000);
+  await click('draw-stop');await click('fill-start');await eventually(async()=>{const t=await tags();assert.equal(t.fillRunning,true);assert.ok(t.level>32);});await click('fill-stop');
+ });
  await check('Automatic inventory control switches from receipt to transfer at the configured upper setpoint',async()=>{
   await click('auto-start');await eventually(async()=>{const t=await tags();assert.equal(t.automatic,true);assert.equal(t.inflow,0);assert.equal(t.outflow,transfer);assert.ok(t.level>=69&&t.level<=71);evidence.automatic=t;},60000);
   await click('auto-stop');await eventually(async()=>{const t=await tags();assert.equal(t.inflow,0);assert.equal(t.outflow,0);});
  });
- await check('High alarm and latched high-high software trip stop receipt despite a held HMI demand',async()=>{
-  await click('fill-start');await eventually(async()=>{const t=await tags();assert.equal(t.highAlarm,true);assert.equal(t.trip,true);assert.equal(t.fillDemand,true);assert.equal(t.inflow,0);assert.equal(t.fillRunning,false);assert.ok(t.level>=config.high_high_trip_pct&&t.level<config.high_high_trip_pct+2);evidence.trip=t;},60000);
+ await check('Native FUXA high alarm at 80 percent produces an enabled audible signal before the 90 percent trip',async()=>{
+  await fuxa.locator('#crucible-tank-alarm button').click();
+  await click('fill-start');await eventually(async()=>{const t=await tags();assert.equal(t.highAlarm,true);assert.equal(t.trip,false);assert.equal(t.inflow,receipt);assert.ok(t.level>=80&&t.level<90);evidence.warning=t;},60000);
+  await eventually(async()=>{assert.equal(await fuxa.locator('#crucible-tank-alarm').getAttribute('data-alarm'),'high');assert.equal(await fuxa.locator('#crucible-tank-alarm button').getAttribute('data-sound-state'),'enabled');assert.ok(await fuxa.evaluate(()=>window.__tankToneStarts>0));});
+  await fuxa.screenshot({path:path.join(evidenceDir,'fuxa-warning-sound.png'),fullPage:true});
+ });
+ await check('High trip clears during draining; receipt recovers at 60 percent and at the low cutoff without a manual unlatch',async()=>{
+  await click('fill-start');await eventually(async()=>{const t=await tags();assert.equal(t.highAlarm,true);assert.equal(t.trip,true);assert.equal(t.fillDemand,false);assert.equal(t.inflow,0);assert.ok(t.level>=90&&t.level<91);evidence.trip=t;},60000);
   await fuxa.screenshot({path:path.join(evidenceDir,'fuxa-trip.png'),fullPage:true});
-  await click('trip-reset');await delay(1500);assert.equal((await tags()).trip,true);
-  await click('fill-stop');await click('draw-start');await eventually(async()=>assert.ok((await tags()).level<=84),30000);await click('draw-stop');await click('trip-reset');await eventually(async()=>assert.equal((await tags()).trip,false));
+  await click('draw-start');await eventually(async()=>{const t=await tags();assert.ok(t.level<=61);assert.equal(t.trip,false);assert.equal(t.highAlarm,false);assert.equal(t.outflow,transfer);evidence.clearedAt60=t;},45000);
+  await eventually(async()=>assert.equal(await fuxa.locator('#crucible-tank-alarm').getAttribute('data-alarm'),'clear'));
+  await click('draw-stop');const at60=await tags();await click('fill-start');await eventually(async()=>{const t=await tags();assert.equal(t.inflow,receipt);assert.ok(t.level>at60.level+1);});await click('fill-stop');
+  await click('draw-start');await eventually(async()=>{const t=await tags();assert.ok(t.level<=30);assert.equal(t.trip,false);assert.equal(t.outflow,0);assert.equal(t.drawDemand,false);evidence.recoveredLow=t;},45000);
+  await click('fill-start');await eventually(async()=>{const t=await tags();assert.equal(t.inflow,receipt);assert.ok(t.level>31);});
+ });
+ await check('One native reset click restores 50 percent, manual mode, stopped requests, defaults and silent cleared alarms',async()=>{
+  await click('draw-start');await click('auto-start');await click('trip-reset');
+  await eventually(async()=>{const t=await tags();assert.equal(t.level,50);for(const k of ['fillDemand','drawDemand','automatic','trip','highAlarm','lowAlarm'])assert.equal(t[k],false,k);assert.equal(t.inflow,0);assert.equal(t.outflow,0);evidence.operatorReset=t;});
+  await eventually(async()=>assert.equal(await fuxa.locator('#crucible-tank-alarm').getAttribute('data-alarm'),'clear'));
+  const tones=await fuxa.evaluate(()=>window.__tankToneStarts);await delay(3000);assert.equal(await fuxa.evaluate(()=>window.__tankToneStarts),tones);
+  await fuxa.screenshot({path:path.join(evidenceDir,'fuxa-operator-reset.png'),fullPage:true});
  });
  await check('A broken Modbus conduit changes the native FUXA status to offline/stale and recovery restores live scans',async()=>{
   const conduit=(await service.runtime.containers(id)).find(c=>c.service==='modbus-conduit');await runDocker(['stop',conduit.id]);

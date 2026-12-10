@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "at": "2026-12-10T13:43:58.114Z",
+  "realLocalModel": true,
+  "objective": "communication_resilience",
+  "model": "gemma4:12b",
+  "modelDigest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+  "provider": {
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "modelDigest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+    "promptVersion": "crucible-phase4-v1",
+    "durationMs": 341181,
+    "promptEvalCount": 6458,
+    "outputEvalCount": 583,
+    "modelContextWindow": 8192,
+    "systemUtf8Bytes": 1886,
+    "schemaUtf8Bytes": 886,
+    "contextUtf8Bytes": 17087,
+    "responseHash": "5a4d27c54b8fea1fc47abedc3bc7776eb244261df627f185506a3e994b19ddde"
+  },
+  "planRunId": "f0600c31-255f-4191-a00c-da43632c419c",
+  "steps": 6,
+  "actions": [
+    "review_link_dependency",
+    "review_link_dependency",
+    "review_link_dependency",
+    "review_link_dependency",
+    "review_link_dependency",
+    "review_evidence"
+  ],
+  "linkReviewsRetained": 5,
+  "contextBytes": 17087,
+  "evidenceQualification": {
+    "mode": "snapshot_based",
+    "observationsAsOf": "2026-12-10T13:36:01.027Z",
+    "recheckedAt": "2026-12-10T13:41:58.409Z",
+    "sourceAndDeploymentUnchanged": true
+  },
+  "scope": [
+    "modbus-conduit",
+    "operations",
+    "plc",
+    "scada-conduit",
+    "tank-process",
+    "uploaded-application"
+  ],
+  "allEightSandboxContainersUnchanged": true,
+  "executionApproved": false,
+  "executedSteps": 0,
+  "earlierFailureRetained": true,
+  "objectivePriorityRegressionRetained": true,
+  "humanAccuracyMeasured": false,
+  "summary": {
+    "uniqueSavedPlans": 5,
+    "automatedPassed": 5,
+    "automatedFailed": 0,
+    "plansWithReviewFlags": 2,
+    "humanReviewed": 0,
+    "attempts": 3,
+    "failedAttempts": 1,
+    "objectives": [
+      {
+        "objective": "attack_surface",
+        "savedPlans": 2,
+        "automatedPassed": 2,
+        "coverage": "multiple_records",
+        "controlledRepeatability": "not_established"
+      },
+      {
+        "objective": "control_authorization",
+        "savedPlans": 1,
+        "automatedPassed": 1,
+        "coverage": "single_record",
+        "controlledRepeatability": "not_established"
+      },
+      {
+        "objective": "communication_resilience",
+        "savedPlans": 2,
+        "automatedPassed": 2,
+        "coverage": "multiple_records",
+        "controlledRepeatability": "not_established"
+      }
+    ],
+    "qualityAccuracy": "not_measured",
+    "qualification": "Historical records with differing scopes/contexts are not a controlled comparison. Automated pass counts are not planning accuracy."
+  }
+}

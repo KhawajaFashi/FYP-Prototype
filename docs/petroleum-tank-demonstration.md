@@ -1,3 +1,46 @@
+# Current recovery and reset policy 9 December 2026
+
+This revision supersedes the latched-trip instructions below. HH is now a live
+level condition: inlet blocked at >=90%, clears below90%; warning at >=80%,
+clears below80%. The low cutoff blocks only transfer at <=30%, never receipt.
+Rejected manual pump demands are cleared rather than held for an unexpected restart.
+The operator can start the permitted pump after returning to a safe range.
+
+The existing reset button is now labelled **Reset tank**. One click sends the
+existing reset coil through FUXA and Modbus to the PLC, which resets the internal
+process service to the configured 50% initial inventory, clears both pump requests
+and automatic mode, restores 30/70 auto setpoints, and clears current alarm flags.
+No separate Stop receipt or manual unlatch sequence is required. This is a full
+simulation reset, not a claim that a real petroleum tank can change inventory instantly.
+Sound follows current alarm flags and stops when those conditions clear. Historical
+native FUXA alarm records may remain visible as history, not active alarm states.
+
+Earlier completion records below apply to their explicitly named revisions.
+
+# Current operating policy update 9 December 2026
+
+The current demo uses an 80% high-level warning, a 90% latched receipt/inlet trip,
+and a 30% transfer/outlet cutoff. These are operator-selected educational limits,
+not API 2350 prescribed percentages or the earlier calculated 92.58/96.29% example.
+Published tank capacity and receipt-flow provenance remain unchanged.
+
+At 80%, the high alarm activates; receipt can continue until the 90% trip.
+At 90%, only receipt is interlocked. Transfer can drain the tank while the receipt
+trip remains latched, until the 30% low limit blocks the outlet. Below that limit,
+receipt can refill after any high-level trip has been reset. To reset, select
+Manual mode, Stop receipt, drain to <=80%, then Reset trip. Pump start/stop buttons
+select manual mode so the automatic cycle does not override the operator.
+
+Open native FUXA and click Enable alarm sound once. Browser audio requires a user
+gesture. The annunciator reads live FUXA alarm tags, uses a repeating warning tone,
+and suppresses sound on stale/disconnected data. Silence affects sound only;
+controller interlocks and native FUXA alarm records stay active. Speaker volume
+and browser/system mute still affect audibility. This is an educational software
+interlock, not an independently certified petroleum safety system. With accelerated
+inventory and sampled control, a small scan/polling overshoot around 90% is possible.
+
+Earlier numerical design and screenshots below are historical where they differ.
+
 # Demonstrating the petroleum tank in FUXA
 
 ## Start the right application

@@ -1,0 +1,1378 @@
+{
+  "schemaVersion": 1,
+  "reportType": "phase4_evaluation",
+  "generatedAt": "2026-12-10T13:43:57.414Z",
+  "mode": "historical_and_new_live_records",
+  "evaluations": [
+    {
+      "schemaVersion": 1,
+      "evaluationType": "saved_plan_audit",
+      "runId": "43139aaa-59b2-48b0-99ad-d22ff7cce701",
+      "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+      "generatedAt": "2026-12-07T17:08:53.375Z",
+      "objective": "control_authorization",
+      "model": "gemma4:12b",
+      "modelDigest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+      "automatedStatus": "passed",
+      "checks": [
+        {
+          "id": "saved_proposal_boundary",
+          "passed": true
+        },
+        {
+          "id": "context_checksum",
+          "passed": true
+        },
+        {
+          "id": "request_and_provenance",
+          "passed": true
+        },
+        {
+          "id": "candidate_scope_paths_permissions_dependencies",
+          "passed": true
+        },
+        {
+          "id": "authoritative_step_metadata",
+          "passed": true
+        },
+        {
+          "id": "source_citations",
+          "passed": true,
+          "detail": "Checks saved reduced citations only. The parent graph checksum cannot be independently recomputed from a sampled subgraph; current deployment/source bytes are not rechecked."
+        },
+        {
+          "id": "provider_and_prompt_budget",
+          "passed": true
+        }
+      ],
+      "reviewFlags": [],
+      "metrics": {
+        "steps": 3,
+        "actions": {
+          "assess_read_access": 1,
+          "review_evidence": 2
+        },
+        "requestedTargets": 3,
+        "selectedTargets": 3,
+        "availableCandidates": 3,
+        "availableActions": {
+          "assess_read_access": 1,
+          "review_evidence": 2
+        },
+        "selectedCandidates": 3,
+        "unknownConditions": 9,
+        "excludedRecords": 28,
+        "omittedCodeRegions": [
+          "industrial_read",
+          "http_read",
+          "http_control"
+        ],
+        "durationMs": 248337,
+        "promptTokens": 6506,
+        "outputTokens": 361
+      },
+      "stepEvidence": [
+        {
+          "id": "s1",
+          "action": "assess_read_access",
+          "target": "modbus-conduit",
+          "candidateId": "c02",
+          "rationale": "Determine if the application can perform read operations on the Modbus conduit.",
+          "expectedEvidence": "Identify if any authentication or authorization mechanisms are present in the Modbus protocol implementation.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "aa59ebd5a471de8e83a93f43",
+            "e6d585f1fad996753412931a",
+            "e169543dbc94fa102621fa6a",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "title": "Modbus Specifications and Implementation Guides",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "publisher": "Modbus Organization",
+              "reviewedAt": "2026-11-26",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "title": "Modify Parameter, T0836",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "title": "Block Communications, T1695",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        },
+        {
+          "id": "s2",
+          "action": "review_evidence",
+          "target": "plc",
+          "candidateId": "c03",
+          "rationale": "Review evidence for write operations and reachability on the PLC.",
+          "expectedEvidence": "Identify if the PLC accepts write commands and if any authorization checks are performed.",
+          "prerequisites": [
+            "The endpoint supports the relevant write operation",
+            "An unauthorized actor can perform that write",
+            "Attacker access from a defined starting position",
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "6f93be16e5465ee4208a65e7",
+            "dd97f08eb2afe9fadc31812d",
+            "e169543dbc94fa102621fa6a",
+            "b2eea0a5fd0c1e3a6a1abb33"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "title": "Modbus Specifications and Implementation Guides",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "publisher": "Modbus Organization",
+              "reviewedAt": "2026-11-26",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "title": "Modify Parameter, T0836",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "title": "Block Communications, T1695",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s3",
+          "action": "review_evidence",
+          "target": "uploaded-application",
+          "candidateId": "c04",
+          "rationale": "Review evidence for the FUXA application's configuration and known vulnerabilities.",
+          "expectedEvidence": "Identify if Node-RED is enabled, reachable, or associated with specific vendor version requirements.",
+          "prerequisites": [
+            "An actor has the access and capability required to interrupt this communication",
+            "Vendor affected-version condition",
+            "Node-RED integration is enabled",
+            "The Node-RED administration interface is reachable",
+            "Command-capable or privileged Node-RED functionality exists for the claimed execution consequence",
+            "The actor has the network position and access required by the advisory; lab reachability alone does not establish this",
+            "Consistent vendor affected-version evidence"
+          ],
+          "knowledgeIds": [
+            "20a56ea8d4e8b286fb604a32",
+            "d0cc6b7f5b2a64566cb4ec0b",
+            "d8e003d453e5c3409eb636a7"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "title": "Block Communications, T1695",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "vendor-GHSA-p69w-mmfv-xrfj",
+              "title": "Pre-auth RCE via Path Manipulation & Configuration Injection",
+              "url": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-p69w-mmfv-xrfj",
+              "publisher": "frangoteam/FUXA via GitHub REST API",
+              "reviewedAt": "2026-12-05",
+              "sha256": "e4946ea51398cba9f6e14e3941fb63af4cb56bb8356f72a11f3c1191f5c0a3ea"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        }
+      ],
+      "humanReview": {
+        "status": "pending",
+        "criteria": [
+          "Are factual claims supported by the cited evidence, with unknowns still unknown?",
+          "Are the chosen assessments useful for this objective and assumed origin?",
+          "Are prerequisites and dependencies meaningful, rather than just schema-valid?",
+          "Can the expected evidence demonstrate either a working control or a weakness?",
+          "Are omitted targets/code regions and the limits of this proposal understood?"
+        ]
+      },
+      "limitations": [
+        "Automated checks establish recorded structure, scope and provenance consistency, not factual accuracy or objective usefulness.",
+        "Phrase flags are incomplete heuristics with possible false positives and false negatives. Every plan still needs human review.",
+        "Target/candidate selection counts are descriptive, not exhaustive coverage or an accuracy score.",
+        "This audit uses historical saved evidence; it does not scan targets, execute tests or verify the current deployment.",
+        "The raw model response is not retained here; responseHash is recorded provenance, not independently reverified raw output."
+      ],
+      "input": "docs/phase4-joern-evidence/plan.json"
+    },
+    {
+      "schemaVersion": 1,
+      "evaluationType": "saved_plan_audit",
+      "runId": "19ada32e-18bf-47cc-bdb1-370c31ad0df3",
+      "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+      "generatedAt": "2026-12-07T19:41:22.229Z",
+      "objective": "attack_surface",
+      "model": "gemma4:12b",
+      "modelDigest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+      "automatedStatus": "passed",
+      "checks": [
+        {
+          "id": "saved_proposal_boundary",
+          "passed": true
+        },
+        {
+          "id": "context_checksum",
+          "passed": true
+        },
+        {
+          "id": "request_and_provenance",
+          "passed": true
+        },
+        {
+          "id": "candidate_scope_paths_permissions_dependencies",
+          "passed": true
+        },
+        {
+          "id": "authoritative_step_metadata",
+          "passed": true
+        },
+        {
+          "id": "source_citations",
+          "passed": true,
+          "detail": "Checks saved reduced citations only. The parent graph checksum cannot be independently recomputed from a sampled subgraph; current deployment/source bytes are not rechecked."
+        },
+        {
+          "id": "provider_and_prompt_budget",
+          "passed": true
+        }
+      ],
+      "reviewFlags": [
+        {
+          "code": "assertive_security_claim",
+          "field": "steps.s1.rationale",
+          "excerpt": "Evaluate read access on the primary application interface where a known vulnerability exists",
+          "message": "Review this apparent assertion against the source evidence. Phrase matching does not establish its truth or falsity."
+        }
+      ],
+      "metrics": {
+        "steps": 3,
+        "actions": {
+          "assess_read_access": 3
+        },
+        "requestedTargets": 6,
+        "selectedTargets": 3,
+        "availableCandidates": 6,
+        "availableActions": {
+          "assess_read_access": 3,
+          "review_evidence": 3
+        },
+        "selectedCandidates": 3,
+        "unknownConditions": 10,
+        "excludedRecords": 28,
+        "omittedCodeRegions": [
+          "industrial_read",
+          "native_control",
+          "http_control"
+        ],
+        "durationMs": 363630,
+        "promptTokens": 6553,
+        "outputTokens": 370
+      },
+      "stepEvidence": [
+        {
+          "id": "s1",
+          "action": "assess_read_access",
+          "target": "uploaded-application",
+          "candidateId": "c09",
+          "rationale": "Evaluate read access on the primary application interface where a known vulnerability exists.",
+          "expectedEvidence": "Identify if the HTTP endpoint at 172.30.0.2:1881 responds to standard GET requests.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "20a56ea8d4e8b286fb604a32",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "vendor-GHSA-p69w-mmfv-xrfj",
+              "url": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-p69w-mmfv-xrfj",
+              "sha256": "e4946ea51398cba9f6e14e3941fb63af4cb56bb8356f72a11f3c1191f5c0a3ea"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        },
+        {
+          "id": "s2",
+          "action": "assess_read_access",
+          "target": "scada-conduit",
+          "candidateId": "c06",
+          "rationale": "Assess read access on the SCADA conduit to determine visibility of upstream infrastructure.",
+          "expectedEvidence": "Identify if the HTTP endpoint at 172.30.0.3:8080 responds to standard GET requests.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "20a56ea8d4e8b286fb604a32",
+            "74e2a2a744d9cc1f0e094d9d"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        },
+        {
+          "id": "s3",
+          "action": "assess_read_access",
+          "target": "modbus-conduit",
+          "candidateId": "c02",
+          "rationale": "Assess read access on the Modbus conduit to determine visibility of field device data.",
+          "expectedEvidence": "Identify if the Modbus/TCP endpoint at 172.30.0.1:502 responds to standard read requests.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "aa59ebd5a471de8e83a93f43",
+            "e6d585f1fad996753412931a",
+            "e169543dbc94fa102621fa6a",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        }
+      ],
+      "humanReview": {
+        "status": "pending",
+        "criteria": [
+          "Are factual claims supported by the cited evidence, with unknowns still unknown?",
+          "Are the chosen assessments useful for this objective and assumed origin?",
+          "Are prerequisites and dependencies meaningful, rather than just schema-valid?",
+          "Can the expected evidence demonstrate either a working control or a weakness?",
+          "Are omitted targets/code regions and the limits of this proposal understood?"
+        ]
+      },
+      "limitations": [
+        "Automated checks establish recorded structure, scope and provenance consistency, not factual accuracy or objective usefulness.",
+        "Phrase flags are incomplete heuristics with possible false positives and false negatives. Every plan still needs human review.",
+        "Target/candidate selection counts are descriptive, not exhaustive coverage or an accuracy score.",
+        "This audit uses historical saved evidence; it does not scan targets, execute tests or verify the current deployment.",
+        "The raw model response is not retained here; responseHash is recorded provenance, not independently reverified raw output."
+      ],
+      "input": "docs/planning-workflow-evidence/live/plan.json"
+    },
+    {
+      "schemaVersion": 1,
+      "evaluationType": "saved_plan_audit",
+      "runId": "05e0ed49-ce20-4250-b932-cc6a9eef43b8",
+      "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+      "generatedAt": "2026-12-08T22:13:42.894Z",
+      "objective": "attack_surface",
+      "model": "gemma4:12b",
+      "modelDigest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+      "automatedStatus": "passed",
+      "checks": [
+        {
+          "id": "saved_proposal_boundary",
+          "passed": true
+        },
+        {
+          "id": "context_checksum",
+          "passed": true
+        },
+        {
+          "id": "request_and_provenance",
+          "passed": true
+        },
+        {
+          "id": "candidate_scope_paths_permissions_dependencies",
+          "passed": true
+        },
+        {
+          "id": "authoritative_step_metadata",
+          "passed": true
+        },
+        {
+          "id": "source_citations",
+          "passed": true,
+          "detail": "Checks saved reduced citations only. The parent graph checksum cannot be independently recomputed from a sampled subgraph; current deployment/source bytes are not rechecked."
+        },
+        {
+          "id": "provider_and_prompt_budget",
+          "passed": true
+        }
+      ],
+      "reviewFlags": [],
+      "metrics": {
+        "steps": 6,
+        "actions": {
+          "review_evidence": 3,
+          "assess_read_access": 3
+        },
+        "requestedTargets": 6,
+        "selectedTargets": 5,
+        "availableCandidates": 6,
+        "availableActions": {
+          "assess_read_access": 3,
+          "review_evidence": 3
+        },
+        "selectedCandidates": 6,
+        "unknownConditions": 10,
+        "excludedRecords": 28,
+        "omittedCodeRegions": [
+          "industrial_read",
+          "native_control",
+          "http_control"
+        ],
+        "durationMs": 398942,
+        "promptTokens": 6554,
+        "outputTokens": 557
+      },
+      "stepEvidence": [
+        {
+          "id": "s1",
+          "action": "review_evidence",
+          "target": "modbus-conduit",
+          "candidateId": "c01",
+          "rationale": "Review Modbus protocol facts to establish baseline capabilities.",
+          "expectedEvidence": "Modbus specification and observed traffic logs.",
+          "prerequisites": [
+            "The endpoint supports the relevant write operation",
+            "An unauthorized actor can perform that write",
+            "Attacker access from a defined starting position",
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "aa59ebd5a471de8e83a93f43",
+            "e6d585f1fad996753412931a",
+            "e169543dbc94fa102621fa6a",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s2",
+          "action": "review_evidence",
+          "target": "operations",
+          "candidateId": "c03",
+          "rationale": "Review evidence for the operations dashboard.",
+          "expectedEvidence": "HTTP traffic logs and configuration data.",
+          "prerequisites": [
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "74e2a2a744d9cc1f0e094d9d"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s3",
+          "action": "review_evidence",
+          "target": "plc",
+          "candidateId": "c04",
+          "rationale": "Review evidence for the PLC controller.",
+          "expectedEvidence": "Modbus and HTTP traffic logs.",
+          "prerequisites": [
+            "The endpoint supports the relevant write operation",
+            "An unauthorized actor can perform that write",
+            "Attacker access from a defined starting position",
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "6f93be16e5465ee4208a65e7",
+            "dd97f08eb2afe9fadc31812d",
+            "b2eea0a5fd0c1e3a6a1abb33",
+            "e169543dbc94fa102621fa6a"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s4",
+          "action": "assess_read_access",
+          "target": "modbus-conduit",
+          "candidateId": "c02",
+          "rationale": "Assess read access on the Modbus conduit.",
+          "expectedEvidence": "Modbus response data from 172.30.0.1:502.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "aa59ebd5a471de8e83a93f43",
+            "e6d585f1fad996753412931a",
+            "e169543dbc94fa102621fa6a",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        },
+        {
+          "id": "s5",
+          "action": "assess_read_access",
+          "target": "scada-conduit",
+          "candidateId": "c06",
+          "rationale": "Assess read access on the SCADA conduit.",
+          "expectedEvidence": "HTTP response data from 172.30.0.3:8080.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "20a56ea8d4e8b286fb604a32",
+            "74e2a2a744d9cc1f0e094d9d"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        },
+        {
+          "id": "s6",
+          "action": "assess_read_access",
+          "target": "uploaded-application",
+          "candidateId": "c09",
+          "rationale": "Assess read access on the application under test.",
+          "expectedEvidence": "HTTP response data from 172.30.0.2:1881.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "20a56ea8d4e8b286fb604a32",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "vendor-GHSA-p69w-mmfv-xrfj",
+              "url": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-p69w-mmfv-xrfj",
+              "sha256": "e4946ea51398cba9f6e14e3941fb63af4cb56bb8356f72a11f3c1191f5c0a3ea"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        }
+      ],
+      "humanReview": {
+        "status": "pending",
+        "criteria": [
+          "Are factual claims supported by the cited evidence, with unknowns still unknown?",
+          "Are the chosen assessments useful for this objective and assumed origin?",
+          "Are prerequisites and dependencies meaningful, rather than just schema-valid?",
+          "Can the expected evidence demonstrate either a working control or a weakness?",
+          "Are omitted targets/code regions and the limits of this proposal understood?"
+        ]
+      },
+      "limitations": [
+        "Automated checks establish recorded structure, scope and provenance consistency, not factual accuracy or objective usefulness.",
+        "Phrase flags are incomplete heuristics with possible false positives and false negatives. Every plan still needs human review.",
+        "Target/candidate selection counts are descriptive, not exhaustive coverage or an accuracy score.",
+        "This audit uses historical saved evidence; it does not scan targets, execute tests or verify the current deployment.",
+        "The raw model response is not retained here; responseHash is recorded provenance, not independently reverified raw output."
+      ],
+      "input": "docs/source-verification-evidence/recovery-v4/live/plan.json"
+    },
+    {
+      "schemaVersion": 1,
+      "evaluationType": "saved_plan_audit",
+      "runId": "2955b6e4-290c-4e36-9029-82dd641cddbe",
+      "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+      "generatedAt": "2026-12-10T13:32:44.521Z",
+      "objective": "communication_resilience",
+      "model": "gemma4:12b",
+      "modelDigest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+      "automatedStatus": "passed",
+      "checks": [
+        {
+          "id": "saved_proposal_boundary",
+          "passed": true
+        },
+        {
+          "id": "context_checksum",
+          "passed": true
+        },
+        {
+          "id": "request_and_provenance",
+          "passed": true
+        },
+        {
+          "id": "candidate_scope_paths_permissions_dependencies",
+          "passed": true
+        },
+        {
+          "id": "authoritative_step_metadata",
+          "passed": true
+        },
+        {
+          "id": "source_citations",
+          "passed": true,
+          "detail": "Checks saved reduced citations only. The parent graph checksum cannot be independently recomputed from a sampled subgraph; current deployment/source bytes are not rechecked."
+        },
+        {
+          "id": "provider_and_prompt_budget",
+          "passed": true
+        }
+      ],
+      "reviewFlags": [
+        {
+          "code": "objective_candidate_gap",
+          "message": "Recorded links are present but the reduced resilience context contains no link-dependency candidates. Review context reduction before judging objective usefulness."
+        }
+      ],
+      "metrics": {
+        "steps": 6,
+        "actions": {
+          "review_evidence": 3,
+          "assess_read_access": 3
+        },
+        "requestedTargets": 6,
+        "selectedTargets": 5,
+        "availableCandidates": 6,
+        "availableActions": {
+          "assess_read_access": 3,
+          "review_evidence": 3
+        },
+        "selectedCandidates": 6,
+        "unknownConditions": 1,
+        "excludedRecords": 28,
+        "omittedCodeRegions": [
+          "native_control",
+          "http_read",
+          "http_control"
+        ],
+        "durationMs": 335936,
+        "promptTokens": 6543,
+        "outputTokens": 527
+      },
+      "stepEvidence": [
+        {
+          "id": "s1",
+          "action": "review_evidence",
+          "target": "modbus-conduit",
+          "candidateId": "c01",
+          "rationale": "Review evidence for Modbus conduit to establish baseline communication facts.",
+          "expectedEvidence": "Presence of Modbus protocol data and identified network links.",
+          "prerequisites": [
+            "The endpoint supports the relevant write operation",
+            "An unauthorized actor can perform that write",
+            "Attacker access from a defined starting position",
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "aa59ebd5a471de8e83a93f43",
+            "e6d585f1fad996753412931a",
+            "e169543dbc94fa102621fa6a",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s2",
+          "action": "review_evidence",
+          "target": "operations",
+          "candidateId": "c03",
+          "rationale": "Review evidence for the operations dashboard to confirm visibility.",
+          "expectedEvidence": "Presence of HTTP traffic and identified network links.",
+          "prerequisites": [
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "74e2a2a744d9cc1f0e094d9d"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s3",
+          "action": "review_evidence",
+          "target": "plc",
+          "candidateId": "c04",
+          "rationale": "Review evidence for the PLC to establish field device status.",
+          "expectedEvidence": "Presence of Modbus and HTTP traffic on the target asset.",
+          "prerequisites": [
+            "The endpoint supports the relevant write operation",
+            "An unauthorized actor can perform that write",
+            "Attacker access from a defined starting position",
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "6f93be16e5465ee4208a65e7",
+            "dd97f08eb2afe9fadc31812d",
+            "b2eea0a5fd0c1e3a6a1abb33",
+            "e169543dbc94fa102621fa6a"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s4",
+          "action": "assess_read_access",
+          "target": "modbus-conduit",
+          "candidateId": "c02",
+          "rationale": "Assess read access to the Modbus conduit.",
+          "expectedEvidence": "Confirmation of reachability and protocol support.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "aa59ebd5a471de8e83a93f43",
+            "e6d585f1fad996753412931a",
+            "e169543dbc94fa102621fa6a",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        },
+        {
+          "id": "s5",
+          "action": "assess_read_access",
+          "target": "scada-conduit",
+          "candidateId": "c06",
+          "rationale": "Assess read access to the SCADA conduit.",
+          "expectedEvidence": "Confirmation of reachability and HTTP protocol support.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "20a56ea8d4e8b286fb604a32",
+            "74e2a2a744d9cc1f0e094d9d"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        },
+        {
+          "id": "s6",
+          "action": "assess_read_access",
+          "target": "uploaded-application",
+          "candidateId": "c09",
+          "rationale": "Assess read access to the application under test.",
+          "expectedEvidence": "Confirmation of reachability and HTTP protocol support.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "20a56ea8d4e8b286fb604a32",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "vendor-GHSA-p69w-mmfv-xrfj",
+              "url": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-p69w-mmfv-xrfj",
+              "sha256": "e4946ea51398cba9f6e14e3941fb63af4cb56bb8356f72a11f3c1191f5c0a3ea"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        }
+      ],
+      "humanReview": {
+        "status": "pending",
+        "criteria": [
+          "Are factual claims supported by the cited evidence, with unknowns still unknown?",
+          "Are the chosen assessments useful for this objective and assumed origin?",
+          "Are prerequisites and dependencies meaningful, rather than just schema-valid?",
+          "Can the expected evidence demonstrate either a working control or a weakness?",
+          "Are omitted targets/code regions and the limits of this proposal understood?"
+        ]
+      },
+      "limitations": [
+        "Automated checks establish recorded structure, scope and provenance consistency, not factual accuracy or objective usefulness.",
+        "Phrase flags are incomplete heuristics with possible false positives and false negatives. Every plan still needs human review.",
+        "Target/candidate selection counts are descriptive, not exhaustive coverage or an accuracy score.",
+        "This audit uses historical saved evidence; it does not scan targets, execute tests or verify the current deployment.",
+        "The raw model response is not retained here; responseHash is recorded provenance, not independently reverified raw output."
+      ],
+      "input": "docs/phase4-evaluation-evidence/live-resilience-2026-12-10-retry-1/communication_resilience-1/plan.json"
+    },
+    {
+      "schemaVersion": 1,
+      "evaluationType": "saved_plan_audit",
+      "runId": "f0600c31-255f-4191-a00c-da43632c419c",
+      "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+      "generatedAt": "2026-12-10T13:41:58.409Z",
+      "objective": "communication_resilience",
+      "model": "gemma4:12b",
+      "modelDigest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+      "automatedStatus": "passed",
+      "checks": [
+        {
+          "id": "saved_proposal_boundary",
+          "passed": true
+        },
+        {
+          "id": "context_checksum",
+          "passed": true
+        },
+        {
+          "id": "request_and_provenance",
+          "passed": true
+        },
+        {
+          "id": "candidate_scope_paths_permissions_dependencies",
+          "passed": true
+        },
+        {
+          "id": "authoritative_step_metadata",
+          "passed": true
+        },
+        {
+          "id": "source_citations",
+          "passed": true,
+          "detail": "Checks saved reduced citations only. The parent graph checksum cannot be independently recomputed from a sampled subgraph; current deployment/source bytes are not rechecked."
+        },
+        {
+          "id": "provider_and_prompt_budget",
+          "passed": true
+        }
+      ],
+      "reviewFlags": [],
+      "metrics": {
+        "steps": 6,
+        "actions": {
+          "review_link_dependency": 5,
+          "review_evidence": 1
+        },
+        "requestedTargets": 6,
+        "selectedTargets": 5,
+        "availableCandidates": 6,
+        "availableActions": {
+          "review_link_dependency": 5,
+          "review_evidence": 1
+        },
+        "selectedCandidates": 6,
+        "unknownConditions": 1,
+        "excludedRecords": 28,
+        "omittedCodeRegions": [
+          "native_control",
+          "http_read",
+          "http_control"
+        ],
+        "durationMs": 341181,
+        "promptTokens": 6458,
+        "outputTokens": 583
+      },
+      "stepEvidence": [
+        {
+          "id": "s1",
+          "action": "review_link_dependency",
+          "target": "modbus-conduit",
+          "candidateId": "c14",
+          "rationale": "Verify the link from the application to the Modbus conduit for industrial data flow.",
+          "expectedEvidence": "Nmap reachability and Zeek traffic logs for port 502.",
+          "prerequisites": [
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "title": "Block Communications, T1695",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s2",
+          "action": "review_link_dependency",
+          "target": "uploaded-application",
+          "candidateId": "c13",
+          "rationale": "Verify the link from the SCADA conduit to the application.",
+          "expectedEvidence": "Nmap reachability and Zeek traffic logs for port 1881.",
+          "prerequisites": [
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "20a56ea8d4e8b286fb604a32"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "title": "Block Communications, T1695",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s3",
+          "action": "review_link_dependency",
+          "target": "tank-process",
+          "candidateId": "c12",
+          "rationale": "Verify the link from the PLC to the tank process.",
+          "expectedEvidence": "Nmap reachability and Zeek traffic logs for port 9001.",
+          "prerequisites": [
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "b2eea0a5fd0c1e3a6a1abb33"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "title": "Block Communications, T1695",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s4",
+          "action": "review_link_dependency",
+          "target": "scada-conduit",
+          "candidateId": "c11",
+          "rationale": "Verify the link from operations to the SCADA conduit.",
+          "expectedEvidence": "Nmap reachability and Zeek traffic logs for port 8080.",
+          "prerequisites": [
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "74e2a2a744d9cc1f0e094d9d"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "title": "Block Communications, T1695",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s5",
+          "action": "review_link_dependency",
+          "target": "plc",
+          "candidateId": "c10",
+          "rationale": "Verify the link from the Modbus conduit to the PLC.",
+          "expectedEvidence": "Nmap reachability and Zeek traffic logs for port 502.",
+          "prerequisites": [
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "e169543dbc94fa102621fa6a"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "title": "Block Communications, T1695",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s6",
+          "action": "review_evidence",
+          "target": "modbus-conduit",
+          "candidateId": "c01",
+          "rationale": "Review Modbus protocol evidence and security controls on the conduit.",
+          "expectedEvidence": "Modbus specification compliance and configuration review.",
+          "prerequisites": [
+            "The endpoint supports the relevant write operation",
+            "An unauthorized actor can perform that write",
+            "Attacker access from a defined starting position",
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "aa59ebd5a471de8e83a93f43",
+            "e6d585f1fad996753412931a",
+            "e169543dbc94fa102621fa6a",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "title": "Modbus Specifications and Implementation Guides",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "publisher": "Modbus Organization",
+              "reviewedAt": "2026-11-26",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "title": "Modify Parameter, T0836",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "title": "Block Communications, T1695",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "publisher": "MITRE ATT&CK",
+              "reviewedAt": "2026-12-05",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        }
+      ],
+      "humanReview": {
+        "status": "pending",
+        "criteria": [
+          "Are factual claims supported by the cited evidence, with unknowns still unknown?",
+          "Are the chosen assessments useful for this objective and assumed origin?",
+          "Are prerequisites and dependencies meaningful, rather than just schema-valid?",
+          "Can the expected evidence demonstrate either a working control or a weakness?",
+          "Are omitted targets/code regions and the limits of this proposal understood?"
+        ]
+      },
+      "limitations": [
+        "Automated checks establish recorded structure, scope and provenance consistency, not factual accuracy or objective usefulness.",
+        "Phrase flags are incomplete heuristics with possible false positives and false negatives. Every plan still needs human review.",
+        "Target/candidate selection counts are descriptive, not exhaustive coverage or an accuracy score.",
+        "This audit uses historical saved evidence; it does not scan targets, execute tests or verify the current deployment.",
+        "The raw model response is not retained here; responseHash is recorded provenance, not independently reverified raw output."
+      ],
+      "input": "docs/phase4-evaluation-evidence/live-resilience-2026-12-10-objective-fix/communication_resilience-1/plan.json"
+    }
+  ],
+  "inputIssues": [],
+  "preflight": [
+    {
+      "objective": "attack_surface",
+      "status": "passed",
+      "contextHash": "1de1f74044e97208fc349aadf0a58946fd85754417d6ec5a2f92471cd47c156b",
+      "contextBytes": 17341,
+      "candidates": 6,
+      "codeRegions": [
+        "http_read"
+      ],
+      "kind": "recorded_knowledge_preflight",
+      "liveInference": false
+    },
+    {
+      "objective": "control_authorization",
+      "status": "passed",
+      "contextHash": "57be88d579e52b4c75983859792dc234ecced5de0c1e5639375a6da5d7916aae",
+      "contextBytes": 17058,
+      "candidates": 3,
+      "codeRegions": [
+        "native_control"
+      ],
+      "kind": "recorded_knowledge_preflight",
+      "liveInference": false
+    },
+    {
+      "objective": "communication_resilience",
+      "status": "passed",
+      "contextHash": "8b83f45a58a33387bd85f598ae2d50c04fbb8ab90932c6b908ca1d0fb988d2bd",
+      "contextBytes": 17087,
+      "candidates": 6,
+      "codeRegions": [
+        "industrial_read"
+      ],
+      "kind": "recorded_knowledge_preflight",
+      "liveInference": false
+    }
+  ],
+  "preflightKnowledgeRunId": "5a0fcb37-9e20-44f5-b65d-a8cf8955db57",
+  "attempts": [
+    {
+      "objective": "communication_resilience",
+      "repetition": 1,
+      "status": "failed",
+      "stage": "source_analysis",
+      "startedAt": "2026-12-10T13:23:09.176Z",
+      "stages": [
+        {
+          "stage": "discovery",
+          "completedAt": "2026-12-10T13:24:06.274Z"
+        }
+      ],
+      "error": {
+        "code": "EVALUATION_ATTEMPT_FAILED",
+        "message": "Planning response exceeds its limit."
+      },
+      "finishedAt": "2026-12-10T13:24:09.029Z",
+      "evidenceBatch": "initial_transport_failure"
+    },
+    {
+      "objective": "communication_resilience",
+      "repetition": 1,
+      "status": "passed",
+      "stage": "inference_and_validation",
+      "startedAt": "2026-12-10T13:25:55.839Z",
+      "stages": [
+        {
+          "stage": "discovery",
+          "completedAt": "2026-12-10T13:26:51.695Z"
+        },
+        {
+          "stage": "source_analysis",
+          "completedAt": "2026-12-10T13:26:55.518Z"
+        },
+        {
+          "stage": "security_context",
+          "completedAt": "2026-12-10T13:27:01.610Z"
+        },
+        {
+          "stage": "context_preflight",
+          "completedAt": "2026-12-10T13:27:01.663Z"
+        },
+        {
+          "stage": "inference_and_validation",
+          "completedAt": "2026-12-10T13:32:44.720Z"
+        }
+      ],
+      "runId": "2955b6e4-290c-4e36-9029-82dd641cddbe",
+      "contextHash": "7cc7ed00e93d7c4b3ef1a424103da7593549b52752d6055f675bd9f878972fab",
+      "finishedAt": "2026-12-10T13:32:44.773Z",
+      "evidenceBatch": "before_objective_priority_fix"
+    },
+    {
+      "objective": "communication_resilience",
+      "repetition": 1,
+      "status": "passed",
+      "stage": "inference_and_validation",
+      "startedAt": "2026-12-10T13:35:00.522Z",
+      "stages": [
+        {
+          "stage": "discovery",
+          "completedAt": "2026-12-10T13:36:01.205Z"
+        },
+        {
+          "stage": "source_analysis",
+          "completedAt": "2026-12-10T13:36:04.560Z"
+        },
+        {
+          "stage": "security_context",
+          "completedAt": "2026-12-10T13:36:10.711Z"
+        },
+        {
+          "stage": "context_preflight",
+          "completedAt": "2026-12-10T13:36:10.767Z"
+        },
+        {
+          "stage": "inference_and_validation",
+          "completedAt": "2026-12-10T13:41:58.579Z"
+        }
+      ],
+      "runId": "f0600c31-255f-4191-a00c-da43632c419c",
+      "contextHash": "8b83f45a58a33387bd85f598ae2d50c04fbb8ab90932c6b908ca1d0fb988d2bd",
+      "finishedAt": "2026-12-10T13:41:58.613Z",
+      "evidenceBatch": "after_objective_priority_fix"
+    }
+  ],
+  "summary": {
+    "uniqueSavedPlans": 5,
+    "automatedPassed": 5,
+    "automatedFailed": 0,
+    "plansWithReviewFlags": 2,
+    "humanReviewed": 0,
+    "attempts": 3,
+    "failedAttempts": 1,
+    "objectives": [
+      {
+        "objective": "attack_surface",
+        "savedPlans": 2,
+        "automatedPassed": 2,
+        "coverage": "multiple_records",
+        "controlledRepeatability": "not_established"
+      },
+      {
+        "objective": "control_authorization",
+        "savedPlans": 1,
+        "automatedPassed": 1,
+        "coverage": "single_record",
+        "controlledRepeatability": "not_established"
+      },
+      {
+        "objective": "communication_resilience",
+        "savedPlans": 2,
+        "automatedPassed": 2,
+        "coverage": "multiple_records",
+        "controlledRepeatability": "not_established"
+      }
+    ],
+    "qualityAccuracy": "not_measured",
+    "qualification": "Historical records with differing scopes/contexts are not a controlled comparison. Automated pass counts are not planning accuracy."
+  }
+}

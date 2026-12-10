@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "at": "2026-12-08T22:23:06.119Z",
+  "verifiedImage": "sha256:802eca9061987660f13e6ed23f80d220068fc351d6003b082dfbe69f715b0c3b",
+  "checks": [
+    "real maintained FUXA build verified and registered before tag publication",
+    "known image reverification preserves registry bytes",
+    "changed main.js rejected before publication",
+    "prior published image tag preserved",
+    "source registry unchanged on failure",
+    "all eight live sandbox containers unchanged"
+  ],
+  "rejection": "FUXA source verification failed: main.js differs from the reviewed source. Review/update the source profile and Joern evidence before publishing this image."
+}

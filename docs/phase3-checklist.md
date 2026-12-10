@@ -196,3 +196,13 @@ APIs; AI planning and execution are not part of this action. Evidence:
 `analysis-ui-evidence/live/workflow.json` (actual FUXA deployment).
 The actual run preserved all eight sandbox container IDs, start times and restart
 counts. Earlier phase evidence is retained.
+
+
+## Recovery-v4 source verification repair (9 December 2026)
+
+- [x] Independently reviewed recovery-v4 immutable FUXA image: all 12 selected server files and Node executable match; refreshed live Analysis reports selected_files_exact_match.
+- [x] Full regression suite: 192 backend/script and 46 frontend tests passed.
+
+Evidence: `source-verification-evidence/recovery-v4/`.
+
+- [x] Live native Refresh Analysis and plan generated, validated, saved and exported a real six-target proposal; all eight sandbox services unchanged.

@@ -52,10 +52,10 @@ const backendState = new SandboxState(() => window.crucible.sandboxes.refresh(),
     }
   }
 
-  // If a sandbox modal is currently open, re-render it with fresh data
+  // Keep the open workspace mounted; background list updates only patch runtime indicators.
   if (activeSandboxDialog && activeSandboxId && activeSandboxDialog.isConnected) {
     const active = sandboxes.find(s => s.id === activeSandboxId);
-    if (active) renderSandboxModal(activeSandboxDialog, active);
+    if (active) renderSandboxModal(activeSandboxDialog, active, {background:true});
   }
 
   if (!state.busy && view !== 'add') shell();
@@ -364,7 +364,7 @@ function startProvisioningWatcher(id) {
       }
 
       if (activeSandboxDialog && activeSandboxId === id && activeSandboxDialog.isConnected) {
-        renderSandboxModal(activeSandboxDialog, target || { id, ...live });
+        renderSandboxModal(activeSandboxDialog, target || { id, ...live }, {background:true});
       }
 
       const listElem = document.querySelector('#collection-list');
@@ -404,7 +404,7 @@ function openSandbox(id) {
     if (live && dialog.isConnected) {
       sandbox.runtimeStatus = live.runtimeStatus;
       sandbox.containers = live.containers || [];
-      renderSandboxModal(dialog, sandbox);
+      renderSandboxModal(dialog, sandbox, {background:true});
       if (live.runtimeStatus === 'provisioning') {
         startProvisioningWatcher(id);
       }
@@ -426,9 +426,28 @@ function formatPorts(publishers) {
   return JSON.stringify(publishers);
 }
 
-function renderSandboxModal(dialog, sandbox) {
+function runtimeDescription(sandbox){
+ return sandbox.runtimeStatus==='running'?((sandbox.containers||[]).some(c=>c.service==='operations')?'All required services are healthy. Open your application to control the process. The process dashboard provides read-only readings.':'All required services are healthy. Open your application to inspect it.'):sandbox.runtimeStatus==='degraded'?'One or more services need attention. Check their status or view the logs.':sandbox.runtimeStatus==='unverified'?'Services are running without health checks.':sandbox.runtimeStatus==='unknown'?'Runtime status could not be confirmed.':'Start the sandbox to run its services.';
+}
+function runtimeContainers(sandbox){return (sandbox.containers||[]).filter(c=>!c.service?.startsWith('ingress-')).map(c=>`<li class="container-item"><span>${escape(c.service===sandbox.application?.service?'Your application':({plc:'Tank controller','tank-process':'Tank process',operations:'Operations portal','modbus-conduit':'Modbus link','scada-conduit':'SCADA link'})[c.service]||c.service||c.name)}</span><span>${escape(c.state)} · ${escape(c.health||'No health check')}</span></li>`).join('');}
+function runtimeEndpoints(sandbox){const busy=['provisioning','stopping','resetting','removing','verifying','discovering','building_knowledge','planning'].includes(sandbox.runtimeStatus);return (sandbox.containers||[]).filter(c=>c.service?.startsWith('ingress-')&&c.state==='running').map(c=>{const name=c.service.replace(/^ingress-(uploaded-)?/,'').replace(/-\d+$/,'');return `<button class="secondary-button" data-endpoint="${escape(c.service)}" ${busy?'disabled':''}>${escape(name==='operations'?'Open process dashboard':'Open '+name)}</button>`;}).join('');}
+function patchSandboxRuntime(dialog,sandbox){
+ const labels={running:'Healthy',unverified:'Running · health unverified',degraded:'Needs attention',unknown:'Status unavailable',provisioning:'Starting…',stopping:'Stopping…',resetting:'Resetting…',verifying:'Checking connection…',discovering:'Discovering…',building_knowledge:'Matching security context…',planning:'Generating AI plan…',failed:'Failed',stopped:'Stopped',not_provisioned:'Not provisioned'};
+ const status=dialog.querySelector('.detail-meta strong');if(status)status.textContent=labels[sandbox.runtimeStatus]||'Status unavailable';
+ const description=dialog.querySelector('#sandbox-runtime-description');if(description)description.textContent=runtimeDescription(sandbox);
+ const list=dialog.querySelector('.container-list'),markup=runtimeContainers(sandbox);if(list&&list.innerHTML!==markup)list.innerHTML=markup;
+ const busy=['provisioning','stopping','resetting','removing','verifying','discovering','building_knowledge','planning'].includes(sandbox.runtimeStatus);
+ for(const [id,disabled] of Object.entries({'start-runtime':busy||['running','unverified'].includes(sandbox.runtimeStatus),'stop-runtime':busy||['stopped','not_provisioned'].includes(sandbox.runtimeStatus),'reset-runtime':busy,'remove-sandbox':busy||sandbox.status==='invalid','verify-infrastructure':busy||!sandbox.application||!['running','unverified','degraded'].includes(sandbox.runtimeStatus)})){const button=dialog.querySelector('#'+id);if(button)button.disabled=disabled;}
+ const endpoints=dialog.querySelector('#sandbox-endpoints'),links=runtimeEndpoints(sandbox);if(endpoints&&endpoints.innerHTML!==links){endpoints.innerHTML=links;endpoints.querySelectorAll('[data-endpoint]').forEach(button=>button.addEventListener('click',async()=>{try{await window.crucible.sandboxes.open(sandbox.id,button.dataset.endpoint);}catch(error){dialog.querySelector('#runtime-error-msg').textContent=error.message;}}));}
+}
+function captureWorkspaceScroll(dialog){return [dialog,...dialog.querySelectorAll('*')].filter(e=>e.scrollTop||e.scrollLeft).map(e=>({element:e,id:e.id,top:e.scrollTop,left:e.scrollLeft}));}
+function restoreWorkspaceScroll(dialog,positions){for(const p of positions){const target=p.element.isConnected?p.element:p.id?dialog.querySelector('#'+p.id):null;if(target){target.scrollTop=p.top;target.scrollLeft=p.left;}}}
+function renderSandboxModal(dialog, sandbox, {background=false}={}) {
   // Background refreshes must not replace a confirmation or an in-flight action.
   if (dialog.querySelector('#confirm-delete') || dialog.dataset.requestBusy === 'true') return;
+  if(dialog.sandboxRecord){Object.assign(dialog.sandboxRecord,sandbox);sandbox=dialog.sandboxRecord;}else dialog.sandboxRecord=sandbox;
+  if(background&&dialog.querySelector('.workspace-layout')){patchSandboxRuntime(dialog,sandbox);return;}
+  const scrollPositions=captureWorkspaceScroll(dialog);
   const focusedTab=dialog.contains(document.activeElement)?document.activeElement?.dataset?.workspaceTab:null;
   const previousPlanning=dialog.querySelector('#planning-workspace');
   const planningFocus=previousPlanning?.contains(document.activeElement)?document.activeElement:null;
@@ -442,11 +461,11 @@ function renderSandboxModal(dialog, sandbox) {
   const busy = ['provisioning','stopping','resetting','removing','verifying','discovering','building_knowledge','planning'].includes(sandbox.runtimeStatus);
   dialog.innerHTML = `<div class="modal-heading"><div><h2>${escape(sandbox.name)}</h2><p>${environmentName(sandbox.environment)}</p></div><button class="icon-button" data-close aria-label="Close sandbox details">${icon('close')}</button></div>
     <div class="detail-meta"><strong>${escape(labels[sandbox.runtimeStatus] || 'Status unavailable')}</strong><span>${date(sandbox.startedAt || sandbox.stagedAt)}</span></div>
-    <p>${sandbox.runtimeStatus === 'running' ? ((sandbox.containers || []).some(c=>c.service==='operations') ? 'All required services are healthy. Open your application to control the process. The process dashboard provides read-only readings.' : 'All required services are healthy. Open your application to inspect it.') : sandbox.runtimeStatus === 'degraded' ? 'One or more services need attention. Check their status or view the logs.' : sandbox.runtimeStatus === 'unverified' ? 'Services are running without health checks.' : sandbox.runtimeStatus === 'unknown' ? 'Runtime status could not be confirmed.' : 'Start the sandbox to run its services.'}</p>
+    <p id="sandbox-runtime-description">${runtimeDescription(sandbox)}</p>
     ${sandbox.runtimeError ? `<p class="error-message" role="alert">${escape(sandbox.runtimeError)}</p>` : ''}
-    <ul class="container-list">${(sandbox.containers || []).filter(c => !c.service?.startsWith('ingress-')).map(c => `<li class="container-item"><span>${escape(c.service === sandbox.application?.service ? 'Your application' : ({plc:'Tank controller','tank-process':'Tank process',operations:'Operations portal','modbus-conduit':'Modbus link','scada-conduit':'SCADA link'})[c.service] || c.service || c.name)}</span><span>${escape(c.state)} · ${escape(c.health || 'No health check')}</span></li>`).join('')}</ul>
+    <ul class="container-list">${runtimeContainers(sandbox)}</ul>
     <div class="runtime-controls"><button class="primary-button" id="start-runtime" ${busy || ['running','unverified'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Start sandbox</button><button class="secondary-button" id="stop-runtime" ${busy || ['stopped','not_provisioned'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Stop sandbox</button><button class="secondary-button" id="refresh-runtime">Check status</button></div>
-    <div class="runtime-controls">${(sandbox.containers || []).filter(c => c.service?.startsWith('ingress-') && c.state === 'running').map(c => {const name=c.service.replace(/^ingress-(uploaded-)?/, '').replace(/-\d+$/, '');return `<button class="secondary-button" data-endpoint="${escape(c.service)}" ${busy ? 'disabled' : ''}>${escape(name==='operations'?'Open process dashboard':'Open '+name)}</button>`;}).join('')}</div>
+    <div class="runtime-controls" id="sandbox-endpoints">${runtimeEndpoints(sandbox)}</div>
     ${sandbox.deploymentMode === 'fixed-industrial' || sandbox.application ? `<section class="context-note" aria-label="Infrastructure connection"><strong>Fixed industrial environment</strong><p>Your application connects to the simulated controller from the control zone.</p><p id="connection-result">${escape(({application_verified:'Application communication verified',network_verified:'Network path verified. Application integration is not confirmed.',failed:'Infrastructure connection failed.'})[sandbox.connectionVerification?.status] || 'Connection has not been checked for this run.')}</p>${sandbox.connectionVerification?.checkedAt ? `<small>Result from last check · ${date(Date.parse(sandbox.connectionVerification.checkedAt))}</small>` : ''}${sandbox.connectionVerification && sandbox.connectionVerification.status !== 'application_verified' ? `<details><summary>Connection details</summary><p>${escape(sandbox.connectionVerification.error || sandbox.connectionVerification.network?.modbus?.error || sandbox.connectionVerification.network?.scada?.error || sandbox.connectionVerification.application?.error || 'The application did not return matching process readings.')}</p></details>` : ''}<button class="secondary-button" id="verify-infrastructure" ${busy || !sandbox.application || !['running','unverified','degraded'].includes(sandbox.runtimeStatus) ? 'disabled' : ''}>Verify infrastructure connection</button></section>` : ''}
     <section id="analysis-workspace"></section>
     <section id="planning-workspace"></section>
@@ -454,14 +473,15 @@ function renderSandboxModal(dialog, sandbox) {
     ${fileDetails(sandbox.files || [])}<div id="runtime-error-msg" role="status"></div><div class="modal-actions"><button class="danger-button" id="remove-sandbox" ${busy || sandbox.status === 'invalid' ? 'disabled' : ''}>Remove sandbox</button><button class="secondary-button" data-close>Close</button></div><div id="delete-confirmation"></div>`;
   if(previousAnalysis)dialog.querySelector('#analysis-workspace').replaceWith(previousAnalysis);
   if(previousPlanning)dialog.querySelector('#planning-workspace').replaceWith(previousPlanning);
-  organizeSandboxWorkspace(dialog,focusedTab,tab=>{
-    if(tab==='planning'){const host=dialog.querySelector('#planning-workspace');if(!host.planningController)mountPlanning({sandbox,container:host,onAnalysisUpdated:result=>dialog.querySelector('#analysis-workspace')?.analysisController?.acceptResults(result)});else host.planningController.activate();}
+  organizeSandboxWorkspace(dialog,focusedTab,(tab,navigated)=>{
+    if(tab==='planning'){const host=dialog.querySelector('#planning-workspace');if(!host.planningController)mountPlanning({sandbox,container:host,onAnalysisUpdated:result=>dialog.querySelector('#analysis-workspace')?.analysisController?.acceptResults(result)});else if(navigated)host.planningController.activate();}
     if(tab==='analysis'){const host=dialog.querySelector('#analysis-workspace');if(!host.analysisController)mountKnowledge({sandbox,container:host,onPlan:()=>{dialog.querySelector('#workspace-tab-planning').click();dialog.querySelector('#planning-workspace').planningController?.showSetup();}});}
   });
   if(planningFocus?.isConnected)planningFocus.focus({preventScroll:true});
   if(analysisFocus?.isConnected)analysisFocus.focus({preventScroll:true});
   for(const details of dialog.querySelectorAll('details'))if(expanded.has(details.querySelector('summary')?.textContent.trim()))details.open=true;
   dialog.querySelector('#runtime-logs').textContent=previousLogs;
+  restoreWorkspaceScroll(dialog,scrollPositions);
   dialog.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
   dialog.querySelector('#verify-infrastructure')?.addEventListener('click', async event => {
     dialog.dataset.requestBusy='true';
@@ -492,7 +512,7 @@ function renderSandboxModal(dialog, sandbox) {
   }
   for (const action of ['start','stop','reset']) dialog.querySelector('#' + action + '-runtime').addEventListener('click', () => lifecycle(action));
   dialog.querySelector('#refresh-runtime').addEventListener('click', async () => {
-    try {Object.assign(sandbox, await window.crucible.sandboxes.runtime(sandbox.id));renderSandboxModal(dialog, sandbox);}
+    try {Object.assign(sandbox, await window.crucible.sandboxes.runtime(sandbox.id));renderSandboxModal(dialog, sandbox, {background:true});}
     catch (error) {dialog.querySelector('#runtime-error-msg').textContent = error.message;}
   });
   dialog.querySelector('#logs-runtime').addEventListener('click', async () => {

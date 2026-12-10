@@ -15,6 +15,7 @@ export function validatePlanningRequest(value){
 
 export function buildPlanningContext(knowledge,input){
  const request=validatePlanningRequest(input);
+ if(knowledge?.codeContext?.available===false&&knowledge.codeContext.runtime?.unavailable)throw new PackageError(knowledge.codeContext.runtime.unavailable,409,'PLANNING_CODE_UNAVAILABLE');
  if(knowledge?.reportType!=='security_knowledge'||knowledge.isStale||knowledge.discovery?.isStale||knowledge.discovery?.status!=='complete'||knowledge.sourceReviewOverdue)throw new PackageError('Run Discover assets and rebuild security context before generating a current plan.',409,'PLANNING_CONTEXT_STALE');
  const all=new Map(knowledge.assets.map(a=>[a.id,a]));
  for(const id of [request.originAssetId,...request.targetAssetIds]){const a=all.get(id);if(!a||a.management||a.state!=='running')fail('Planning origins and targets must be running industrial assets in this sandbox.');}

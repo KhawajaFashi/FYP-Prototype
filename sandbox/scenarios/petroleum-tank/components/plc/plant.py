@@ -40,7 +40,16 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, model.snapshot())
 
     def do_POST(self):
-        global expires
+        global expires, last
+        if self.path == '/reset':
+            # Internal PLC-only network interface; reset to configured simulation defaults.
+            if self.headers.get('Content-Length') != '2' or self.rfile.read(2) != b'{}':
+                return self.reply(400, {'error': 'Reset requires an empty JSON object'})
+            with lock:
+                model.reset()
+                last = expires = time.monotonic()
+                self.reply(200, model.snapshot())
+            return
         if self.path != '/actuators':
             return self.reply(404, {'error': 'Unknown endpoint'})
         try:

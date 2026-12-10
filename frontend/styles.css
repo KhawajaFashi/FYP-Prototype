@@ -492,3 +492,5 @@ dialog.graph-large-dialog[open]{display:flex;flex-direction:column}
 @media(max-width:850px){.planning-setup{grid-template-columns:1fr;gap:20px}.planning-target-grid{grid-template-columns:1fr 1fr}.planning-review-grid{grid-template-columns:1fr;overflow:auto}.planning-step-list{max-height:170px;min-height:100px;flex:none}.planning-step-inspector{min-height:260px;overflow:visible}.planning-step-content{overflow:visible}.planning-setup-footer>.quiet{max-width:160px}.planning-evidence{grid-template-columns:1fr}.planning-evidence>section:last-child{grid-column:auto}}
 
 .planning-evidence>section{min-width:0}.planning-evidence dd,.planning-step-content dd{min-width:0;overflow-wrap:anywhere}
+
+.planning-generated-at{font-size:10px;color:#8191a7;white-space:nowrap;line-height:1.8}.planning-plan-heading{flex-wrap:wrap}

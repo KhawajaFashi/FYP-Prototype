@@ -1,3 +1,4 @@
+import {buildVerifiedFuxa} from './fuxa-source-build.mjs';
 import path from 'node:path';
 import {readFile, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -13,6 +14,7 @@ const provenance = {upstream: 'https://github.com/NS-unina/SCASS', component: 'G
 await writeFile(path.join(scenario, 'scass-provenance.json'), JSON.stringify(provenance, null, 2));
 for (const component of ['plc', 'fuxa', 'operations', 'gateway']) {
   console.log(`Building trusted pipeline ${component} image…`);
+  if(component==='fuxa'){await buildVerifiedFuxa({tag:'crucible-pipeline-fuxa:phase1',context:path.join(scenario,'components/fuxa'),buildArgs:['--label',`io.crucible.scass-source=${provenance.sha256}`]});continue;}
   const result = await runDocker(['build', '-t', `crucible-pipeline-${component}:phase1`, '--label', `io.crucible.scass-source=${provenance.sha256}`, path.join(scenario, 'components', component)], {timeout: 600000});
   console.log(result.stderr.slice(-1200));
 }

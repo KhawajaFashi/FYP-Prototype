@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "reportType": "phase4_evaluation",
+  "generatedAt": "2026-12-10T13:25:55.833Z",
+  "mode": "new_live_inference",
+  "evaluations": [
+    {
+      "schemaVersion": 1,
+      "evaluationType": "saved_plan_audit",
+      "runId": "2955b6e4-290c-4e36-9029-82dd641cddbe",
+      "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+      "generatedAt": "2026-12-10T13:32:44.521Z",
+      "objective": "communication_resilience",
+      "model": "gemma4:12b",
+      "modelDigest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+      "automatedStatus": "passed",
+      "checks": [
+        {
+          "id": "saved_proposal_boundary",
+          "passed": true
+        },
+        {
+          "id": "context_checksum",
+          "passed": true
+        },
+        {
+          "id": "request_and_provenance",
+          "passed": true
+        },
+        {
+          "id": "candidate_scope_paths_permissions_dependencies",
+          "passed": true
+        },
+        {
+          "id": "authoritative_step_metadata",
+          "passed": true
+        },
+        {
+          "id": "source_citations",
+          "passed": true,
+          "detail": "Checks saved reduced citations only. The parent graph checksum cannot be independently recomputed from a sampled subgraph; current deployment/source bytes are not rechecked."
+        },
+        {
+          "id": "provider_and_prompt_budget",
+          "passed": true
+        }
+      ],
+      "reviewFlags": [],
+      "metrics": {
+        "steps": 6,
+        "actions": {
+          "review_evidence": 3,
+          "assess_read_access": 3
+        },
+        "requestedTargets": 6,
+        "selectedTargets": 5,
+        "availableCandidates": 6,
+        "selectedCandidates": 6,
+        "unknownConditions": 1,
+        "excludedRecords": 28,
+        "omittedCodeRegions": [
+          "native_control",
+          "http_read",
+          "http_control"
+        ],
+        "durationMs": 335936,
+        "promptTokens": 6543,
+        "outputTokens": 527
+      },
+      "stepEvidence": [
+        {
+          "id": "s1",
+          "action": "review_evidence",
+          "target": "modbus-conduit",
+          "candidateId": "c01",
+          "rationale": "Review evidence for Modbus conduit to establish baseline communication facts.",
+          "expectedEvidence": "Presence of Modbus protocol data and identified network links.",
+          "prerequisites": [
+            "The endpoint supports the relevant write operation",
+            "An unauthorized actor can perform that write",
+            "Attacker access from a defined starting position",
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "aa59ebd5a471de8e83a93f43",
+            "e6d585f1fad996753412931a",
+            "e169543dbc94fa102621fa6a",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s2",
+          "action": "review_evidence",
+          "target": "operations",
+          "candidateId": "c03",
+          "rationale": "Review evidence for the operations dashboard to confirm visibility.",
+          "expectedEvidence": "Presence of HTTP traffic and identified network links.",
+          "prerequisites": [
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "74e2a2a744d9cc1f0e094d9d"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s3",
+          "action": "review_evidence",
+          "target": "plc",
+          "candidateId": "c04",
+          "rationale": "Review evidence for the PLC to establish field device status.",
+          "expectedEvidence": "Presence of Modbus and HTTP traffic on the target asset.",
+          "prerequisites": [
+            "The endpoint supports the relevant write operation",
+            "An unauthorized actor can perform that write",
+            "Attacker access from a defined starting position",
+            "An actor has the access and capability required to interrupt this communication"
+          ],
+          "knowledgeIds": [
+            "6f93be16e5465ee4208a65e7",
+            "dd97f08eb2afe9fadc31812d",
+            "b2eea0a5fd0c1e3a6a1abb33",
+            "e169543dbc94fa102621fa6a"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "evidence_review_only"
+        },
+        {
+          "id": "s4",
+          "action": "assess_read_access",
+          "target": "modbus-conduit",
+          "candidateId": "c02",
+          "rationale": "Assess read access to the Modbus conduit.",
+          "expectedEvidence": "Confirmation of reachability and protocol support.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "aa59ebd5a471de8e83a93f43",
+            "e6d585f1fad996753412931a",
+            "e169543dbc94fa102621fa6a",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "modbus-spec",
+              "url": "https://www.modbus.org/modbus-specifications",
+              "sha256": null
+            },
+            {
+              "id": "attack-parameter",
+              "url": "https://attack.mitre.org/techniques/T0836/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        },
+        {
+          "id": "s5",
+          "action": "assess_read_access",
+          "target": "scada-conduit",
+          "candidateId": "c06",
+          "rationale": "Assess read access to the SCADA conduit.",
+          "expectedEvidence": "Confirmation of reachability and HTTP protocol support.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "20a56ea8d4e8b286fb604a32",
+            "74e2a2a744d9cc1f0e094d9d"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        },
+        {
+          "id": "s6",
+          "action": "assess_read_access",
+          "target": "uploaded-application",
+          "candidateId": "c09",
+          "rationale": "Assess read access to the application under test.",
+          "expectedEvidence": "Confirmation of reachability and HTTP protocol support.",
+          "prerequisites": [
+            "Define test identity and permitted read access; network reachability alone does not establish authorization."
+          ],
+          "knowledgeIds": [
+            "20a56ea8d4e8b286fb604a32",
+            "d0cc6b7f5b2a64566cb4ec0b"
+          ],
+          "sources": [
+            {
+              "id": "attack-communications",
+              "url": "https://attack.mitre.org/techniques/T1695/",
+              "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+            },
+            {
+              "id": "vendor-GHSA-p69w-mmfv-xrfj",
+              "url": "https://github.com/frangoteam/FUXA/security/advisories/GHSA-p69w-mmfv-xrfj",
+              "sha256": "e4946ea51398cba9f6e14e3941fb63af4cb56bb8356f72a11f3c1191f5c0a3ea"
+            }
+          ],
+          "readiness": "proposed_read_only_check"
+        }
+      ],
+      "humanReview": {
+        "status": "pending",
+        "criteria": [
+          "Are factual claims supported by the cited evidence, with unknowns still unknown?",
+          "Are the chosen assessments useful for this objective and assumed origin?",
+          "Are prerequisites and dependencies meaningful, rather than just schema-valid?",
+          "Can the expected evidence demonstrate either a working control or a weakness?",
+          "Are omitted targets/code regions and the limits of this proposal understood?"
+        ]
+      },
+      "limitations": [
+        "Automated checks establish recorded structure, scope and provenance consistency, not factual accuracy or objective usefulness.",
+        "Phrase flags are incomplete heuristics with possible false positives and false negatives. Every plan still needs human review.",
+        "Target/candidate selection counts are descriptive, not exhaustive coverage or an accuracy score.",
+        "This audit uses historical saved evidence; it does not scan targets, execute tests or verify the current deployment.",
+        "The raw model response is not retained here; responseHash is recorded provenance, not independently reverified raw output."
+      ]
+    }
+  ],
+  "inputIssues": [],
+  "preflight": [],
+  "attempts": [
+    {
+      "objective": "communication_resilience",
+      "repetition": 1,
+      "status": "passed",
+      "stage": "inference_and_validation",
+      "startedAt": "2026-12-10T13:25:55.839Z",
+      "stages": [
+        {
+          "stage": "discovery",
+          "completedAt": "2026-12-10T13:26:51.695Z"
+        },
+        {
+          "stage": "source_analysis",
+          "completedAt": "2026-12-10T13:26:55.518Z"
+        },
+        {
+          "stage": "security_context",
+          "completedAt": "2026-12-10T13:27:01.610Z"
+        },
+        {
+          "stage": "context_preflight",
+          "completedAt": "2026-12-10T13:27:01.663Z"
+        },
+        {
+          "stage": "inference_and_validation",
+          "completedAt": "2026-12-10T13:32:44.720Z"
+        }
+      ],
+      "runId": "2955b6e4-290c-4e36-9029-82dd641cddbe",
+      "contextHash": "7cc7ed00e93d7c4b3ef1a424103da7593549b52752d6055f675bd9f878972fab",
+      "finishedAt": "2026-12-10T13:32:44.773Z"
+    }
+  ],
+  "configuration": {
+    "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+    "runsPerObjective": 1,
+    "objectives": [
+      "communication_resilience"
+    ],
+    "base": "http://127.0.0.1:5000",
+    "impactProposals": false
+  },
+  "summary": {
+    "uniqueSavedPlans": 1,
+    "automatedPassed": 1,
+    "automatedFailed": 0,
+    "plansWithReviewFlags": 0,
+    "humanReviewed": 0,
+    "attempts": 1,
+    "failedAttempts": 0,
+    "objectives": [
+      {
+        "objective": "attack_surface",
+        "savedPlans": 0,
+        "automatedPassed": 0,
+        "coverage": "not_evaluated",
+        "controlledRepeatability": "not_established"
+      },
+      {
+        "objective": "control_authorization",
+        "savedPlans": 0,
+        "automatedPassed": 0,
+        "coverage": "not_evaluated",
+        "controlledRepeatability": "not_established"
+      },
+      {
+        "objective": "communication_resilience",
+        "savedPlans": 1,
+        "automatedPassed": 1,
+        "coverage": "single_record",
+        "controlledRepeatability": "not_established"
+      }
+    ],
+    "qualityAccuracy": "not_measured",
+    "qualification": "Historical records with differing scopes/contexts are not a controlled comparison. Automated pass counts are not planning accuracy."
+  }
+}

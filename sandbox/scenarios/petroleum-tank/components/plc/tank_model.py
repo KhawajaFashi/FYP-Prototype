@@ -22,6 +22,10 @@ def encode_telemetry(plant, control, counter, config):
 class TankModel:
     def __init__(self, config):
         self.config = config
+        self.reset()
+
+    def reset(self):
+        config = self.config
         self.volume = float(config['initial_volume_l'])
         self.inlet = False
         self.outlet = False
@@ -54,6 +58,10 @@ class TankModel:
 class TankControl:
     def __init__(self, config):
         self.config = config
+        self.reset()
+
+    def reset(self):
+        config = self.config
         self.tripped = False
         self.filling = True
         self.low = config['low_setpoint_pct']
@@ -66,12 +74,11 @@ class TankControl:
                 self.low, self.high = low, high
             else:
                 invalid = True
-        if level >= self.config['high_high_trip_pct']:
-            self.tripped = True
-        if reset and not fill_demand and not automatic and level <= self.config['trip_reset_below_pct']:
-            self.tripped = False
+        # This demo uses a live level interlock, not a remembered high-level latch.
+        self.tripped = level >= self.config['high_high_trip_pct']
         if automatic:
-            if level >= self.high:
+            # High receipt trip must never inhibit transfer/recovery.
+            if self.tripped or level >= self.high:
                 self.filling = False
             elif level <= self.low:
                 self.filling = True

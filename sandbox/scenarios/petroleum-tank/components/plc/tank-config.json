@@ -7,27 +7,29 @@
   "outlet_rate_l_s": 152.77777777777777,
   "low_setpoint_pct": 30,
   "high_setpoint_pct": 70,
-  "high_alarm_pct": 92.58,
-  "high_high_trip_pct": 96.29,
-  "trip_reset_below_pct": 90,
-  "low_low_pct": 10,
+  "high_alarm_pct": 80,
+  "high_high_trip_pct": 90,
+  "low_low_pct": 30,
   "actuator_watchdog_s": 3,
-  "parameter_origin": "Capacity and receipt rates: RIVM 620550001/2010 Appendix E p105. Alarm/trip: CRUCIBLE calculations using 890 m3/h and 30/15 minute margins below an assumed 6000 m3 model ceiling. Transfer rate, initial inventory, auto band, reset, low cutoff and time scale are declared lab choices; not historical Tank 912 settings or API compliance.",
+  "parameter_origin": "Capacity and receipt rates retain RIVM 620550001/2010 provenance. High alarm 80%, inlet trip 90%, low outlet cutoff 30% are explicit CRUCIBLE operator-selected demonstration choices, not API 2350 prescribed percentages or historical Tank 912 settings.",
   "sources": [
     "https://www.rivm.nl/bibliotheek/rapporten/620550001.pdf",
     "https://www.icheme.org/media/13923/buncefield-miib-final-report-volume-2a.pdf",
     "https://www.emerson.com/content/dam/emerson/es/measurement-instrumentation/technical/products/tank-gauging-systems/documents/dl-rmt-tank-gauging-81138.pdf",
     "https://www.apiwebstore.org/standards/2350"
   ],
-  "numerical_revision": "buncefield-derived-v2",
+  "numerical_revision": "buncefield-demo-recovery-v4",
   "maximum_receipt_m3_h": 890,
   "simulation_time_scale": 360,
   "threshold_design": {
-    "model_ceiling_m3": 6000,
-    "trip_margin_minutes": 15,
-    "alarm_margin_minutes": 30,
-    "rounding": "floor to 0.01 percent, leaving slightly more headroom",
-    "time_basis": "simulation seconds; watchdog and networking use wall seconds",
-    "response_time_basis": "Emerson Complete Guide to API 2350 5th Ed p17 Table2 lists 15 minutes for Category3. We borrow this educational margin, without claiming the lab meets Category3. The 30 minute alarm margin is our chosen two-times-15 warning, not a standard requirement."
-  }
+    "policy": "operator-selected educational thresholds",
+    "high_warning_pct": 80,
+    "inlet_trip_pct": 90,
+    "outlet_cutoff_pct": 30,
+    "reset": "Reset tank restores initial 50% inventory, stopped pumps, manual mode, default 30/70 auto setpoints and cleared alarms.",
+    "supersedes": "Earlier 92.58/96.29 percent calculated headroom example; capacity and flow evidence unchanged.",
+    "time_basis": "Inventory simulation seconds; controller scans and watchdog use wall seconds.",
+    "recovery": "High trip clears below90%; high warning clears below80%. Low blocks only transfer at<=30%. Blocked manual demands are discarded; the operator can start the permitted pump."
+  },
+  "high_trip_latched": false
 }

@@ -24,14 +24,15 @@ test('native FUXA project binds real Modbus tags and pointer events, not local a
  assert.match(p.devices.tank.tags.inflow.name,/m³\/h/);
  assert.match(p.devices.tank.tags.volume.name,/m³/);
  assert.equal(p.devices.tank.tags.timeScale.address,'13');
- assert.equal(p.general.version,'3.0');
+ assert.equal(p.general.version,'5.0');
  const view=p.hmi.views[0];assert.equal(view.id,'petroleum-terminal');
  assert.equal(view.items['fill-start'].property.events[0].action,'onSetValue');
- assert.equal(view.items['fill-start'].property.events[0].actoptions.variable.variableId,'fillDemand');
+ assert.equal(view.items['fill-start'].property.events.at(-1).actoptions.variable.variableId,'fillDemand');
  assert.equal(view.items['draw-start'].property.variableId,'drawDemand');
  assert.ok(!view.svgcontent.includes('<script'));assert.ok(!view.svgcontent.includes('localhost'));
- assert.ok(view.svgcontent.includes('96.29%'));
- assert.ok(view.svgcontent.includes('92.58%'));
+ assert.ok(view.svgcontent.includes('90%'));
+ assert.ok(view.svgcontent.includes('80%'));
+ assert.ok(view.svgcontent.includes('Reset tank'));assert.ok(view.svgcontent.includes('50% level, pumps OFF'));
  assert.ok(view.svgcontent.includes('Time ×360'));
 });
 test('tank operations page rejects stale, disconnected or missing data and has no separate control path',async()=>{

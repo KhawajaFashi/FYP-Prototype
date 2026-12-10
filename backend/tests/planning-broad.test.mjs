@@ -15,3 +15,10 @@ test('broad attack-surface prompt retains every relevant unknown condition and t
  const {context:c}=buildPlanningContext(fixture,{objective:'attack_surface',originAssetId:'uploaded-application',targetAssetIds:fixture.assets.filter(a=>!a.management&&a.state==='running').map(a=>a.id)});
  const unknown=rows=>[...new Set(rows.flatMap(r=>r.conditions.filter(x=>x.status==='unknown').map(x=>r.recordId+'|'+x.label)))].sort();assert.deepEqual(unknown(c.securityContext),unknown(fixture.results.filter(r=>r.status!=='not_applicable')));assert.ok(c.contextReduction.omitted.codePathIds.includes('native_control'));
 });
+
+ test('resilience context reduction retains scoped link reviews ahead of generic reads',()=>{
+ const k=structuredClone(fixture),request={objective:'communication_resilience',originAssetId:'uploaded-application',targetAssetIds:k.assets.filter(a=>!a.management&&a.state==='running').map(a=>a.id)};
+ const {context:c}=buildPlanningContext(k,request);const expected=k.links.filter(l=>l.industrialPath&&request.targetAssetIds.includes(l.source)&&request.targetAssetIds.includes(l.target));
+ assert.ok(expected.length);for(const link of expected)assert.ok(c.candidates.some(v=>v.action==='review_link_dependency'&&v.linkId===link.id),link.id);
+ assert.ok(c.contextReduction.measurement.bytes<=17400);assert.ok(!c.knownReachablePaths.some(p=>p.source==='uploaded-application'&&p.target==='plc'));assert.ok(c.candidates.every(v=>!v.impact.endsWith('_proposal')));
+ });

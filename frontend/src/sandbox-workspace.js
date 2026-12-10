@@ -28,11 +28,11 @@ export function organizeSandboxWorkspace(dialog, focusedTab=null,onSelect=()=>{}
   move('#remove-sandbox','maintenance');move('#delete-confirmation','maintenance');
   const foot=dialog.querySelector('.modal-actions');if(foot)foot.classList.add('workspace-footer');
   layout.append(nav,main);heading.after(layout);
-  function select(id,focus=false){
+  function select(id,focus=false,navigated=true){
     dialog.dataset.workspaceTab=panels.has(id)?id:'overview';
     for(const button of nav.children){const active=button.dataset.workspaceTab===dialog.dataset.workspaceTab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;if(active&&focus)button.focus();}
     for(const [key,panel] of panels)panel.hidden=key!==dialog.dataset.workspaceTab;
-    onSelect(dialog.dataset.workspaceTab);
+    onSelect(dialog.dataset.workspaceTab,navigated);
   }
   nav.addEventListener('click',event=>{const button=event.target.closest('[data-workspace-tab]');if(button)select(button.dataset.workspaceTab);});
   nav.addEventListener('keydown',event=>{
@@ -41,5 +41,5 @@ export function organizeSandboxWorkspace(dialog, focusedTab=null,onSelect=()=>{}
     const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(['ArrowUp','ArrowLeft'].includes(event.key)?-1:1)+buttons.length)%buttons.length;
     select(buttons[next].dataset.workspaceTab,true);
   });
-  select(selected,Boolean(focused));
+  select(selected,Boolean(focused),false);
 }

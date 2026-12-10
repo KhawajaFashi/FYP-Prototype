@@ -38,7 +38,8 @@
     "test:phase3:joern": "node scripts/verify-joern.mjs",
     "test:phase4": "node scripts/verify-planning-workflow.mjs",
     "test:planning:workflow": "node scripts/verify-planning-workflow.mjs",
-    "test:planning:ui": "node scripts/verify-planning-inline.mjs"
+    "test:planning:ui": "node scripts/verify-planning-inline.mjs",
+    "evaluate:phase4": "node scripts/evaluate-phase4.mjs"
   },
   "keywords": [],
   "author": "",

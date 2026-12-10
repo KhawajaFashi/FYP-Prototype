@@ -8,3 +8,14 @@ test('changed or removed target assets stop the workflow before inference',async
 test('closing during refresh prevents later stages and model generation',async()=>{const x=setup();let active=true;x.api.discover=async()=>{active=false;return {status:'complete'};};await assert.rejects(runPlanningWorkflow({api:x.api,id:'lab',request,mode:'refresh',isActive:()=>active}),/closed/);assert.equal(x.calls.length,0);});
 
 test('a refreshed Analysis result is handed back to the workspace before planning',async()=>{const x=setup();let result;await runPlanningWorkflow({api:x.api,id:'lab',request,mode:'refresh',onAnalysisUpdated:value=>{result=value;assert.ok(!x.calls.includes('plan'));}});assert.equal(result.report,x.k);assert.equal(result.analysis.runId,'a');});
+
+ test('refresh preserves the specific source-check failure and never starts inference',async()=>{
+ const x=setup();x.k.codeContext={...x.k.codeContext,available:false,runtime:{unavailable:'Runtime image needs source review; repeating discovery will not resolve this.'}};
+ await assert.rejects(runPlanningWorkflow({api:x.api,id:'lab',request,mode:'refresh'}),/repeating discovery will not resolve/);
+ assert.deepEqual(x.calls,['discover','analyse','knowledge']);
+ });
+ test('incomplete refreshed analysis directs to evidence instead of a refresh loop',async()=>{
+ const x=setup();x.k.isStale=true;
+ await assert.rejects(runPlanningWorkflow({api:x.api,id:'lab',request,mode:'refresh'}),/Open Analysis > Evidence/);
+ assert.ok(!x.calls.includes('plan'));
+ });

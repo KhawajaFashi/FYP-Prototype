@@ -1,0 +1,37 @@
+{
+  "reviewDate": "2026-12-09",
+  "highTripLatches": false,
+  "highTripClearsBelowPct": 90,
+  "warningClearsBelowPct": 80,
+  "lowCutoffPct": 30,
+  "resetRestores": {
+    "levelPct": 50,
+    "pumpRequests": false,
+    "automatic": false,
+    "alarmFlags": false,
+    "autoSetpoints": [
+      30,
+      70
+    ]
+  },
+  "controllerTestsPassed": 14,
+  "regressionTestsPassed": 234,
+  "nativeWorkflowChecksPassed": 15,
+  "savedSandboxChecksPassed": 6,
+  "liveHealthyServices": 8,
+  "savedState": {
+    "level": 50,
+    "inflow": 0,
+    "outflow": 0,
+    "fillDemand": 0,
+    "drawDemand": 0,
+    "automatic": 0,
+    "trip": 0,
+    "highAlarm": 0,
+    "lowAlarm": 0,
+    "plantOnline": 1,
+    "plcLink": 5,
+    "scan": 129
+  },
+  "audio": "Native browser tests verified sound generation at high warning and no further scheduled tones after reset; physical speaker settings are user controlled."
+}

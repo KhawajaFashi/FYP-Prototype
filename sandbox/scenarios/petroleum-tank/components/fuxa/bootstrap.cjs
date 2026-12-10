@@ -16,6 +16,7 @@ child.on('exit',code=>process.exit(code||0));
    if(data.devices?.tank)throw Error('Reserved tank device exists without the managed view. Import project.json explicitly.');
    const configured={...data,general:project.general,server:project.server,
     devices:{...data.devices,...project.devices},
+    alarms:[...(data.alarms||[]).filter(a=>a.name!=='TK-101 level protection'),...project.alarms],
     hmi:{...data.hmi,layout:project.hmi.layout,views:[...(data.hmi?.views||[]),...project.hmi.views]}};
    const response=await fetch('http://127.0.0.1:1881/api/project',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(configured)});
    if(!response.ok)throw Error('FUXA project import failed');

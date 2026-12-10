@@ -18,7 +18,7 @@ const calls=[],flags={partial:false,lateInitial:false,lateGraph:false};const del
 const server=http.createServer(async(req,res)=>{calls.push(req.method+' '+req.url);res.setHeader('Content-Type','application/json');const send=data=>res.end(JSON.stringify(data));
  if(req.url==='/api/planner/status')return send({available:true,model:'fixture-model'});
  if(req.url.endsWith('/plans/latest')){if(mockPlan)return send(mockPlan);res.statusCode=404;return send({error:'No saved fixture plan',code:'NO_PLAN'});}
- if(req.method==='POST'&&req.url.endsWith('/plans')){let body='';for await(const chunk of req)body+=chunk;await delay(flags.planDelay||120);mockPlan={...structuredClone(planFixture),request:JSON.parse(body),knowledgeRunId:knowledge.runId,isStale:false};return send(mockPlan);}
+ if(req.method==='POST'&&req.url.endsWith('/plans')){let body='';for await(const chunk of req)body+=chunk;await delay(flags.planDelay||120);mockPlan={...structuredClone(planFixture),request:JSON.parse(body),knowledgeRunId:knowledge.runId,capturedAt:new Date().toISOString(),isStale:false};return send(mockPlan);}
  if(req.url==='/health')return send({status:'ok'});
  if(req.url==='/api/sandboxes')return send({sandboxes:[record]});
  if(req.url.endsWith('/runtime'))return send(record);
@@ -79,6 +79,23 @@ try{
  });
  await check('A running proposal survives sidebar navigation and background status refresh',async()=>{
  flags.planDelay=2500;await page.locator('#planning-workspace').evaluate(e=>e.dataset.testInstance='preserved');const start=calls.length;await page.locator('#generate-plan').click();assert.equal(await page.locator('#planning-workspace').evaluate(e=>e.planningController.getState().busy),true);await page.getByRole('tab',{name:'Overview',exact:true}).first().click();await page.getByRole('button',{name:'Check status',exact:true}).click();await page.getByRole('tab',{name:'AI planning',exact:true}).click();assert.equal(await page.locator('#planning-workspace').getAttribute('data-test-instance'),'preserved');await page.getByText('AI plan generated and validated for review. Nothing was executed.',{exact:true}).waitFor();assert.equal(calls.slice(start).filter(c=>c.endsWith('/plans')&&c.startsWith('POST')).length,1);assert.equal(await page.locator('dialog[open]').count(),1);flags.planDelay=0;assert.deepEqual(errors,[]);
+ });
+
+ const refreshOpenWorkspace=async()=>{record.runtimeStatus=record.runtimeStatus==='degraded'?'running':'degraded';const label=record.runtimeStatus==='degraded'?'Needs attention':'Healthy';await page.evaluate(()=>document.querySelector('button[data-action="refresh"]').click());await page.waitForFunction(label=>document.querySelector('.sandbox-workspace .detail-meta strong')?.textContent===label,label);};
+ await check('Background list refresh preserves the actual plan inspector, scroll and selection',async()=>{
+ await page.getByRole('tab',{name:'Plan',exact:true}).click();await page.locator('[data-plan-step="1"]').click();await delay(200);
+ const before=await page.locator('.planning-step-content').evaluate(e=>{e.style.height='85px';e.style.flex='none';e.style.overflow='auto';e.scrollTop=95;e.tabIndex=0;e.focus({preventScroll:true});window.refreshScrollElement=e;return e.scrollTop;});assert.ok(before>0);
+ await refreshOpenWorkspace();const after=await page.locator('.planning-step-content').evaluate(e=>({same:e===window.refreshScrollElement,top:e.scrollTop,focus:e===document.activeElement}));assert.equal(after.same,true);assert.equal(after.top,before);assert.equal(after.focus,true);assert.equal(await page.locator('#planning-workspace').evaluate(e=>e.planningController.getState().step),1);await screenshot('plan-scroll-preserved');
+ });
+ await check('Overview, Services and Analysis keep their mounted panels and scroll during list refresh',async()=>{
+ for(const label of ['Overview','Services','Analysis']){
+  await page.getByRole('tab',{name:label,exact:true}).first().click();const before=await page.locator('.sandbox-workspace .workspace-content').evaluate(e=>{const spacer=document.createElement('div');spacer.className='refresh-scroll-spacer';spacer.style.height='900px';e.querySelector(':scope > section:not([hidden])').append(spacer);e.style.overflow='auto';e.style.maxHeight='180px';e.scrollTop=90;window.refreshPanel=e;return e.scrollTop;});assert.ok(before>0,label);
+  await refreshOpenWorkspace();const after=await page.locator('.sandbox-workspace .workspace-content').evaluate(e=>({same:e===window.refreshPanel,top:e.scrollTop}));assert.equal(after.same,true,label);assert.equal(after.top,before,label);await page.locator('.sandbox-workspace .workspace-content').evaluate(e=>{e.querySelectorAll('.refresh-scroll-spacer').forEach(n=>n.remove());e.style.overflow='';e.style.maxHeight='';e.scrollTop=0;});
+ }
+ });
+ await check('Saved plan age changes neither the generation timestamp nor display expiry warnings',async()=>{
+ await page.getByRole('tab',{name:'AI planning',exact:true}).click();await page.getByRole('tab',{name:'Plan',exact:true}).click();const label=await page.locator('#plan-generated-at').innerText();assert.ok(label.startsWith('Generated '));mockPlan.isStale=true;mockPlan.evidenceQualification={mode:'snapshot_based'};
+ await page.getByRole('tab',{name:'Analysis',exact:true}).click();await page.getByRole('tab',{name:'AI planning',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#planning-workspace')?.planningController.getState().plan.isStale===true);assert.equal(await page.locator('#plan-generated-at').innerText(),label);const body=await page.locator('#planning-pane').innerText();assert.ok(!/outdated|aged during|refresh before|Snapshot-based/i.test(body));await screenshot('plan-generated-time');assert.deepEqual(errors,[]);
  });
  evidence.passed=true;
 }catch(error){evidence.error=error.stack;console.error(error);if(page)await screenshot('failure').catch(()=>{});process.exitCode=1;}

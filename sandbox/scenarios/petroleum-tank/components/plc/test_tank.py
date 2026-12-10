@@ -11,7 +11,7 @@ class TankTests(unittest.TestCase):
         model.volume=6000000
         model.inlet=True
         registers=encode_telemetry(model.snapshot(),TankControl(config),65535,config)
-        self.assertEqual(registers,[10000,550,0,65535,3000,7000,9258,9629,6000,6000,0,3,360,890])
+        self.assertEqual(registers,[10000,550,0,65535,3000,7000,8000,9000,6000,6000,0,3,360,890])
         with self.assertRaises(ValueError):
             encode_telemetry(model.snapshot(),TankControl(config),65536,config)
 
@@ -52,21 +52,37 @@ class TankTests(unittest.TestCase):
         self.assertEqual(model.volume,0)
         self.assertAlmostEqual(model.unserved,600000)
 
-    def test_calculated_alarm_headroom_and_conservative_rounding(self):
-        self.assertEqual(config['high_high_trip_pct'],96.29)
-        self.assertEqual(config['high_alarm_pct'],92.58)
-        # Independent expected volumes: 890 m3/h * 15/60 = 222.5 m3.
-        trip=6000*(1-config['high_high_trip_pct']/100)
-        alarm=6000*(1-config['high_alarm_pct']/100)
-        self.assertAlmostEqual(trip,222.6)
-        self.assertAlmostEqual(alarm,445.2)
-        self.assertGreaterEqual(trip,222.5)
-        self.assertGreaterEqual(alarm,445)
+    def test_operator_selected_thresholds_are_not_standard_percentages(self):
+        self.assertEqual(config['high_alarm_pct'],80)
+        self.assertEqual(config['high_high_trip_pct'],90)
+        self.assertEqual(config['low_low_pct'],30)
+        self.assertIn('operator-selected',config['parameter_origin'])
+
+    def test_warning_and_critical_boundaries_and_independent_recovery(self):
+        c=TankControl(config)
+        self.assertFalse(c.step(79.99,True,False)['high_alarm'])
+        warning=c.step(80,True,False)
+        self.assertTrue(warning['high_alarm']);self.assertTrue(warning['fill'])
+        self.assertFalse(warning['tripped'])
+        self.assertTrue(c.step(89.99,True,False)['fill'])
+        trip=c.step(90,True,True)
+        self.assertTrue(trip['tripped']);self.assertFalse(trip['fill']);self.assertTrue(trip['draw'])
+        self.assertTrue(c.step(85,False,True)['draw'])
+        self.assertFalse(c.step(30,False,True)['draw'])
+        self.assertFalse(c.step(29.99,False,True)['draw'])
+        self.assertFalse(c.step(29.99,False,False)['tripped'])
+        recovery=c.step(29.99,True,True)
+        self.assertTrue(recovery['fill']);self.assertFalse(recovery['draw'])
+
+    def test_auto_recovers_after_trip_even_with_old_filling_state(self):
+        c=TankControl(config);c.tripped=True;c.filling=False
+        self.assertTrue(c.step(85,False,False,automatic=True)['draw'])
+        self.assertFalse(c.step(30,False,False,automatic=True)['draw'])
 
     def test_manual_demands_and_low_level_protection(self):
         controller=TankControl(config)
         self.assertTrue(controller.step(50,True,False)['fill'])
-        self.assertFalse(controller.step(10,False,True)['draw'])
+        self.assertFalse(controller.step(30,False,True)['draw'])
 
     def test_automatic_hysteresis(self):
         controller=TankControl(config)
@@ -75,16 +91,28 @@ class TankTests(unittest.TestCase):
         self.assertTrue(controller.step(50,False,False,True)['draw'])
         self.assertTrue(controller.step(30,False,False,True)['fill'])
 
-    def test_high_high_trip_and_reset_permissives(self):
+    def test_high_interlock_clears_and_low_level_permits_receipt(self):
         controller=TankControl(config)
-        self.assertFalse(controller.step(96.28,True,False)['tripped'])
-        result=controller.step(96.29,True,False)
-        self.assertTrue(result['tripped'])
-        self.assertFalse(result['fill'])
-        self.assertTrue(controller.step(89,True,False,reset=True)['tripped'])
-        self.assertTrue(controller.step(89,False,False,automatic=True,reset=True)['tripped'])
-        self.assertTrue(controller.step(91,False,False,reset=True)['tripped'])
-        self.assertFalse(controller.step(89,False,False,reset=True)['tripped'])
+        self.assertTrue(controller.step(90,True,True)['tripped'])
+        for level in [89.99,79,60,29]:
+            state=controller.step(level,True,True)
+            self.assertFalse(state['tripped'])
+            self.assertTrue(state['fill'])
+            self.assertEqual(state['draw'],level>30)
+            self.assertEqual(state['high_alarm'],level>=80)
+
+    def test_reset_restores_process_and_controller_defaults(self):
+        model=TankModel(config);control=TankControl(config)
+        model.inlet=model.outlet=True;model.volume=1740000;model.spilled=100
+        control.tripped=True;control.low=35;control.high=75;control.filling=False
+        model.reset();control.reset()
+        self.assertEqual(model.snapshot()['level_pct'],50)
+        self.assertFalse(model.inlet);self.assertFalse(model.outlet)
+        self.assertEqual(model.spilled,0)
+        self.assertEqual((control.low,control.high),(30,70))
+        self.assertFalse(control.tripped)
+        state=control.step(50,False,False)
+        self.assertFalse(any(state[k] for k in ['fill','draw','tripped','high_alarm','low_alarm']))
 
     def test_invalid_setpoints_retain_last_valid_pair(self):
         controller=TankControl(config)

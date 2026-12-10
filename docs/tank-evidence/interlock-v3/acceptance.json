@@ -1,0 +1,21 @@
+{
+  "reviewDate": "2026-12-09",
+  "thresholds": {
+    "highWarningPct": 80,
+    "inletTripPct": 90,
+    "outletCutoffPct": 30,
+    "receiptResetMaxPct": 80
+  },
+  "controllerTestsPassed": 13,
+  "regressions": {
+    "backendAndScripts": 190,
+    "frontend": 44
+  },
+  "nativeWorkflowChecksPassed": 14,
+  "savedSandboxChecksPassed": 4,
+  "liveHealthyServices": 8,
+  "liveLevelPct": 50,
+  "livePumpsStopped": true,
+  "audioVerification": "Browser Web Audio oscillator scheduling verified after a trusted button click. Physical speaker volume remains user-controlled.",
+  "limits": "Operator-selected educational thresholds, not API 2350 prescribed percentages. Sampled accelerated simulation can slightly overshoot a threshold."
+}

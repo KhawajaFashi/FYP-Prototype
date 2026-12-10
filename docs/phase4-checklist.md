@@ -33,6 +33,16 @@ The 7 December live result below remains valid historical evidence for three-tar
 
 [Workspace guide](planning-workspace.md) · [Mock interaction evidence](planning-inline-evidence/mock-workflow.json) · [Live read-only evidence](planning-inline-evidence/live/workflow.json). No new inference, discovery or deployment was needed for this UI-only acceptance.
 
+## Workspace refresh correction
+
+- [x] Background list refreshes patch runtime indicators without rebuilding the open workspace.
+- [x] Plan inspector scroll, focus and selected step survive refresh; Overview, Services and Analysis panel scroll is preserved.
+- [x] Saved plans show generation timestamps instead of time-based expiry badges/banners.
+- [x] Backend evidence checks and exported provenance remain intact.
+- [x] All 20 native UI checks passed, including the dedicated background-refresh and timestamp regressions.
+
+[Refresh regression evidence](workspace-refresh-evidence/mock-workflow.json).
+
 ## Evidence handoff
 
 - [x] Consume fresh Phase 2 Nmap/Zeek facts and Phase 3 reviewed security knowledge.
@@ -95,3 +105,47 @@ This is not a universal attack planner or a vulnerability-confirmation result. S
 Attack execution, action adapters, runtime authorization, rollback and execution-result collection belong to a separate phase and remain unimplemented here.
 
 [Simple demonstration and architecture guide](phase4-ai-planning.md).
+
+
+## Recovery-v4 source verification repair (9 December 2026)
+
+- [x] Preserve source-verification failure in planning instead of recommending another refresh; incomplete refreshed evidence directs to Analysis > Evidence. Regression guards retain rejection of unreviewed images and changed files.
+- [x] Full regression suite: 192 backend/script and 46 frontend tests passed.
+
+Evidence: `source-verification-evidence/recovery-v4/`.
+
+- [x] Live native Refresh Analysis and plan generated, validated, saved and exported a real six-target proposal; all eight sandbox services unchanged.
+
+
+## Evaluation layer (10 December 2026)
+
+- [x] Add a default offline audit of retained real plans, plus explicitly requested local live evaluation.
+- [x] Recheck context/provenance, authoritative prerequisites and references, candidate validation, graph citations and provider budget.
+- [x] Separate structural validation from model-claim flags and pending human judgement.
+- [x] Show missing objective runs without an accuracy or exhaustive-coverage claim.
+- [x] Deduplicate exports and detect conflicting copies of a saved run.
+- [x] Serialize all three objectives/repetitions, retain failed attempts and reject reused or mismatched plan returns.
+- [x] Add readable HTML/JSON reports and verify claim/evidence sections and compact layout in a native viewer.
+- [x] Preserve the default 2 MiB planning-response bound; use a separate capped 16 MiB Analysis allowance in the evaluator.
+
+See [evaluation commands, scope and limits](phase4-evaluation.md) and [historical report](phase4-evaluation-evidence/baseline-2026-12-10/report.html). New real resilience acceptance and final regression totals are recorded separately below when complete.
+
+- [x] Real evaluation exposed generic candidate ordering dropping resilience link reviews; prioritize scoped dependency reviews for this objective.
+- [x] Preserve all five maintained industrial links in the bounded resilience prompt without introducing direct attacker paths.
+- [x] Distinguish resilience candidate gaps from model selection gaps in human-review flags.
+- [x] Final deterministic suite: 228 backend/script + 46 frontend tests passed (274 total).
+
+
+### Final real-model evaluation acceptance (10 December 2026)
+
+- [x] Corrected real Gemma run selected five link-dependency reviews and one evidence review; all six steps remain unexecuted.
+- [x] 17,087-byte context, 6,458 actual prompt tokens, 583 output tokens, 341.181 seconds inference.
+- [x] Source/deployment revalidation passed; clock-aged observations remain snapshot-qualified in saved provenance.
+- [x] All eight sandbox IDs, start times and restart counts stayed unchanged after service startup and throughout evaluation.
+- [x] Combined report: five real saved plans across all three objectives; five automated passes, two human-review flags, zero human accuracy ratings.
+- [x] Retain one failed transport attempt, the accepted generic-read resilience result, and the corrected dependency-focused result separately.
+- [x] Native combined-report checks passed: review flags, expandable step evidence, compact layout and renderer errors.
+
+[Combined report](phase4-evaluation-evidence/combined-2026-12-10/report.html) | [Live acceptance](phase4-evaluation-evidence/combined-2026-12-10/acceptance.json) | [Regression evidence](phase4-evaluation-evidence/verification.json).
+
+This establishes the evaluator and maintained resilience-priority correction, not universal accuracy or controlled repeatability. Human factual/usefulness review and a controlled comparative study remain open work.

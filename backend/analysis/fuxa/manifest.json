@@ -27,8 +27,24 @@
         "readerExecutableSha256": "94efd062ed066c1a0b332e18249859c905e920eeada5df55d24c99b919629a90",
         "method": "docker cp from never-started network-none image; Node executable bytes equal primary reviewed image",
         "reviewedAt": "2026-12-06"
+      },
+      {
+        "imageId": "sha256:d72b37ffdea30e8a8aebe73a324a0c4652c02f93067dbb99024fe7784355f886",
+        "selectedFiles": "All twelve approved file SHA-256 values equal this manifest",
+        "readerExecutableSha256": "94efd062ed066c1a0b332e18249859c905e920eeada5df55d24c99b919629a90",
+        "method": "Docker cp from never-started network-none container; no image code executed",
+        "reviewedAt": "2026-12-09",
+        "reason": "Tank recovery-v4 changes project/bootstrap/client alarm helper; selected server source and Node executable unchanged"
+      },
+      {
+        "imageId": "sha256:802eca9061987660f13e6ed23f80d220068fc351d6003b082dfbe69f715b0c3b",
+        "selectedFiles": "All twelve approved file SHA-256 values equal this manifest",
+        "readerExecutableSha256": "94efd062ed066c1a0b332e18249859c905e920eeada5df55d24c99b919629a90",
+        "method": "Docker cp from never-started network-none container; exact selected source and reviewed Node executable hashes; no image code executed",
+        "reviewedAt": "2026-12-08"
       }
-    ]
+    ],
+    "readerExecutableSha256": "94efd062ed066c1a0b332e18249859c905e920eeada5df55d24c99b919629a90"
   },
   "capturedAt": "2026-12-06T08:54:04.570Z",
   "license": "MIT",

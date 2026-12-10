@@ -49,3 +49,8 @@ Phase 5/execution, action adapters, runtime approval and execution-result eviden
 Current evidence and exact verification results are linked from [the Phase 4 checklist](phase4-checklist.md).
 
 The local model has an eight-minute inference limit; the Node and Electron request deadlines allow additional response/validation time. A model timeout is reported explicitly, and an earlier saved proposal is never presented as the failed request's new result.
+
+
+## Evaluation
+
+Use `npm run evaluate:phase4` to audit retained real proposals without running the model. Explicit `--live --sandbox <UUID>` mode performs fresh multi-objective evaluations. Structural checks, phrase-review flags, inference failures and pending human judgement are reported separately. See [Phase 4 evaluation](phase4-evaluation.md).

@@ -1,0 +1,541 @@
+{
+  "at": "2026-12-08T19:47:44.377Z",
+  "checks": [
+    {
+      "name": "Native CRUCIBLE stages and starts the petroleum FUXA application in eight owned services",
+      "passed": true
+    },
+    {
+      "name": "Native FUXA renders bound tank graphics, actual readings and its Modbus connection indicator",
+      "passed": true
+    },
+    {
+      "name": "Published capacity, physical flow conversion and explicit time scale agree across process, Modbus and FUXA",
+      "passed": true
+    },
+    {
+      "name": "FUXA receipt pump command reaches PLC and separate process; live level and native tank fill rise",
+      "passed": true
+    },
+    {
+      "name": "FUXA transfer pump command produces outlet flow and a falling inventory",
+      "passed": true
+    },
+    {
+      "name": "Low outlet cutoff permits operator receipt recovery without trapping the tank",
+      "passed": true
+    },
+    {
+      "name": "Automatic inventory control switches from receipt to transfer at the configured upper setpoint",
+      "passed": true
+    },
+    {
+      "name": "Native FUXA high alarm at 80 percent produces an enabled audible signal before the 90 percent trip",
+      "passed": true
+    },
+    {
+      "name": "High trip clears during draining; receipt recovers at 60 percent and at the low cutoff without a manual unlatch",
+      "passed": true
+    },
+    {
+      "name": "One native reset click restores 50 percent, manual mode, stopped requests, defaults and silent cleared alarms",
+      "passed": true
+    },
+    {
+      "name": "A broken Modbus conduit changes the native FUXA status to offline/stale and recovery restores live scans",
+      "passed": true
+    },
+    {
+      "name": "Controller failure de-energizes the model through its actuator watchdog",
+      "passed": true
+    },
+    {
+      "name": "Process-link failure is distinct from a healthy Modbus link and recovery clears held commands",
+      "passed": true
+    },
+    {
+      "name": "Discovery inventories the separate Level-0 process without granting FUXA a direct process path",
+      "passed": true
+    },
+    {
+      "name": "Reset restores the documented 50 percent inventory, stopped pumps, native FUXA view and verified communication",
+      "passed": true
+    }
+  ],
+  "numericalRevision": "buncefield-demo-recovery-v4",
+  "parameters": {
+    "scenario": "petroleum-tank-v1",
+    "description": "Atmospheric petroleum terminal receipt and transfer tank: educational software emulation",
+    "capacity_l": 6000000,
+    "initial_volume_l": 3000000,
+    "inlet_rate_l_s": 152.77777777777777,
+    "outlet_rate_l_s": 152.77777777777777,
+    "low_setpoint_pct": 30,
+    "high_setpoint_pct": 70,
+    "high_alarm_pct": 80,
+    "high_high_trip_pct": 90,
+    "low_low_pct": 30,
+    "actuator_watchdog_s": 3,
+    "parameter_origin": "Capacity and receipt rates retain RIVM 620550001/2010 provenance. High alarm 80%, inlet trip 90%, low outlet cutoff 30% are explicit CRUCIBLE operator-selected demonstration choices, not API 2350 prescribed percentages or historical Tank 912 settings.",
+    "sources": [
+      "https://www.rivm.nl/bibliotheek/rapporten/620550001.pdf",
+      "https://www.icheme.org/media/13923/buncefield-miib-final-report-volume-2a.pdf",
+      "https://www.emerson.com/content/dam/emerson/es/measurement-instrumentation/technical/products/tank-gauging-systems/documents/dl-rmt-tank-gauging-81138.pdf",
+      "https://www.apiwebstore.org/standards/2350"
+    ],
+    "numerical_revision": "buncefield-demo-recovery-v4",
+    "maximum_receipt_m3_h": 890,
+    "simulation_time_scale": 360,
+    "threshold_design": {
+      "policy": "operator-selected educational thresholds",
+      "high_warning_pct": 80,
+      "inlet_trip_pct": 90,
+      "outlet_cutoff_pct": 30,
+      "reset": "Reset tank restores initial 50% inventory, stopped pumps, manual mode, default 30/70 auto setpoints and cleared alarms.",
+      "supersedes": "Earlier 92.58/96.29 percent calculated headroom example; capacity and flow evidence unchanged.",
+      "time_basis": "Inventory simulation seconds; controller scans and watchdog use wall seconds.",
+      "recovery": "High trip clears below90%; high warning clears below80%. Low blocks only transfer at<=30%. Blocked manual demands are discarded; the operator can start the permitted pump."
+    },
+    "high_trip_latched": false
+  },
+  "commands": "All operator commands in these checks are real pointer clicks on native FUXA SVG controls.",
+  "sandboxId": "55ea41de-ada7-4d7a-aca9-51400f427292",
+  "fuxaUrl": "http://127.0.0.1:32822",
+  "numericalContract": {
+    "model": {
+      "scenario": "petroleum-tank-v1",
+      "volume_l": 3000000,
+      "capacity_l": 6000000,
+      "level_pct": 50,
+      "inlet_l_s": 0,
+      "outlet_l_s": 0,
+      "inlet_open": false,
+      "outlet_open": false,
+      "tick": 144,
+      "spilled_l": 0,
+      "unserved_l": 0,
+      "numerical_revision": "buncefield-demo-recovery-v4",
+      "simulation_time_scale": 360
+    },
+    "fuxa": {
+      "lowAlarm": false,
+      "level": 50,
+      "inflow": 0,
+      "outflow": 0,
+      "scan": 66,
+      "volume": 3000,
+      "capacity": 6000,
+      "schema": 3,
+      "timeScale": 360,
+      "designMaxFlow": 890,
+      "fillDemand": false,
+      "drawDemand": false,
+      "fillRunning": false,
+      "drawRunning": false,
+      "automatic": false,
+      "trip": false,
+      "highAlarm": false,
+      "plantOnline": true,
+      "plcLink": 5
+    }
+  },
+  "receipt": {
+    "lowAlarm": false,
+    "level": 52.32,
+    "inflow": 550,
+    "outflow": 0,
+    "scan": 76,
+    "volume": 3139,
+    "capacity": 6000,
+    "schema": 3,
+    "timeScale": 360,
+    "designMaxFlow": 890,
+    "fillDemand": true,
+    "drawDemand": false,
+    "fillRunning": true,
+    "drawRunning": false,
+    "automatic": false,
+    "trip": false,
+    "highAlarm": false,
+    "plantOnline": true,
+    "plcLink": 5
+  },
+  "transfer": {
+    "lowAlarm": false,
+    "level": 52.31,
+    "inflow": 0,
+    "outflow": 550,
+    "scan": 90,
+    "volume": 3139,
+    "capacity": 6000,
+    "schema": 3,
+    "timeScale": 360,
+    "designMaxFlow": 890,
+    "fillDemand": false,
+    "drawDemand": true,
+    "fillRunning": false,
+    "drawRunning": true,
+    "automatic": false,
+    "trip": false,
+    "highAlarm": false,
+    "plantOnline": true,
+    "plcLink": 5
+  },
+  "lowCutoff": {
+    "lowAlarm": true,
+    "level": 29.98,
+    "inflow": 0,
+    "outflow": 0,
+    "scan": 150,
+    "volume": 1799,
+    "capacity": 6000,
+    "schema": 3,
+    "timeScale": 360,
+    "designMaxFlow": 890,
+    "fillDemand": false,
+    "drawDemand": false,
+    "fillRunning": false,
+    "drawRunning": false,
+    "automatic": false,
+    "trip": false,
+    "highAlarm": false,
+    "plantOnline": true,
+    "plcLink": 5
+  },
+  "automatic": {
+    "lowAlarm": false,
+    "level": 70.28,
+    "inflow": 0,
+    "outflow": 550,
+    "scan": 250,
+    "volume": 4217,
+    "capacity": 6000,
+    "schema": 3,
+    "timeScale": 360,
+    "designMaxFlow": 890,
+    "fillDemand": false,
+    "drawDemand": false,
+    "fillRunning": false,
+    "drawRunning": true,
+    "automatic": true,
+    "trip": false,
+    "highAlarm": false,
+    "plantOnline": true,
+    "plcLink": 5
+  },
+  "warning": {
+    "lowAlarm": false,
+    "level": 80.02,
+    "inflow": 550,
+    "outflow": 0,
+    "scan": 291,
+    "volume": 4801,
+    "capacity": 6000,
+    "schema": 3,
+    "timeScale": 360,
+    "designMaxFlow": 890,
+    "fillDemand": true,
+    "drawDemand": false,
+    "fillRunning": true,
+    "drawRunning": false,
+    "automatic": false,
+    "trip": false,
+    "highAlarm": true,
+    "plantOnline": true,
+    "plcLink": 5
+  },
+  "trip": {
+    "lowAlarm": false,
+    "level": 90.24,
+    "inflow": 0,
+    "outflow": 0,
+    "scan": 313,
+    "volume": 5415,
+    "capacity": 6000,
+    "schema": 3,
+    "timeScale": 360,
+    "designMaxFlow": 890,
+    "fillDemand": false,
+    "drawDemand": false,
+    "fillRunning": false,
+    "drawRunning": false,
+    "automatic": false,
+    "trip": true,
+    "highAlarm": true,
+    "plantOnline": true,
+    "plcLink": 5
+  },
+  "clearedAt60": {
+    "lowAlarm": false,
+    "level": 60.95,
+    "inflow": 0,
+    "outflow": 550,
+    "scan": 380,
+    "volume": 3657,
+    "capacity": 6000,
+    "schema": 3,
+    "timeScale": 360,
+    "designMaxFlow": 890,
+    "fillDemand": false,
+    "drawDemand": true,
+    "fillRunning": false,
+    "drawRunning": true,
+    "automatic": false,
+    "trip": false,
+    "highAlarm": false,
+    "plantOnline": true,
+    "plcLink": 5
+  },
+  "recoveredLow": {
+    "lowAlarm": true,
+    "level": 29.85,
+    "inflow": 0,
+    "outflow": 0,
+    "scan": 475,
+    "volume": 1791,
+    "capacity": 6000,
+    "schema": 3,
+    "timeScale": 360,
+    "designMaxFlow": 890,
+    "fillDemand": false,
+    "drawDemand": false,
+    "fillRunning": false,
+    "drawRunning": false,
+    "automatic": false,
+    "trip": false,
+    "highAlarm": false,
+    "plantOnline": true,
+    "plcLink": 5
+  },
+  "operatorReset": {
+    "lowAlarm": false,
+    "level": 50,
+    "inflow": 0,
+    "outflow": 0,
+    "scan": 496,
+    "volume": 3000,
+    "capacity": 6000,
+    "schema": 3,
+    "timeScale": 360,
+    "designMaxFlow": 890,
+    "fillDemand": false,
+    "drawDemand": false,
+    "fillRunning": false,
+    "drawRunning": false,
+    "automatic": false,
+    "trip": false,
+    "highAlarm": false,
+    "plantOnline": true,
+    "plcLink": 5
+  },
+  "watchdog": {
+    "scenario": "petroleum-tank-v1",
+    "volume_l": 3359629.7,
+    "capacity_l": 6000000,
+    "level_pct": 55.99,
+    "inlet_l_s": 0,
+    "outlet_l_s": 0,
+    "inlet_open": false,
+    "outlet_open": false,
+    "tick": 131,
+    "spilled_l": 0,
+    "unserved_l": 0,
+    "numerical_revision": "buncefield-demo-recovery-v4",
+    "simulation_time_scale": 360
+  },
+  "discovery": {
+    "summary": {
+      "identifiedAssets": 8,
+      "versionedAssets": 8,
+      "applicationVersionedAssets": 1,
+      "assets": 8,
+      "industrialAssets": 6,
+      "running": 8,
+      "zones": 3,
+      "confirmedEndpoints": 10,
+      "testedPaths": 137,
+      "reachablePaths": 12,
+      "observedConnections": 53
+    },
+    "deniedProcessChecks": [
+      {
+        "assetId": "tank-process",
+        "address": "192.168.144.1",
+        "networkId": "378dc48b33a11a9f1a78b1a3790136fa836799ccbfb9e9646881d0d8758a0178",
+        "networkKey": "field",
+        "port": 9001,
+        "httpCandidate": true,
+        "state": "unreachable",
+        "code": "NMAP_FILTERED",
+        "nmapState": "filtered",
+        "engine": "Nmap",
+        "checkedAt": "2026-12-08T19:53:42.928Z",
+        "protocol": null,
+        "originId": "uploaded-application"
+      }
+    ],
+    "accuracy": {
+      "oracle": "Petroleum terminal tank: independent expectations from maintained Compose/topology and pinned FUXA/Pymodbus packages",
+      "metrics": {
+        "assets": {
+          "expected": 8,
+          "reported": 8,
+          "truePositives": 8,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "missing": [],
+          "unexpected": []
+        },
+        "memberships": {
+          "expected": 9,
+          "reported": 9,
+          "truePositives": 9,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "missing": [],
+          "unexpected": []
+        },
+        "endpoints": {
+          "expected": 7,
+          "reported": 7,
+          "truePositives": 7,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "missing": [],
+          "unexpected": []
+        },
+        "verifiedScenarioLinks": {
+          "expected": 5,
+          "reported": 5,
+          "truePositives": 5,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "missing": [],
+          "unexpected": []
+        },
+        "softwareIdentities": {
+          "expected": 3,
+          "reported": 3,
+          "truePositives": 3,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pathChecks": [
+        {
+          "key": "plc|tank-process|9001",
+          "reachable": true,
+          "checked": true,
+          "matches": true
+        },
+        {
+          "key": "uploaded-application|modbus-conduit|502",
+          "reachable": true,
+          "checked": true,
+          "matches": true
+        },
+        {
+          "key": "modbus-conduit|plc|502",
+          "reachable": true,
+          "checked": true,
+          "matches": true
+        },
+        {
+          "key": "scada-conduit|uploaded-application|1881",
+          "reachable": true,
+          "checked": true,
+          "matches": true
+        },
+        {
+          "key": "operations|scada-conduit|8080",
+          "reachable": true,
+          "checked": true,
+          "matches": true
+        },
+        {
+          "key": "uploaded-application|tank-process|9001",
+          "reachable": false,
+          "checked": true,
+          "matches": true
+        },
+        {
+          "key": "operations|tank-process|9001",
+          "reachable": false,
+          "checked": true,
+          "matches": true
+        },
+        {
+          "key": "operations|plc|502",
+          "reachable": false,
+          "checked": true,
+          "matches": true
+        }
+      ],
+      "software": [
+        {
+          "asset": "uploaded-application",
+          "name": "FUXA",
+          "kind": "application",
+          "version": "1.3.6-3032",
+          "identified": true,
+          "versionMatches": true,
+          "reported": [
+            {
+              "name": "FUXA",
+              "version": "1.3.6-3032",
+              "source": "installed_package_metadata"
+            }
+          ]
+        },
+        {
+          "asset": "plc",
+          "name": "Pymodbus",
+          "kind": "library",
+          "version": "3.6.9",
+          "identified": true,
+          "versionMatches": true,
+          "reported": [
+            {
+              "name": "Pymodbus",
+              "version": "3.6.9",
+              "source": "installed_package_metadata"
+            }
+          ]
+        },
+        {
+          "asset": "tank-process",
+          "name": "Pymodbus",
+          "kind": "library",
+          "version": "3.6.9",
+          "identified": true,
+          "versionMatches": true,
+          "reported": [
+            {
+              "name": "Pymodbus",
+              "version": "3.6.9",
+              "source": "installed_package_metadata"
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "limitations": [
+        "Metrics apply only to this authored scenario and candidate-port scope.",
+        "Software checks cover the explicitly expected components; unknown or unscored software is not counted as correct.",
+        "A closed or unreachable path is not proof of a particular firewall rule."
+      ]
+    }
+  }
+}

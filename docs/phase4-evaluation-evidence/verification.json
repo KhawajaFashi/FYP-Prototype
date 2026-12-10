@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "backendAndScriptTests": 228,
+  "frontendTests": 46,
+  "totalTests": 274,
+  "newEvaluatorTests": 24,
+  "newBudgetRegressionTests": 1,
+  "newTransportTests": 2,
+  "realPlansAudited": 5,
+  "automatedPasses": 5,
+  "plansWithHumanReviewFlags": 2,
+  "humanAccuracyMeasured": false,
+  "liveResilienceStatus": "passed",
+  "allEightSandboxContainersUnchanged": true,
+  "initialLiveAttemptRetained": true,
+  "combinedReport": "combined-2026-12-10/report.html",
+  "liveAcceptance": "combined-2026-12-10/acceptance.json"
+}

@@ -1,0 +1,168 @@
+{
+  "at": "2026-12-08T09:47:44.710Z",
+  "mockBackend": true,
+  "description": "Native UI interaction tests using recorded FUXA fixtures; not new industrial discovery evidence",
+  "checks": [
+    {
+      "name": "Single analysis workspace with compact summary and lazy graph",
+      "passed": true
+    },
+    {
+      "name": "One action runs discovery, source analysis and context matching once and in order",
+      "passed": true
+    },
+    {
+      "name": "Actual graph relationships, node inspection, zoom, search and network view are on demand",
+      "passed": true
+    },
+    {
+      "name": "Expanded graphs fill the window, preserve zoom and return focus without closing the sandbox",
+      "passed": true
+    },
+    {
+      "name": "Security lists, unknown conditions, exclusions and sources use focused detail views",
+      "passed": true
+    },
+    {
+      "name": "Assets, connection evidence and source/configuration details remain available",
+      "passed": true
+    },
+    {
+      "name": "Keyboard navigation and compact-screen summary stay usable without a long page",
+      "passed": true
+    },
+    {
+      "name": "Partial discovery stops downstream work and exposes one actionable message",
+      "passed": true
+    },
+    {
+      "name": "Delayed initial reports cannot replace a new completed analysis",
+      "passed": true
+    },
+    {
+      "name": "A delayed old graph cannot replace the graph returned by a newer analysis",
+      "passed": true
+    },
+    {
+      "name": "Export is explicit and analysis does not call AI planning or execution",
+      "passed": true
+    },
+    {
+      "name": "Planning reuse skips refresh and repeated clicks start one proposal",
+      "passed": true
+    },
+    {
+      "name": "Refresh-and-plan runs all four stages from the Analysis shortcut",
+      "passed": true
+    },
+    {
+      "name": "A failed refresh stops planning and keeps the saved plan separate",
+      "passed": true
+    },
+    {
+      "name": "Stale saved Analysis blocks reuse while the refresh workflow stays available",
+      "passed": true
+    },
+    {
+      "name": "Inline planning stays compact on a small window and preserves draft navigation",
+      "passed": true
+    },
+    {
+      "name": "A running proposal survives sidebar navigation and background status refresh",
+      "passed": true
+    },
+    {
+      "name": "Background list refresh preserves the actual plan inspector, scroll and selection",
+      "passed": true
+    },
+    {
+      "name": "Overview, Services and Analysis keep their mounted panels and scroll during list refresh",
+      "passed": true
+    },
+    {
+      "name": "Saved plan age changes neither the generation timestamp nor display expiry warnings",
+      "passed": true
+    }
+  ],
+  "visibleNodes": 7,
+  "passed": true,
+  "calls": [
+    "GET /api/sandboxes",
+    "GET /api/sandboxes",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/runtime",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/discovery/latest",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/discovery",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/analysis",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/analysis/retrieve",
+    "GET /api/sandboxes",
+    "GET /api/sandboxes",
+    "GET /api/sandboxes",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/discovery",
+    "GET /api/sandboxes",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/runtime",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/discovery/latest",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/discovery",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/analysis",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/runtime",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/discovery/latest",
+    "GET /api/sandboxes",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/analysis/latest",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/discovery",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/analysis",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans/latest",
+    "GET /api/planner/status",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/planner/status",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans/latest",
+    "GET /api/sandboxes",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/discovery",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/analysis",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/planner/status",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans/latest",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/discovery",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/planner/status",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans/latest",
+    "GET /api/sandboxes",
+    "GET /api/planner/status",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/discovery",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/analysis",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge",
+    "POST /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/runtime",
+    "GET /api/planner/status",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes",
+    "GET /api/sandboxes",
+    "GET /api/sandboxes",
+    "GET /api/sandboxes",
+    "GET /api/sandboxes",
+    "GET /api/planner/status",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest",
+    "GET /api/sandboxes",
+    "GET /api/planner/status",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/plans/latest",
+    "GET /api/sandboxes/5db6f2eb-1d47-4182-8e41-27c5d5f78286/knowledge/latest"
+  ]
+}

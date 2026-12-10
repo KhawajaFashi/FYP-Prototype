@@ -36,12 +36,26 @@ def plant_request(route, body=None):
 
 def scan_once():
     global state, counter
-    plant = plant_request('/state')
     commands = context.getValues(1, 0, 4)
+    if commands[3]:
+        # One reset command clears held pump requests, automatic mode and the process.
+        # It is always handled, even if the operator left receipt or transfer requested.
+        context.setValues(1, 0, [False]*4)
+        control.reset()
+        context.setValues(3, 4, [int(control.low*100), int(control.high*100)])
+        plant = plant_request('/reset', {})
+        commands = [False]*4
+    else:
+        plant = plant_request('/state')
     low, high = context.getValues(3, 4, 2)
     outputs = control.step(plant['level_pct'], *map(bool, commands[:2]),
         automatic=bool(commands[2]), reset=bool(commands[3]), low=low/100, high=high/100)
     context.setValues(1, 3, [False])
+    # Clear rejected manual demands so they cannot silently restart on recovery.
+    if outputs['tripped'] and commands[0]:
+        context.setValues(1, 0, [False])
+    if outputs['low_alarm'] and commands[1]:
+        context.setValues(1, 1, [False])
     plant = plant_request('/actuators', {'inlet': outputs['fill'], 'outlet': outputs['draw']})
     counter = (counter+1) % 65536
     telemetry = encode_telemetry(plant, control, counter, config)

@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-08T19:50:46.765Z",
+  "base": "http://127.0.0.1:32776",
+  "checks": [
+    "Live PLC has 80/90/30 policy",
+    "Saved FUXA project and native alarms match PLC policy",
+    "Live native FUXA renders updated labels, readable annunciator and enabled sound",
+    "Native Reset tank clears an active low alarm and restores 50 percent with all commands OFF",
+    "Native reset works with receipt held ON and leaves the saved tank at defaults",
+    "Updated saved sandbox is connected with stopped pumps"
+  ],
+  "containers": [
+    {
+      "service": "plc",
+      "image": "sha256:955e7b2e260905bde1ec4cdf967cc0324b8f8c53affd09dc6bb18c64f6887f80",
+      "health": "healthy"
+    },
+    {
+      "service": "uploaded-application",
+      "image": "sha256:d72b37ffdea30e8a8aebe73a324a0c4652c02f93067dbb99024fe7784355f886",
+      "health": "healthy"
+    },
+    {
+      "service": "tank-process",
+      "image": "sha256:955e7b2e260905bde1ec4cdf967cc0324b8f8c53affd09dc6bb18c64f6887f80",
+      "health": "healthy"
+    },
+    {
+      "service": "ingress-operations-8080",
+      "image": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+      "health": "healthy"
+    },
+    {
+      "service": "operations",
+      "image": "sha256:466711d8c61f937348229f9b1c8a7ca960d6b8ac6a3f872d3f776ba31f0899e2",
+      "health": "healthy"
+    },
+    {
+      "service": "ingress-uploaded-application-1881",
+      "image": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+      "health": "healthy"
+    },
+    {
+      "service": "scada-conduit",
+      "image": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+      "health": "healthy"
+    },
+    {
+      "service": "modbus-conduit",
+      "image": "sha256:284b6e4e59491a067dcecf2571f6284da0e2da7cb8f27fa931e2ee27cc2a2fdc",
+      "health": "healthy"
+    }
+  ],
+  "tags": {
+    "level": 50,
+    "inflow": 0,
+    "outflow": 0,
+    "fillDemand": 0,
+    "drawDemand": 0,
+    "automatic": 0,
+    "trip": 0,
+    "highAlarm": 0,
+    "lowAlarm": 0,
+    "plantOnline": 1,
+    "plcLink": 5,
+    "scan": 129
+  },
+  "passed": true
+}

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Analysis shortcut navigates to the inline planning workspace without another dialog",
+      "passed": true
+    },
+    {
+      "name": "One action refreshes Analysis and generates a real six-target attack-surface proposal",
+      "passed": true
+    },
+    {
+      "name": "Native export preserves the plan and all sandbox containers remain unchanged",
+      "passed": true
+    }
+  ],
+  "generatedAt": "2026-12-08T22:13:42.894Z",
+  "planRunId": "05e0ed49-ce20-4250-b932-cc6a9eef43b8",
+  "steps": 6,
+  "sourceImage": "sha256:d72b37ffdea30e8a8aebe73a324a0c4652c02f93067dbb99024fe7784355f886",
+  "containersUnchanged": true,
+  "attackExecution": false,
+  "regressionsPassed": 238
+}

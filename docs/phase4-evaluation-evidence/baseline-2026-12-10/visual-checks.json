@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "surface": "hidden native Electron report viewer",
+  "checks": [
+    "three historical saved-plan reviews",
+    "claim review flag visible",
+    "expandable step evidence/prerequisites",
+    "compact viewport without horizontal overflow",
+    "no renderer errors"
+  ],
+  "newModelInference": false
+}

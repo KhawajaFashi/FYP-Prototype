@@ -4,5 +4,7 @@ RUN mkdir -p /usr/src/app/FUXA/server/_appdata /usr/src/app/FUXA/server/_db /usr
 RUN npm install --prefix /usr/src/app/FUXA/server/_appdata/_pkg/runtime --ignore-scripts --omit=dev modbus-serial@8.0.19 && chown -R 1000:1000 /usr/src/app/FUXA/server/_appdata
 ENV userDir=/usr/src/app/FUXA/server/_appdata
 COPY project.json bootstrap.cjs health.cjs ./
+COPY tank-alarm.js /usr/src/app/FUXA/client/dist/tank-alarm.js
+RUN node -e "const fs=require('fs');const p='/usr/src/app/FUXA/client/dist/index.html';fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace('</body>','<script src=\"tank-alarm.js\" defer></script></body>'));"
 USER 1000:1000
 CMD ["node", "bootstrap.cjs"]

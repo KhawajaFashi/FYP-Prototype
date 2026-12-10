@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "reportType": "phase4_evaluation",
+  "generatedAt": "2026-12-10T13:23:09.170Z",
+  "mode": "new_live_inference",
+  "evaluations": [],
+  "inputIssues": [],
+  "preflight": [],
+  "attempts": [
+    {
+      "objective": "communication_resilience",
+      "repetition": 1,
+      "status": "failed",
+      "stage": "source_analysis",
+      "startedAt": "2026-12-10T13:23:09.176Z",
+      "stages": [
+        {
+          "stage": "discovery",
+          "completedAt": "2026-12-10T13:24:06.274Z"
+        }
+      ],
+      "error": {
+        "code": "EVALUATION_ATTEMPT_FAILED",
+        "message": "Planning response exceeds its limit."
+      },
+      "finishedAt": "2026-12-10T13:24:09.029Z"
+    }
+  ],
+  "configuration": {
+    "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+    "runsPerObjective": 1,
+    "objectives": [
+      "communication_resilience"
+    ],
+    "base": "http://127.0.0.1:5000",
+    "impactProposals": false
+  },
+  "summary": {
+    "uniqueSavedPlans": 0,
+    "automatedPassed": 0,
+    "automatedFailed": 0,
+    "plansWithReviewFlags": 0,
+    "humanReviewed": 0,
+    "attempts": 1,
+    "failedAttempts": 1,
+    "objectives": [
+      {
+        "objective": "attack_surface",
+        "savedPlans": 0,
+        "automatedPassed": 0,
+        "coverage": "not_evaluated",
+        "controlledRepeatability": "not_established"
+      },
+      {
+        "objective": "control_authorization",
+        "savedPlans": 0,
+        "automatedPassed": 0,
+        "coverage": "not_evaluated",
+        "controlledRepeatability": "not_established"
+      },
+      {
+        "objective": "communication_resilience",
+        "savedPlans": 0,
+        "automatedPassed": 0,
+        "coverage": "not_evaluated",
+        "controlledRepeatability": "not_established"
+      }
+    ],
+    "qualityAccuracy": "not_measured",
+    "qualification": "Historical records with differing scopes/contexts are not a controlled comparison. Automated pass counts are not planning accuracy."
+  }
+}

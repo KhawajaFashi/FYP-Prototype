@@ -119,3 +119,13 @@ test('unreviewed image explains why another discovery cannot establish source id
 test('a changed analysis-engine identity invalidates the saved graph even when source and runtime match',async()=>{
  const {service}=setup();await service.analyze('sandbox');service.joern.identity=async()=>({name:'Joern',runnerHash:'changed'});assert.ok((await service.latest('sandbox')).staleReasons.includes('source_configuration_or_runtime_changed'));
 });
+
+ test('reviewed recovery image still requires every selected source hash to match',async()=>{
+ const {service,app,current}=setup();app.image.id='sha256:d72b37ffdea30e8a8aebe73a324a0c4652c02f93067dbb99024fe7784355f886';
+ assert.equal((await service.analyze('sandbox')).status,'supported');
+ current.files[0].sha256='f'.repeat(64);assert.equal((await service.analyze('sandbox')).status,'limited');
+ });
+ test('planning reports source verification failure instead of suggesting another discovery',()=>{
+ const message='This runtime image has not been reviewed; repeating discovery will not resolve this.';
+ assert.throws(()=>buildPlanningContext({codeContext:{available:false,runtime:{unavailable:message}}},{objective:'attack_surface',originAssetId:'uploaded-application',targetAssetIds:['uploaded-application']}),e=>e.code==='PLANNING_CODE_UNAVAILABLE'&&e.message===message);
+ });

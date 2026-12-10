@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-08T22:05:10.985Z",
+  "sandboxId": "5db6f2eb-1d47-4182-8e41-27c5d5f78286",
+  "realLocalModel": true,
+  "workflow": "refresh",
+  "attackExecution": false,
+  "checks": [
+    {
+      "name": "Analysis shortcut navigates to the inline planning workspace without another dialog",
+      "passed": true
+    },
+    {
+      "name": "One action refreshes Analysis and generates a real six-target attack-surface proposal",
+      "passed": true
+    },
+    {
+      "name": "Native export preserves the plan and all sandbox containers remain unchanged",
+      "passed": true
+    }
+  ],
+  "provider": {
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "modelDigest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+    "promptVersion": "crucible-phase4-v1",
+    "durationMs": 398942,
+    "promptEvalCount": 6554,
+    "outputEvalCount": 557,
+    "modelContextWindow": 8192,
+    "systemUtf8Bytes": 1886,
+    "schemaUtf8Bytes": 886,
+    "contextUtf8Bytes": 17341,
+    "responseHash": "3e55b8eb9f0508595aab3019acda20f9afaf2da0a489592874079e9d207dc29b"
+  },
+  "contextBytes": 17341,
+  "targetCount": 6,
+  "evidenceQualification": {
+    "mode": "snapshot_based",
+    "observationsAsOf": "2026-12-08T22:06:40.774Z",
+    "recheckedAt": "2026-12-08T22:13:42.894Z",
+    "sourceAndDeploymentUnchanged": true
+  },
+  "lifecyclePreserved": true,
+  "passed": true
+}
