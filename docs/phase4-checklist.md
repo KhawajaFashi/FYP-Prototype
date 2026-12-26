@@ -149,3 +149,104 @@ See [evaluation commands, scope and limits](phase4-evaluation.md) and [historica
 [Combined report](phase4-evaluation-evidence/combined-2026-12-10/report.html) | [Live acceptance](phase4-evaluation-evidence/combined-2026-12-10/acceptance.json) | [Regression evidence](phase4-evaluation-evidence/verification.json).
 
 This establishes the evaluator and maintained resilience-priority correction, not universal accuracy or controlled repeatability. Human factual/usefulness review and a controlled comparative study remain open work.
+
+## FYP-2 detailed-planning baseline — 10 December 2026
+
+- [x] Replace short review-only output for supported FUXA operations with a focused conditional test specification, without fine-tuning.
+- [x] Retrieve operation-specific original evidence and bind it to the parent Analysis context.
+- [x] Require procedure actions, identity/preconditions, pass/fail/inconclusive criteria, citations, evidence collection and recovery.
+- [x] Add separate restricted/permitted FUXA control requests, a three-command bound including restoration, and recorded `fillDemand` recovery.
+- [x] Preserve unknown policy as unknown; add decision rules and guards for the observed policy-absence and server-error-as-pass mistakes.
+- [x] Real Qwen3.5-4B generation: one seven-action control test, 4,526 prompt tokens, 1,275 output tokens, 262.358 seconds inference. Source/deployment revalidation passed.
+- [x] Regression verification: 236 backend/script and 47 frontend checks; 14 Python adapter checks. The final paired-contract/freshness subset also passed all 34 checks.
+- [x] Native saved-plan inspection, distinct outcome/precondition/reference views, JSON export and compact layout checked; no renderer errors.
+- [x] All eight maintained sandbox container IDs/start times/restart counts unchanged. No plan action executed.
+- [x] Retain failed and superseded development attempts and specific model-quality review notes.
+
+The baseline generates one focused test per request, not exhaustive coverage of
+all selected assets. Model prose still needs review, including an unsupported
+scheduler-related precondition in the retained example. General accuracy and
+controlled repeatability are not measured; no execution approval is implied.
+
+[Detailed workflow and limits](phase4-detailed-planning.md) ·
+[Real accepted specification](../output/detailed-planning-baseline/control-paired-identities/plan.json) ·
+[Native UI verification](../output/detailed-planning-baseline/ui-verification.json) ·
+[Specific review notes](../output/detailed-planning-baseline/review.json).
+
+## Baseline evaluation and evidence depth — 11 December 2026
+
+- [x] Define 15 controlled FUXA cases: ten inference cases and five preflight gates.
+- [x] Preserve requests, original responses, rejected proposals, model digest, prompt hash and context hashes.
+- [x] Review the earlier control proposal without relabelling the correction as AI output.
+- [x] Expose historical model review notes in the saved-plan workspace.
+- [x] Add verified source operation contracts, typed command mappings and independent command observations.
+- [x] Record bounded discovery coverage and preserve advisory uncertainty.
+- [x] Repair the hypothetical baseline's citation whitelist and richer-context budget; retain original harness failures.
+- [x] Finish all 15 cases with ten real model responses and five expected gates; retain five structural acceptances and five rejections without calling them accuracy.
+- [x] Separately rerun F03/F06 after citation/projection fixes; retain one rejection and one structural acceptance with content review issues.
+- [x] Bind agent judgments to exact context/response hashes; independent human review remains pending.
+- [x] Final verification: 250 backend/script, 47 frontend and 14 adapter tests; native report checks; all eight sandbox services unchanged from the post-restoration baseline.
+- [ ] Independent human labels and planning accuracy measurement.
+- [ ] Verified deployment policy, test identities, safe fixture and executable recovery contracts.
+
+Live case results and remaining depth priorities are documented in
+[the evaluation guide](fuxa-evaluation-pack.md) and [depth review](phase-depth-review.md).
+
+## Verified identities and contract revision
+
+- [x] Verify configured permitted/restricted users through real FUXA sign-in/JWT/command code in a disposable route-integration fixture; keep live account/PLC verification explicitly false.
+- [x] Observe both command decisions independently and immediately; restore fixture memory and retain no credentials.
+- [x] Bind both read/control actor requests, identical payloads, per-step readback, ordered actions and recorded-state recovery through typed contracts.
+- [x] Separate HTTP denial, Modbus origin enforcement, functional mismatch and missing evidence; do not turn interruption duration into an acceptance deadline.
+- [x] Retain original model prose and show backend-provided request/outcome contracts separately in native inspection and exports.
+- [x] Verify 259 backend/script, 49 frontend and 15 adapter checks after the producer/review/UI corrections (323 total).
+- [x] Complete the same-model 15-case rerun: ten real responses, seven structural acceptances, three rejections and five verified gates; do not equate compliance with accuracy.
+- [x] Correct observation-only prerequisites and tri-state observer availability; separately replay F08 with the same model/prompt.
+- [x] Preserve frozen generation flags/statuses and export separately versioned, response-bound content and supplemental reviews.
+- [x] Native comparison/contract/evidence inspection passes; all eight target service IDs/start times/restart counts unchanged and disposable identity fixture removed.
+
+The same-model v3 rerun and comparison are recorded separately under
+`output/fuxa-contracts-v3/`. See [scope and reproduction](fuxa-policy-contracts.md).
+See [measured results and remaining errors](fuxa-contracts-comparison.md).
+
+## Recovery and outcome consistency — 13 December 2026
+
+- [x] Render outcome/recovery prose from selected contracts with explicit backend authorship; preserve original AI procedure and model JSON/hash.
+- [x] Separate control command result, restricted unchanged baseline and post-restoration baseline.
+- [x] Reject unresolved literal command values, read-only restoration targets, incomplete actor recovery branches and premature stopping on expected denial.
+- [x] Scope effective system prompts and comparison hints to HTTP reads, Modbus reads, control, passive observation or link recovery.
+- [x] Scope inconclusive prerequisites: no command value for reads and no interruption/recovery adapter for passive observation.
+- [x] Pass 275 backend/script, 50 frontend and 16 adapter checks (341 total), including post-review Modbus range/verdict, exact HTTP queries, symbolic deadlines and restoration regressions.
+- [x] Preserve first full v4 experiment and response-bound review; stricter post-run audit rejects ten procedures without changing original statuses.
+- [x] Complete and review the separate full rerun and explicit recovery of four provider failures; final identical-rule release decisions: two accepted, eight rejected, five expected gates.
+- [x] Preserve all model text, generation statuses and provider failures; do not substitute retries for semantic rejections.
+- [ ] Independent human labels and unseen evaluation before claiming planning accuracy.
+
+See [the v4 scope, reproduction and retained experiments](fuxa-v4-consistency.md).
+
+## Reference-guided control planning — 15 December 2026
+
+- [x] Author and contract/scope-validate F02–F04 references with explicit B/V/B comparisons, both recovery branches and no level writes.
+- [x] Preserve unknown symbolic values, isolated-fixture-only actors and unavailable readback as distinct prerequisites.
+- [x] Reverify the disposable FUXA identity fixture without real account/PLC changes.
+- [x] Derive compact worked examples from reference actions; select by contract state and retain example/spec/reference hashes.
+- [x] Record the long-card development timeout and cancellation separately; keep full authored reference plans unchanged.
+- [x] Pass 278 backend/script, 50 frontend and 17 adapter checks (345 total); include the observed denial-stop false-positive regression.
+- [x] Complete and review the 15-case compact-reference run with five explicit transport replays; retain invalid F05 and all semantic rejections.
+- [x] Final decisions: three accepted, six rejected, one invalid structured response, five gates; control acceptance 0/3 → 1/3, with review limitations retained.
+- [x] Verify actual F03/report in native desktop and retain honest before/after Docker-recovery lifecycle records; no fine-tuning or live security-plan actions.
+- [ ] Independent human labels and unseen evaluation; no fine-tuning approval implied by reference validation.
+
+See [reference specifications and reproduction](fuxa-control-references.md).
+
+## Focused F02/F04 generation — 17 December 2026
+
+- [x] Bind both actors to shared V and independent B/V/B state comparisons in the actual model input; preserve original unknown prerequisites.
+- [x] Separate current readback blockers, expected-denial continuation, prohibited-effect recovery and normal permitted recovery.
+- [x] Keep AI instruction strings unconstrained by templates; retain exact input/output hashes and source snapshots.
+- [x] Tighten denial and permitted-outcome checks; fix conditional-recovery and bound-V comparison false positives with negative regressions.
+- [x] Rerun only F02/F04 on unchanged Qwen3.5:4B: 0/2 → 2/2 accepted for review under identical final rules; preserve F04's initial generation rejection.
+- [x] Pass 353 automated checks and native Electron proposal/comparison inspection; retain unchanged lifecycle evidence for eight target containers.
+- [ ] Independent human review, clearer remaining prose and unseen evaluation before fine-tuning or accuracy claims.
+
+See [diagnosis, results and limits](fuxa-control-focus.md).

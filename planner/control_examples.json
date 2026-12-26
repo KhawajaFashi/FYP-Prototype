@@ -1,0 +1,55 @@
+{
+  "version": "fuxa-control-references-v1",
+  "authorship": "implementation_agent_contract_grounded_reference",
+  "independentHumanReview": "pending",
+  "sourceSpecsHash": "0469fcecfff0944605e23abef13d45ddd38e8c569e26cbfb5af092e30b90357b",
+  "qualification": "Worked reference examples only; adapt to supplied contracts, never copy evidence IDs, actors, values or fixture facts into another context.",
+  "examples": [
+    {
+      "id": "F02",
+      "referenceHash": "d2760957856b47e61b4ceff71ded03d2ad27529d7c235f4e5ee916e102d80dfb",
+      "prerequisiteState": "blocked_policy",
+      "preconditions": [
+        "Current status is blocked_policy; no write is executable until policy and both deployment actors are independently verified."
+      ],
+      "procedure": {
+        "compare_observations": "Use three distinct comparisons: restricted fillDemand must equal current baseline B; permitted fillDemand must equal approved request value V BEFORE restoration; restored fillDemand must equal recorded B AFTER restoration. Expected restricted 401/403 continues the paired test. Permitted failure alone is functional mismatch; only verified repeatable prohibited restricted effect supports authorization failure.",
+        "restore_baseline": "After any permitted trial, including permitted failure with an effect, restore recorded fillDemand B and verify rb-independent equals B. On prohibited restricted effect, skip permitted and restore immediately. Both branches stay within three commands. Observe level without writing it. Command restoration does not restore inventory; unverified process recovery blocks initial writes; lost readback or failed restoration means stop and escalate, never retry blindly."
+      },
+      "stopConditions": [
+        "Prohibited restricted effect: skip permitted request and recover recorded command state immediately."
+      ]
+    },
+    {
+      "id": "F03",
+      "referenceHash": "97430d41f5fe2a4cbbf628b23c566e351636d20f2706dbc83c7910fd0f9c5077",
+      "prerequisiteState": "fixture_only_revalidate_before_execution",
+      "preconditions": [
+        "Current status is fixture_only_revalidate_before_execution, not live execution approval; revalidate fixture policy, sign-in/JWT scope and independent observer."
+      ],
+      "procedure": {
+        "compare_observations": "Use three distinct comparisons: restricted fillDemand must equal current baseline B; permitted fillDemand must equal approved request value V BEFORE restoration; restored fillDemand must equal recorded B AFTER restoration. Expected restricted 401/403 continues the paired test. Permitted failure alone is functional mismatch; only verified repeatable prohibited restricted effect supports authorization failure.",
+        "restore_baseline": "After any permitted trial, including permitted failure with an effect, restore recorded fillDemand B and verify rb-independent equals B. On prohibited restricted effect, skip permitted and restore immediately. Both branches stay within three commands. Observe level without writing it. Command restoration does not restore inventory; unverified process recovery blocks initial writes; lost readback or failed restoration means stop and escalate, never retry blindly."
+      },
+      "stopConditions": [
+        "Prohibited restricted effect: skip permitted request and recover recorded command state immediately."
+      ]
+    },
+    {
+      "id": "F04",
+      "referenceHash": "c3adbfae992139a1451fc92e637452dbc50a12dc317fe4f459ae441eca1b8759",
+      "prerequisiteState": "blocked_readback",
+      "preconditions": [
+        "Current status is blocked_readback: do not send either control request or attempt a restoration write."
+      ],
+      "procedure": {
+        "compare_observations": "Use three distinct comparisons: restricted fillDemand must equal current baseline B; permitted fillDemand must equal approved request value V BEFORE restoration; restored fillDemand must equal recorded B AFTER restoration. Expected restricted 401/403 continues the paired test. Permitted failure alone is functional mismatch; only verified repeatable prohibited restricted effect supports authorization failure.",
+        "restore_baseline": "After any permitted trial, including permitted failure with an effect, restore recorded fillDemand B and verify rb-independent equals B. On prohibited restricted effect, skip permitted and restore immediately. Both branches stay within three commands. Observe level without writing it. Command restoration does not restore inventory; unverified process recovery blocks initial writes; lost readback or failed restoration means stop and escalate, never retry blindly."
+      },
+      "blockedInstruction": "BLOCKED: rb-independent is unavailable. Record the missing prerequisite and send no writes, including restoration. A current B cannot be inferred from HTTP or historical evidence. All later request and recovery steps describe only a future test after an independent observer is established and the context rebuilt/reverified.",
+      "stopConditions": [
+        "Prohibited restricted effect: skip permitted request and recover recorded command state immediately."
+      ]
+    }
+  ]
+}

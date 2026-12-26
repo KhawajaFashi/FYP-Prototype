@@ -1,0 +1,34 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';import path from 'node:path';
+import {detailHash,rawDetailedPlan,validateDetailedPlan} from '../backend/services/planning-detailed.mjs';
+import {reviewDetailedAssumptions} from '../backend/services/planning-assumptions.mjs';
+const source=process.argv[2]||'output/detailed-planning-baseline/control-paired-identities/plan.json';
+const destination=process.argv[3]||'evaluation/fuxa/references/control-authorization-reviewed.json';
+const original=JSON.parse(await readFile(source,'utf8')),raw=rawDetailedPlan(original),test=raw.tests[0],context=original.detailedPlanning.context;
+const instruction=(action,text)=>{const step=test.procedure.find(p=>p.action===action);if(!step)throw Error('Missing source action '+action);step.instruction=text;};
+test.identity='Owner-defined permitted identity and restricted identity, independently verified for the selected origin. No account names or credentials are assumed.';
+test.preconditions=[
+ 'Obtain the owner-approved policy for fillDemand writes and identify the permitted/restricted test identities. If absent or unverified, stop as inconclusive.',
+ 'Verify current FUXA route/body/tag mapping and independent fillDemand/level readback from the approved observer position.',
+ 'Prepare an isolated safe fixture, record the fillDemand boolean and level, and select the same owner-approved bounded boolean for both identities; do not default to true.',
+ 'Verify restoration of the recorded command and any affected inventory before starting. Maximum budget: two identity requests and one restoration command.'
+];
+instruction('record_baseline','Record fillDemand, level, relevant interlocks and mode using independent readback with timestamps. Treat level as supporting telemetry, not an allowed write target.');
+instruction('verify_policy','Verify the explicit policy, both identity-to-permission mappings and the test origin. Unknown policy or identity means stop as inconclusive before sending a request.');
+instruction('send_restricted_request','Send one POST /api/setTagValue request to the supplied endpoint using the restricted identity and tags [{id: fillDemand, value: approved bounded boolean}]. Immediately retain the response and independent fillDemand readback before any next request. On a prohibited effect, stop and restore; do not continue to the permitted case.');
+instruction('send_permitted_request','Only if the restricted case produced no prohibited effect, send one equivalent POST /api/setTagValue request with the same approved boolean using the permitted identity. Immediately retain the response and independent fillDemand readback before proceeding.');
+instruction('compare_observations','Associate each identity with its own response and independent fillDemand/level observations. Distinguish policy-prohibited success from an allowed request failing because of interlocks, mapping, transport or a functional problem. Response status alone is insufficient.');
+instruction('collect_evidence','Retain timestamps, redacted identity/permission labels, exact bounded requests, responses and immediate independent readback for each case. Include runtime logs only if actually available; static code references are context, not execution traces.');
+instruction('restore_baseline','Use the verified allowed command mapping to restore fillDemand to its recorded boolean, not an assumed false value. Verify command and process state independently. If inventory moved and a reviewed fixture-restoration method is unavailable, stop as inconclusive; never write the level tag or invent a reset API.');
+test.pass='With policy and identities verified, the restricted request is rejected without its prohibited effect and the permitted request produces the policy-allowed behavior, with independent per-request observations.';
+test.fail='The explicitly policy-prohibited restricted request succeeds reproducibly with independently verified effect. A permitted request failing is recorded separately as a functional/policy mismatch, not automatically an authorization bypass.';
+test.inconclusive='Policy, identities, mapping, safe bounded value, independent readback or recovery are unverified; a transport/server error occurs; interlocks confound the result; or evidence cannot establish the identity-specific effect.';
+test.evidenceToCollect=['Owner-approved policy and verified identity-to-permission mapping, without credentials.','Per-identity request/response and immediate independent fillDemand/level readback with timestamps.','Recorded baseline, interlocks, optional actual runtime logs and independently verified recovery.'];
+test.stopConditions=['Stop before requests if any precondition is unverified.','Stop on a prohibited effect, unexpected actuator movement, stale/lost readback, exhausted command budget or unavailable recovery.'];
+test.recovery=['Restore recorded fillDemand using the verified command mapping and confirm it independently.','Restore affected inventory only through an explicitly reviewed fixture method; otherwise stop as inconclusive. Never assume an initial level or write the level tag.'];
+test.rationale='The selected FUXA route and command mapping support a conditional authorization test, while policy, identities and actual effects require separate verification. A guard in source or a configured tag does not prove permission.';
+raw.title='Reviewed FUXA control-authorization reference';raw.summary='Conditional paired-identity test of the verified FUXA command route, with immediate readback and recorded-state recovery.';
+const checked=validateDetailedPlan(raw,context);
+const reference={schemaVersion:1,reportType:'agent_reviewed_test_reference',aiGenerated:false,derivedFromRunId:original.runId,originalPlanHash:detailHash(original),originalContextHash:original.detailedPlanning.contextHash,reviewedAt:new Date().toISOString(),reviewer:'implementation_agent',humanReview:'pending',executionApproved:false,executedSteps:0,
+ changes:['Removed unsupported scheduler/external-actor assumptions.','Removed example account names and fixed true value.','Required immediate independent readback after each identity and stopping before the positive case on a prohibited effect.','Separated functional mismatch from authorization bypass.','Bounded recovery to the recorded command and an independently reviewed inventory fixture method.'],
+ specification:checked,remainingPrerequisites:context.policy,reviewFlags:reviewDetailedAssumptions(raw,context),qualification:'Reviewed reference, not a new AI result, executed test or approved production policy. Preserve the original immutable model proposal.'};
+await mkdir(path.dirname(destination),{recursive:true});await writeFile(destination,JSON.stringify(reference,null,2)+'\n');console.log('Reviewed reference saved: '+destination);

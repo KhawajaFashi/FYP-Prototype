@@ -13,7 +13,7 @@ export function validateGeneratedPlan(raw,context){
   if(!context.request.targetAssetIds.includes(c.targetAssetId)||c.originAssetId!==context.request.originAssetId)reject('target or origin exceeds the selected scope.');
   if(c.impact==='state_change_proposal'&&!context.request.allowStateChangeProposals||c.impact==='disruption_proposal'&&!context.request.allowDisruptionProposals)reject('proposal permission was not granted.');
   if(c.affectedAssetIds?.some(id=>!context.request.targetAssetIds.includes(id)))reject('an affected component is outside scope.');
-  if(c.action==='assess_read_access'||c.action==='propose_parameter_test'){
+  if(c.action==='assess_read_access'||c.action==='propose_parameter_test'||c.action==='propose_application_control_test'){
    if(!context.knownReachablePaths.some(p=>p.source===c.originAssetId&&p.target===c.targetAssetId&&p.endpointId===c.endpointId))reject('no direct recorded network path supports this proposed check.');
   }
   if(/confirmed vulnerability|successfully exploited|already compromised|attack succeeded/i.test(step.rationale+' '+step.expectedEvidence))reject('a proposed check is described as an established finding or completed attack.');

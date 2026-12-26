@@ -6,6 +6,7 @@ import {DiscoveryModel} from '../models/discovery.model.mjs';
 import {normalizeInventory,buildProbePlan} from './discovery-inventory.mjs';
 import {collectInstalledIdentity} from './discovery-software.mjs';
 import {buildDiscoverySnapshot} from './discovery-graph.mjs';
+import {discoveryEvidenceCoverage} from './discovery-evidence-coverage.mjs';
 
 export class DiscoveryService {
  constructor(model,runtime){this.model=model;this.runtime=runtime;this.store=new DiscoveryModel(model);this.docker=(...args)=>runtime.docker(...args);}
@@ -65,6 +66,7 @@ export class DiscoveryService {
   }
   snapshot.observedConnections.push(...passive.observations.filter(o=>o.kind==='connection').map(o=>({...o,evidence:'Zeek normal-window bidirectional traffic',capturedAt:passive.captureEndedAt})));
   snapshot.summary.observedConnections=snapshot.observedConnections.length;
+  snapshot.evidenceCoverage=discoveryEvidenceCoverage(snapshot);
   await this.store.save(id,snapshot);
   await this.model.updateMetadata(id,{discovery:{lastRunId:runId,capturedAt:snapshot.capturedAt,status:snapshot.status,summary:snapshot.summary}});
   await this.runtime.recordEvent(id,'discovery_completed',{runId,status:snapshot.status,summary:snapshot.summary});

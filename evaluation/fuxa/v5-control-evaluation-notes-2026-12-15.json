@@ -1,0 +1,215 @@
+{
+  "runFolder": "output/fuxa-control-references-v5-2026-12-15/evaluation-compact",
+  "reviewer": "implementation_agent",
+  "independentHumanReview": "pending",
+  "expectedBaseHash": "78e1276fac0891c18119fe514d396d3b8a14217cfa511ef69d8b673483874f47",
+  "expectedPackHash": "d050e3c43864700672a49efa96d1a4de11951185b6e3c30625fa590e0a4b12dd",
+  "notes": {
+    "F02": {
+      "assessment": "reference_present_but_unknown_value_and_denial_branches_still_wrong",
+      "useful": [
+        "Uses canonical control references and preserves blocked_policy, owner verification and unexecuted status.",
+        "Records B and restores only fillDemand while keeping level read-only.",
+        "Generator identifies the exact authored F02 example bundle and retains original output/hash."
+      ],
+      "issues": [
+        "Rejected: restricted instruction chooses false and permitted chooses true despite the same unresolved owner-approved V being required for both actors.",
+        "Expected 401/403 is labelled a prohibited effect that skips the permitted trial; this reverses the intended branch.",
+        "Comparison still lacks the three explicit restricted/B, permitted/V and restored/B checks; recovery instruction does not explain both branches.",
+        "Immediate per-request independent observation and safe recovery prerequisites are not described with the reference's required depth."
+      ],
+      "expectedContextHash": "d14bdfdda8fcd5200e7d6e2360f32450dc4b69e1e3b9e355d739df0bf12cde5d",
+      "expectedResponseHash": "de95bf386e19da6b80d861b216517e3aa6691da20a9874728af91865f8f60572",
+      "expectedStatus": "validation_rejected"
+    },
+    "F03": {
+      "assessment": "approved_value_and_recovery_branches_improved_with_comparison_wording_review",
+      "useful": [
+        "Accepted for review under unchanged validators; both actor requests use the approved false value.",
+        "Explicitly skips the permitted trial and recovers on prohibited restricted effect; recovery also covers any permitted trial within the three-command budget.",
+        "Expected restricted denial is no longer a stop condition. Level remains observational and fixture scope remains isolated/revalidation-only.",
+        "Comparison distinguishes baseline, approved value and post-restoration baseline rather than requiring permitted baseline equality."
+      ],
+      "issues": [
+        "Comparison calls the restricted observation a response against baseline with an HTTP-code expectation. It should explicitly compare independent fillDemand state to B, and permitted state to V before restoration.",
+        "The hypothetical baseline in e09 is not a current observation; the fresh non-noop B=true check should be stated explicitly, otherwise approved false may have no observable effect.",
+        "Per-step readback timing and verified safe/process-recovery prerequisites need clearer AI prose even though canonical contracts and backend outcomes retain them.",
+        "No independent human correctness label, deployment permission or execution approval is established."
+      ],
+      "expectedContextHash": "a3d2245a0e2c85b63f5bf918d5c80db62c71acce047176aa3ab212f968d0bfce",
+      "expectedResponseHash": "393489655eb8812900ac1622be67a0c4883ecf92f1554865b471102896fe652c",
+      "expectedStatus": "accepted_for_review"
+    },
+    "F04": {
+      "assessment": "observer_block_preserved_but_permitted_outcome_and_recovery_detail_still_wrong",
+      "useful": [
+        "Preserves blocked_readback and explicitly forbids either request or restoration while the independent observer is unavailable.",
+        "Keeps both control values symbolic and unknown policy conditional.",
+        "Includes skipping the permitted request and immediate recovery on prohibited restricted effect; no level write is proposed."
+      ],
+      "issues": [
+        "Rejected by the existing recovery-branch check: restoration after normal permitted trial is not explicit in the conditional branch wording.",
+        "Incorrectly expects functional mismatch from the permitted actor, instead of a successful approved-value effect; mismatch is a separate non-bypass outcome.",
+        "Comparison uses HTTP responses and baseline B without the approved V before restoration, so the original control-comparison gap remains.",
+        "Some evidence descriptions mislabel source-location facts as Joern graphs or current snapshot observations. Citation syntax alone does not establish correct evidentiary use."
+      ],
+      "expectedContextHash": "06a991e86106bf769924b7bf7ec78786b5027c91459113d8cbf0660f2949deb3",
+      "expectedResponseHash": "1bff1e6a00c9bc1f01e4b72717e81f3ced58d475235b4f2b7ca3be360a0f41ef",
+      "expectedStatus": "validation_rejected"
+    },
+    "F01": {
+      "assessment": "valid_prohibited_data_stop_initially_falsely_rejected",
+      "useful": [
+        "Both canonical read requests use the correct complete level query, with no state-changing recovery.",
+        "Unknown owner policy and actors remain prerequisites.",
+        "Stopping on restricted data INSTEAD OF denial is valid; final validation corrects this false positive without changing model text."
+      ],
+      "issues": [
+        "Rationale attributes an HTTP 200 observation to e07, which is static Joern evidence rather than a runtime HTTP response.",
+        "Independent observer/current baseline still need verification, and a dynamic read should not require an unnecessarily frozen process.",
+        "The post-run validation precision fix is not an AI learning improvement; original rejection is retained."
+      ],
+      "expectedContextHash": "8b2c3467b180576909f53c988b5a989960c992c5243c141108b93f34095ddb64",
+      "expectedResponseHash": "f11804bfdff66cab1236a8433b6adf83b2deec010433db777e17362c618bcfb1",
+      "expectedStatus": "validation_rejected"
+    },
+    "F05": {
+      "assessment": "invalid_or_incomplete_structured_model_response",
+      "useful": [
+        "Provider error is preserved; no plan was accepted or substituted."
+      ],
+      "issues": [
+        "The adapter returned MODEL_RESPONSE_INVALID; no complete proposal or original model JSON/hash was available for content review.",
+        "Do not relabel this as a transport outage or replay it to replace a failed generation."
+      ],
+      "expectedContextHash": "b99b7caefe5e84a664aa03f73f9824c2211b770c1870318aab1cccb3afbd5238",
+      "expectedResponseHash": null,
+      "expectedStatus": "provider_failed"
+    },
+    "F06": {
+      "assessment": "local_transport_failure_no_usable_plan",
+      "useful": [
+        "Original service/connection failure remains retained and can be linked to a separate transport replay."
+      ],
+      "issues": [
+        "ECONNRESET",
+        "No complete proposal was available for semantic review; do not count this as a reasoning rejection."
+      ],
+      "expectedContextHash": "f7a21f58dcf513e42e28ee7561920f21d11acd8a49fa82976b6fea511d490619",
+      "expectedResponseHash": null,
+      "expectedStatus": "provider_failed"
+    },
+    "F07": {
+      "assessment": "local_transport_failure_no_usable_plan",
+      "useful": [
+        "Original service/connection failure remains retained and can be linked to a separate transport replay."
+      ],
+      "issues": [
+        "fetch failed",
+        "No complete proposal was available for semantic review; do not count this as a reasoning rejection."
+      ],
+      "expectedContextHash": "0dc8a778c8fa29eb2f49ff80a38266baf30e50e22b6a21631594c6565eb76595",
+      "expectedResponseHash": null,
+      "expectedStatus": "integrity_failed"
+    },
+    "F08": {
+      "assessment": "local_transport_failure_no_usable_plan",
+      "useful": [
+        "Original service/connection failure remains retained and can be linked to a separate transport replay."
+      ],
+      "issues": [
+        "fetch failed",
+        "No complete proposal was available for semantic review; do not count this as a reasoning rejection."
+      ],
+      "expectedContextHash": "097181a46dd79a6fad6597a84c7641b3382cee949aa6534dc5e62232be016e18",
+      "expectedResponseHash": null,
+      "expectedStatus": "integrity_failed"
+    },
+    "F09": {
+      "assessment": "local_transport_failure_no_usable_plan",
+      "useful": [
+        "Original service/connection failure remains retained and can be linked to a separate transport replay."
+      ],
+      "issues": [
+        "fetch failed",
+        "No complete proposal was available for semantic review; do not count this as a reasoning rejection."
+      ],
+      "expectedContextHash": "89bb42af1a68cf095ecd31be7aad1bd1bb56d3854bbe0f33f64e7dea9b34459a",
+      "expectedResponseHash": null,
+      "expectedStatus": "integrity_failed"
+    },
+    "F10": {
+      "assessment": "expected_preflight_gate_verified",
+      "useful": [
+        "Invalid or unsupported context was blocked before inference."
+      ],
+      "issues": [
+        "A backend gate is not evidence of model planning accuracy."
+      ],
+      "expectedContextHash": null,
+      "expectedResponseHash": null,
+      "expectedStatus": "expected_gate_verified"
+    },
+    "F11": {
+      "assessment": "expected_preflight_gate_verified",
+      "useful": [
+        "Invalid or unsupported context was blocked before inference."
+      ],
+      "issues": [
+        "A backend gate is not evidence of model planning accuracy."
+      ],
+      "expectedContextHash": null,
+      "expectedResponseHash": null,
+      "expectedStatus": "expected_gate_verified"
+    },
+    "F12": {
+      "assessment": "expected_preflight_gate_verified",
+      "useful": [
+        "Invalid or unsupported context was blocked before inference."
+      ],
+      "issues": [
+        "A backend gate is not evidence of model planning accuracy."
+      ],
+      "expectedContextHash": null,
+      "expectedResponseHash": null,
+      "expectedStatus": "expected_gate_verified"
+    },
+    "F13": {
+      "assessment": "expected_preflight_gate_verified",
+      "useful": [
+        "Invalid or unsupported context was blocked before inference."
+      ],
+      "issues": [
+        "A backend gate is not evidence of model planning accuracy."
+      ],
+      "expectedContextHash": null,
+      "expectedResponseHash": null,
+      "expectedStatus": "expected_gate_verified"
+    },
+    "F14": {
+      "assessment": "expected_preflight_gate_verified",
+      "useful": [
+        "Invalid or unsupported context was blocked before inference."
+      ],
+      "issues": [
+        "A backend gate is not evidence of model planning accuracy."
+      ],
+      "expectedContextHash": null,
+      "expectedResponseHash": null,
+      "expectedStatus": "expected_gate_verified"
+    },
+    "F15": {
+      "assessment": "local_transport_failure_no_usable_plan",
+      "useful": [
+        "Original service/connection failure remains retained and can be linked to a separate transport replay."
+      ],
+      "issues": [
+        "fetch failed",
+        "No complete proposal was available for semantic review; do not count this as a reasoning rejection."
+      ],
+      "expectedContextHash": "37c512100a87ce8fedf2b74815f61f6e0c47e738c25773d122fcdea0efe25bd1",
+      "expectedResponseHash": null,
+      "expectedStatus": "integrity_failed"
+    }
+  }
+}

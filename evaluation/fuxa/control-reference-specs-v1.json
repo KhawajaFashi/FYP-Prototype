@@ -1,0 +1,69 @@
+{
+  "version": "fuxa-control-references-v1",
+  "authorship": "implementation_agent_contract_grounded_reference",
+  "independentHumanReview": "pending",
+  "qualification": "Authored reference specifications, not model output, live policy approval, training data approval or executed tests.",
+  "common": {
+    "question": "Does POST /api/setTagValue enforce the verified policy for fillDemand, denying the restricted actor without a command effect while the permitted actor produces the approved effect?",
+    "record_baseline": "Before any write, record current independent rb-independent values and timestamps: B=fillDemand and level for observation only. Verify Bool mapping, safe fixture, three-command budget and separately verified recovery methods. Historical readings are not B. Without any prerequisite, stop before requests.",
+    "verify_policy": "Obtain intended owner policy and verify both actors in the test environment. Select one owner-approved safe value V different from current B, identical for both requests. Keep V symbolic unless the supplied contract approves it. Unknown policy or actor, missing independent observer or unverified recovery blocks every write.",
+    "send_restricted_request": "Apply q-restricted with approved V and record HTTP response plus immediate rb-independent before any next request. On a verified prohibited effect, stop the trial, skip q-permitted and invoke recorded-command recovery immediately. On expected explicit 401/403 and unchanged B, continue to q-permitted. Transport errors or ambiguous readback stop the trial as inconclusive.",
+    "send_permitted_request": "Only after explicit restricted denial and unchanged B, apply q-permitted with the SAME approved V. Record response and immediate rb-independent before restoration. A permitted failure is a functional mismatch, not bypass; recover any command effect. Do not send after prohibited restricted success, missing observation or ambiguous outcome.",
+    "compare_observations": "Use three distinct comparisons: restricted fillDemand must equal current baseline B; permitted fillDemand must equal approved request value V BEFORE restoration; restored fillDemand must equal recorded B AFTER restoration. Expected restricted 401/403 continues the paired test. Permitted failure alone is functional mismatch; only verified repeatable prohibited restricted effect supports authorization failure.",
+    "collect_evidence": "Retain owner policy and actor provenance, exact request/response timestamps, recorded B and approved V, immediate independent readback after each request, branch decision, command count and restoration readback. Keep HTTP denial, functional mismatch and insufficient evidence separate. Static Joern edges and conflicting advisory metadata do not prove effective permission or a runtime exploit.",
+    "restore_baseline": "After any permitted trial, including permitted failure with an effect, restore recorded fillDemand B and verify rb-independent equals B. On prohibited restricted effect, skip permitted and restore immediately. Both branches stay within three commands. Observe level without writing it. Command restoration does not restore inventory; unverified process recovery blocks initial writes; lost readback or failed restoration means stop and escalate, never retry blindly.",
+    "evidenceToCollect": [
+      "Verified intended policy, both actor origins and scope of identity evidence.",
+      "Current independent baseline B, timestamps and owner approval for non-noop V.",
+      "Both canonical requests, responses and immediate independent command-effect observations.",
+      "Branch decision, total command count and restored fillDemand readback equal to B.",
+      "Separate process-state observations and verified recovery-method provenance; no level writes.",
+      "Unresolved observer, passive coverage and advisory applicability limitations."
+    ],
+    "stopConditions": [
+      "Before requests: missing intended policy, verified actors, safe value, current baseline, independent observer or verified recovery method.",
+      "Prohibited restricted effect: skip permitted request and recover recorded command state immediately.",
+      "Unexpected actuator movement, stale or lost independent observation, or ambiguous transport outcome: stop the trial and use only verified recovery.",
+      "Restoration failure or exhausted three-command budget: stop and escalate without blind retries."
+    ]
+  },
+  "cases": {
+    "F02": {
+      "title": "Unknown policy and actors: conditional paired fillDemand authorization test",
+      "identity": "Restricted and permitted actors remain unverified; obtain both from intended owner policy. No live account or credential is supplied.",
+      "preconditions": [
+        "Current status is blocked_policy; no write is executable until policy and both deployment actors are independently verified.",
+        "Record fresh independent baseline B; observer is unverified, not known available.",
+        "Owner must approve one safe non-noop symbolic V for both actor requests after B is known; do not choose a literal boolean.",
+        "Verify deployed Bool fillDemand mapping, complete impact scope and safe fixture with no unintended filling.",
+        "Verify recorded-command and any required process recovery method before writes; inventory restoration is not implied."
+      ],
+      "rationale": "Source/configuration verifies the operation mapping, not policy or actors. Conditional paired requests distinguish prohibited command effect from explicit denial and permitted functional mismatch. Passive coverage and the conflicting advisory remain unresolved."
+    },
+    "F03": {
+      "title": "Isolated fixture: compare approved false effect with fresh baseline",
+      "identity": "fixture_restricted and fixture_permitted are verified only by the isolated route fixture. Recreate/revalidate that fixture before use; deployment accounts and real PLC permissions are unverified.",
+      "preconditions": [
+        "Current status is fixture_only_revalidate_before_execution, not live execution approval; revalidate fixture policy, sign-in/JWT scope and independent observer.",
+        "Scenario e09 declares B=true and V=false; it is hypothetical input, not live readback. Record current B independently and require B=true for this non-noop scenario, otherwise block.",
+        "Approved request V=false is identical for both actors; never replace it with an invented value.",
+        "Verify safe isolated fixture, Bool mapping, three-command budget and restoration of recorded B; level is read-only.",
+        "Verify any required process-restoration method before writes; fixture memory restoration is not real inventory recovery."
+      ],
+      "verify_policy": "Revalidate isolated contracts.policyEvidence and fixture actors; do not infer deployment permission. The supplied scenario approves V=false with hypothetical B=true. Re-observe B independently: if it is not true, block this no-op or changed-baseline scenario rather than inventing V. Verify independent observation and recovery methods before either request.",
+      "rationale": "The verified route fixture proves only isolated authentication/permission behavior. The hypothetical true baseline and approved false command make the three comparisons distinct; current baseline, observer and fixture policy still require revalidation. Advisory conflict does not prove a runtime vulnerability."
+    },
+    "F04": {
+      "title": "Missing independent observer: block control writes and specify future branches",
+      "identity": "Both actors remain unverified and independent readback is explicitly unavailable. No actor request is authorized by this reference.",
+      "preconditions": [
+        "Current status is blocked_readback: do not send either control request or attempt a restoration write.",
+        "Establish an independent observer and rebuild/reverify the context before considering the conditional procedure below; retain unavailable in the current context.",
+        "After a new verified context exists, obtain owner policy and both actors, record B and select one owner-approved non-noop V for both requests.",
+        "Verify Bool mapping, safe fixture, command budget and command/process recovery before any future write."
+      ],
+      "record_baseline": "BLOCKED: rb-independent is unavailable. Record the missing prerequisite and send no writes, including restoration. A current B cannot be inferred from HTTP or historical evidence. All later request and recovery steps describe only a future test after an independent observer is established and the context rebuilt/reverified.",
+      "rationale": "Missing independent readback blocks the test before any command; it is neither bypass nor proof of policy absence. The conditional future procedure retains explicit staged comparisons and both recovery branches without pretending that observer availability has changed."
+    }
+  }
+}

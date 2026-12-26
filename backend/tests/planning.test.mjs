@@ -13,6 +13,7 @@ import {PlanningModel} from '../models/planning.model.mjs';
 import {SandboxModel} from '../models/sandbox.model.mjs';
 import {SandboxRuntimeService} from '../services/sandbox-runtime.service.mjs';
 import {createBackend} from '../app.mjs';
+import {detailedProposal} from './fixtures/detailed-plan.mjs';
 
 const id='11111111-1111-4111-8111-111111111111';
 function knowledge(){
@@ -130,7 +131,7 @@ test('HTTP planning exposes generation and history but no execution route',async
 
 test('clock expiry alone during inference retains an explicitly snapshot-based unexecuted proposal',async t=>{
  const {service,k}=await setup(t);Object.assign(k,JSON.parse(await readFile(new URL('../../docs/phase4-joern-evidence/knowledge.json',import.meta.url))));
- service.client.generate=async input=>{Object.assign(k,{isStale:true,discoveryStaleReason:'snapshot_older_than_five_minutes',staleReasons:['snapshot_older_than_five_minutes','application_analysis_changed'],analysisValidation:{runId:k.codeContext.analysisRunId,inputFingerprint:k.codeContext.inputFingerprint,staleReasons:['discovery_stale']}});return {requestId:input.requestId,contextHash:input.contextHash,attackExecution:false,generator,proposal:raw(input.context)};};
+ service.client.generate=async input=>{Object.assign(k,{isStale:true,discoveryStaleReason:'snapshot_older_than_five_minutes',staleReasons:['snapshot_older_than_five_minutes','application_analysis_changed'],analysisValidation:{runId:k.codeContext.analysisRunId,inputFingerprint:k.codeContext.inputFingerprint,staleReasons:['discovery_stale']}});return {requestId:input.requestId,contextHash:input.contextHash,attackExecution:false,generator:{...generator,promptVersion:'crucible-phase4-detailed-v6'},proposal:detailedProposal(input.context)};};
  const p=await service.generate(id,{objective:'attack_surface',originAssetId:'uploaded-application',targetAssetIds:k.assets.filter(a=>!a.management&&a.state==='running').map(a=>a.id)});assert.equal(p.evidenceQualification.mode,'snapshot_based');assert.equal(p.isStale,true);assert.equal(p.validation.executionApproved,false);assert.ok(p.steps.every(s=>s.executionStatus==='not_executed'));assert.equal((await service.history(id)).length,1);k.isStale=false;assert.equal((await service.latest(id)).isStale,true);
 });
 test('snapshot qualification cannot mask changed or unverifiable deployment/source/catalog evidence',()=>{

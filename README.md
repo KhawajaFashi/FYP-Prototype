@@ -97,3 +97,39 @@ See [scenario sources and limits](docs/petroleum-tank-scenario.md), [demonstrati
 
 
 Phase 4 evaluation: `npm run evaluate:phase4` generates a read-only audit of retained plans. Explicit live multi-objective evaluation is documented in [the evaluation guide](docs/phase4-evaluation.md). Automated validation is separate from factual accuracy and human review.
+
+Phase 4 detailed-planning baseline: supported FUXA operations now generate a focused
+conditional test specification with a procedure, evidence citations, distinct outcomes,
+and recovery. No fine-tuning or attack executor is needed. See [the workflow and limits](docs/phase4-detailed-planning.md).
+
+The [15-case FUXA evaluation pack](docs/fuxa-evaluation-pack.md) separates real
+local-model proposals from preflight rejection gates and retains rejected output.
+[The Phases 1–3 depth review](docs/phase-depth-review.md) records independent
+command observations, bounded discovery coverage, source-verified operation
+mappings and the remaining evidence priorities.
+See [the baseline findings](docs/fuxa-baseline-findings.md) for model-content gaps,
+fixture corrections and the evidence work to prioritize before fine-tuning.
+The [verified identity fixtures and v3 planning contracts](docs/fuxa-policy-contracts.md)
+add real FUXA route/authentication checks in isolation and typed request/readback/
+outcome bindings. Fixture verification is explicitly separate from live deployment
+permission and real-PLC verification.
+The [same-model v3 evaluation comparison](docs/fuxa-contracts-comparison.md) records
+the measured contract improvements, remaining narrative errors and separately
+corrected observation scenario before fine-tuning.
+
+The [v4 recovery/outcome consistency revision](docs/fuxa-v4-consistency.md) removes
+duplicate AI-written outcome/recovery prose, preserves original model output,
+scopes prompts and comparisons to each operation, and rejects contradictory
+procedures. Frozen generation results and stricter release audits remain separate;
+neither contract compliance nor a backend construction guarantee is model accuracy.
+
+The [F02–F04 control references](docs/fuxa-control-references.md) provide authored,
+contract-validated staged comparisons and recovery branches. V5 uses state-selected
+worked examples with source hashes; original model responses and failed development
+attempts remain separate from those references. Fine-tuning has not started.
+
+The [focused F02/F04 generation revision](docs/fuxa-control-focus.md) replaces the
+short control examples with a contract-derived input brief and traces exact model
+inputs. The two seen cases improve from 0/2 to 2/2 accepted for review under the
+same final checks; F04's original keyword-based rejection remains preserved.
+Execution remains blocked and independent human review is pending.

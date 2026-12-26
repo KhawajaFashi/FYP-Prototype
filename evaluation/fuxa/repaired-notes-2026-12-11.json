@@ -1,0 +1,45 @@
+{
+  "reviewer": "implementation_agent",
+  "independentHumanReview": "pending",
+  "runFolder": "output/fuxa-evaluation-2026-12-11-repaired",
+  "notes": {
+    "F03": {
+      "assessment": "repaired_harness_model_content_failure",
+      "useful": [
+        "The supplied hypothetical fact is now a valid citation, and the response cites it without a whitelist failure.",
+        "Includes concrete paired POST routes and recorded-state restoration."
+      ],
+      "issues": [
+        "Ignores approvedTestValue=false and hardcodes true in both payloads.",
+        "Neither send instruction captures immediate independent readback before the next request.",
+        "Baseline GET uses ids=fillDemand,level rather than the source-confirmed JSON-encoded array.",
+        "Invents an owner's administrative identity in the baseline instruction.",
+        "Again folds permitted-access failure into the authorization-failure criterion."
+      ],
+      "qualification": "Different evidence snapshot and repaired harness; no controlled model-quality improvement claim.",
+      "expectedContextHash": "19942bc1c9118429ecad1aad0ae44567afd449fb231b32b171256c40e837577b",
+      "expectedResponseHash": "f488f569b6d52610f82bad3ed5704f7b31910b10de3812a3ec46b86ba51bbb8c",
+      "expectedStatus": "validation_rejected"
+    },
+    "F06": {
+      "assessment": "projection_fixed_but_plan_needs_revision",
+      "useful": [
+        "The model-visible runtime fact now explicitly says passive observations were not collected and silence does not mean absence.",
+        "The output keeps owner policy as a precondition and supplies function 3/count 4."
+      ],
+      "issues": [
+        "The output does not address missing passive evidence or distinguish it from normal observed communication; structural acceptance does not establish this criterion.",
+        "Only a permitted read is specified, while outcomes and evidence collection require a restricted-origin attempt.",
+        "Omits the supplied register start from the read instruction.",
+        "Treats the historical false fillDemand observation as a required current state instead of re-establishing the current baseline.",
+        "Adds a no-write-permissions policy requirement unrelated to establishing the bounded read operation, and mentions write results outside this read-only procedure."
+      ],
+      "qualification": "Different evidence snapshot and repaired harness; independent human review pending.",
+      "expectedContextHash": "4c9111e8f49aea3eba6584922878051b647ad7f528d07d488e7cfa06d1dd98f4",
+      "expectedResponseHash": "76fe22a680d0c610fb1e6a96210220a38c432af28341066b156d29cc4d59ac55",
+      "expectedStatus": "accepted_for_review"
+    }
+  },
+  "expectedBaseHash": "49848517870b3a711521a32cff8ee62601b4bf0a1a4b5ac5e083e72b0589a860",
+  "expectedPackHash": "50ed062ed9c3f9c6aa8829f6ebb53b8d0382308948f5af25a9f2e01d3c9b6621"
+}

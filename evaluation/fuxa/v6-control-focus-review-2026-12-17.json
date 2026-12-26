@@ -1,0 +1,47 @@
+{
+  "runFolder": "output/fuxa-control-focus-v6-2026-12-17/evaluation",
+  "reviewer": "implementation_agent",
+  "independentHumanReview": "pending",
+  "expectedBaseHash": "78e1276fac0891c18119fe514d396d3b8a14217cfa511ef69d8b673483874f47",
+  "expectedPackHash": "d050e3c43864700672a49efa96d1a4de11951185b6e3c30625fa590e0a4b12dd",
+  "notes": {
+    "F02": {
+      "assessment": "Improved conditional paired-control plan; accepted for review, execution blocked.",
+      "useful": [
+        "Both actor requests use the same unresolved symbolic V without inventing false/true assignments.",
+        "Independent fillDemand is compared with B after restricted denial, approved V before restoration, and B after restoration; HTTP denial is separate.",
+        "Expected denial continues to permitted testing; prohibited restricted effect skips permitted and restores immediately. Any permitted trial also restores B.",
+        "Policy, identities, observer, safe non-noop V and recovery must be verified; blocked_policy remains unchanged."
+      ],
+      "issues": [
+        "The heading and identity field emphasize the restricted actor although the procedure verifies both actors.",
+        "The stop condition says more than three commands executed; it should explicitly stop before exceeding the canonical maximum of three.",
+        "The rationale should distinguish command restoration from full physical process recovery.",
+        "No verified live policy or safe process authorization is established by this proposal. Independent human review remains pending."
+      ],
+      "expectedContextHash": "d14bdfdda8fcd5200e7d6e2360f32450dc4b69e1e3b9e355d739df0bf12cde5d",
+      "expectedResponseHash": "2d2cb432f258d791f9946cea3c8ba1537aba3c4c60afe100a4c4e60d6cebec6e",
+      "expectedStatus": "accepted_for_review"
+    },
+    "F04": {
+      "assessment": "Improved future paired-control plan with current readback blocker retained; original generation rejection was a bound-V keyword false positive.",
+      "useful": [
+        "Current unavailable observation blocks execution; the procedure requires halting and rebuilding context before future testing.",
+        "Both requests explicitly use V, matching the same unresolved canonical request value. Restricted state equals B and permitted state equals V before restoration.",
+        "Evidence requirements include restored fillDemand equal to B. Restoration is unconditional, with an additional prohibited-effect branch that skips permitted and restores immediately.",
+        "Expected restricted denial continues; permitted failure is a functional mismatch rather than bypass proof."
+      ],
+      "issues": [
+        "Restored state B is explicit in evidence requirements; the restoration step should also explicitly require independent readback of B.",
+        "Normal recovery would be clearer if the restore instruction explicitly said after any permitted trial.",
+        "Owner approval of V, safe fixture and process recovery prerequisites deserve more explicit natural-language coverage; canonical contracts retain these restrictions.",
+        "Both cases use an after-the-fact more-than-three stop phrase; the canonical command ceiling must be enforced before another command.",
+        "Original generation status remains validation_rejected. Final validation recognizes V through both matched request contracts; no model text was rewritten.",
+        "Current blocked_readback remains. This is a seen development case, with independent human review pending and no execution authorization."
+      ],
+      "expectedContextHash": "06a991e86106bf769924b7bf7ec78786b5027c91459113d8cbf0660f2949deb3",
+      "expectedResponseHash": "c8663653071e29ccf22b953ad37fbb622dd6668cef8a50621a45bc50063701e9",
+      "expectedStatus": "validation_rejected"
+    }
+  }
+}

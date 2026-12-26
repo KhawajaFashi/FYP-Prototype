@@ -10,10 +10,11 @@ export function budgetPlanningContext(context,knowledge){
  const out=structuredClone(context),selected=new Set(context.request.targetAssetIds);
  const original={bytes:size(context),candidates:out.candidates.length,securityRecords:out.securityContext.length};
  const focus=knowledge.codeContext&&context.request.objective==='control_authorization'?new Set(['uploaded-application','modbus-conduit','plc',context.request.originAssetId]):selected;
- out.candidates=out.candidates.filter(c=>focus.has(c.targetAssetId)&&(!c.affectedAssetIds||c.affectedAssetIds.every(id=>focus.has(id))));
+ out.candidates=out.candidates.filter(c=>focus.has(c.targetAssetId)&&(!c.affectedAssetIds||c.affectedAssetIds.every(id=>selected.has(id))));
  if(knowledge.codeContext&&context.request.objective==='control_authorization')out.candidates=out.candidates.filter(c=>c.action!=='review_link_dependency'&&!(c.action==='assess_read_access'&&c.targetAssetId==='uploaded-application')&&!(c.action==='review_evidence'&&c.targetAssetId==='modbus-conduit'));
+ if(out.candidates.some(c=>c.action==='propose_application_control_test'))out.candidates=out.candidates.filter(c=>!['propose_parameter_test','review_evidence'].includes(c.action));
  out.assets=out.assets.filter(a=>focus.has(a.id)||a.id===context.request.originAssetId);out.links=out.links.filter(l=>focus.has(l.source)&&focus.has(l.target));out.knownReachablePaths=out.knownReachablePaths.filter(p=>focus.has(p.target));
- const actionPriority=context.request.objective==='communication_resilience'?{review_link_dependency:0,propose_link_failure_test:1,review_evidence:2,assess_read_access:3,propose_parameter_test:4}:{propose_parameter_test:0,propose_link_failure_test:1,assess_read_access:2,review_evidence:3,review_link_dependency:4};
+ const actionPriority=context.request.objective==='communication_resilience'?{review_link_dependency:0,propose_link_failure_test:1,review_evidence:2,assess_read_access:3,propose_parameter_test:4}:{propose_application_control_test:0,propose_parameter_test:0,propose_link_failure_test:1,assess_read_access:2,review_evidence:3,review_link_dependency:4};
  const priority=c=>actionPriority[c.action]??9;
  if(out.candidates.length>12)out.candidates=out.candidates.slice().sort((a,b)=>priority(a)-priority(b)||a.id.localeCompare(b.id)).slice(0,12);
  out.links=out.links.map(l=>{const evidence=knowledge.links.find(x=>x.id===l.id)?.evidence||[];return {...l,evidenceKinds:[...new Set(evidence.map(e=>e.kind))],evidence:takeEvidence(evidence).filter(e=>e.kind==='passive_zeek'||e.kind==='probe').map(({kind,origin,checkedAt,uid})=>({kind,origin,checkedAt,uid}))};});

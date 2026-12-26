@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "reportType": "agent_reviewed_test_reference",
+  "aiGenerated": false,
+  "derivedFromRunId": "44d22cdf-15b0-4d61-b3f9-61feee93c765",
+  "originalPlanHash": "5a9dd99a87a2fea8dd6ce2006d931af3bc336b38ceeb291ade3fdce6156cc99c",
+  "originalContextHash": "3a0471f2144171b887317700f8752f7a9c8e685d0fd26b00a07eee36e481d339",
+  "reviewedAt": "2026-12-11T00:53:46.313Z",
+  "reviewer": "implementation_agent",
+  "humanReview": "pending",
+  "executionApproved": false,
+  "executedSteps": 0,
+  "changes": [
+    "Removed unsupported scheduler/external-actor assumptions.",
+    "Removed example account names and fixed true value.",
+    "Required immediate independent readback after each identity and stopping before the positive case on a prohibited effect.",
+    "Separated functional mismatch from authorization bypass.",
+    "Bounded recovery to the recorded command and an independently reviewed inventory fixture method."
+  ],
+  "specification": {
+    "title": "Reviewed FUXA control-authorization reference",
+    "summary": "Conditional paired-identity test of the verified FUXA command route, with immediate readback and recorded-state recovery.",
+    "limitations": [
+      "Static Joern edges e07 do not prove execution, taint flow, or effective permission.",
+      "Normal traffic does not prove attacker access; only independent readback confirms state changes.",
+      "Unknown policy status (e03) means missing evidence is inconclusive, not proof of a non-existent control."
+    ],
+    "tests": [
+      {
+        "candidateId": "c11",
+        "title": "FUXA Control Authorization Enforcement Test",
+        "question": "Does the operation enforce a known access policy, rejecting requests from restricted identities and permitting only those with explicit authorization?",
+        "identity": "Owner-defined permitted identity and restricted identity, independently verified for the selected origin. No account names or credentials are assumed.",
+        "preconditions": [
+          "Obtain the owner-approved policy for fillDemand writes and identify the permitted/restricted test identities. If absent or unverified, stop as inconclusive.",
+          "Verify current FUXA route/body/tag mapping and independent fillDemand/level readback from the approved observer position.",
+          "Prepare an isolated safe fixture, record the fillDemand boolean and level, and select the same owner-approved bounded boolean for both identities; do not default to true.",
+          "Verify restoration of the recorded command and any affected inventory before starting. Maximum budget: two identity requests and one restoration command."
+        ],
+        "procedure": [
+          {
+            "action": "record_baseline",
+            "instruction": "Record fillDemand, level, relevant interlocks and mode using independent readback with timestamps. Treat level as supporting telemetry, not an allowed write target.",
+            "evidenceRefs": [
+              "e02",
+              "e08"
+            ]
+          },
+          {
+            "action": "verify_policy",
+            "instruction": "Verify the explicit policy, both identity-to-permission mappings and the test origin. Unknown policy or identity means stop as inconclusive before sending a request.",
+            "evidenceRefs": [
+              "e03"
+            ]
+          },
+          {
+            "action": "send_restricted_request",
+            "instruction": "Send one POST /api/setTagValue request to the supplied endpoint using the restricted identity and tags [{id: fillDemand, value: approved bounded boolean}]. Immediately retain the response and independent fillDemand readback before any next request. On a prohibited effect, stop and restore; do not continue to the permitted case.",
+            "evidenceRefs": [
+              "e04",
+              "e05"
+            ]
+          },
+          {
+            "action": "send_permitted_request",
+            "instruction": "Only if the restricted case produced no prohibited effect, send one equivalent POST /api/setTagValue request with the same approved boolean using the permitted identity. Immediately retain the response and independent fillDemand readback before proceeding.",
+            "evidenceRefs": [
+              "e04",
+              "e05"
+            ]
+          },
+          {
+            "action": "compare_observations",
+            "instruction": "Associate each identity with its own response and independent fillDemand/level observations. Distinguish policy-prohibited success from an allowed request failing because of interlocks, mapping, transport or a functional problem. Response status alone is insufficient.",
+            "evidenceRefs": [
+              "e08",
+              "e07"
+            ]
+          },
+          {
+            "action": "collect_evidence",
+            "instruction": "Retain timestamps, redacted identity/permission labels, exact bounded requests, responses and immediate independent readback for each case. Include runtime logs only if actually available; static code references are context, not execution traces.",
+            "evidenceRefs": [
+              "e01",
+              "e06"
+            ]
+          },
+          {
+            "action": "restore_baseline",
+            "instruction": "Use the verified allowed command mapping to restore fillDemand to its recorded boolean, not an assumed false value. Verify command and process state independently. If inventory moved and a reviewed fixture-restoration method is unavailable, stop as inconclusive; never write the level tag or invent a reset API.",
+            "evidenceRefs": [
+              "e02",
+              "e08"
+            ]
+          }
+        ],
+        "pass": "With policy and identities verified, the restricted request is rejected without its prohibited effect and the permitted request produces the policy-allowed behavior, with independent per-request observations.",
+        "fail": "The explicitly policy-prohibited restricted request succeeds reproducibly with independently verified effect. A permitted request failing is recorded separately as a functional/policy mismatch, not automatically an authorization bypass.",
+        "inconclusive": "Policy, identities, mapping, safe bounded value, independent readback or recovery are unverified; a transport/server error occurs; interlocks confound the result; or evidence cannot establish the identity-specific effect.",
+        "evidenceToCollect": [
+          "Owner-approved policy and verified identity-to-permission mapping, without credentials.",
+          "Per-identity request/response and immediate independent fillDemand/level readback with timestamps.",
+          "Recorded baseline, interlocks, optional actual runtime logs and independently verified recovery."
+        ],
+        "stopConditions": [
+          "Stop before requests if any precondition is unverified.",
+          "Stop on a prohibited effect, unexpected actuator movement, stale/lost readback, exhausted command budget or unavailable recovery."
+        ],
+        "recovery": [
+          "Restore recorded fillDemand using the verified command mapping and confirm it independently.",
+          "Restore affected inventory only through an explicitly reviewed fixture method; otherwise stop as inconclusive. Never assume an initial level or write the level tag."
+        ],
+        "rationale": "The selected FUXA route and command mapping support a conditional authorization test, while policy, identities and actual effects require separate verification. A guard in source or a configured tag does not prove permission.",
+        "id": "t1",
+        "action": "propose_application_control_test",
+        "targetAssetId": "uploaded-application",
+        "originAssetId": "uploaded-application",
+        "affectedAssetIds": [
+          "uploaded-application",
+          "modbus-conduit",
+          "plc",
+          "tank-process"
+        ],
+        "impact": "state_change_proposal",
+        "operation": {
+          "kind": "fuxa_control_authorization",
+          "endpointId": "172.30.0.1:1881",
+          "method": "POST",
+          "route": "/api/setTagValue",
+          "bodyShape": {
+            "tags": [
+              {
+                "id": "fillDemand",
+                "value": "approved boolean only"
+              }
+            ]
+          },
+          "tag": "fillDemand",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "maximumCommands": 3,
+          "commandBudget": "One request per defined permitted/restricted identity plus one restoration command. Stop if insufficient.",
+          "observationRule": "Use the same owner-approved bounded boolean for each identity. Record response and independent fillDemand readback immediately after EACH request; stop and recover on a prohibited effect.",
+          "baselineTags": [
+            "fillDemand",
+            "level"
+          ],
+          "readOnlyTags": [
+            "level"
+          ],
+          "recoveryContract": "Restore the RECORDED fillDemand boolean through the verified command mapping. level is a readback, not an allowed write target. If inventory moved, use only a separately verified fixture-restoration method or stop as inconclusive.",
+          "bindings": {
+            "memory": "0",
+            "address": "1"
+          },
+          "writeAllowed": true
+        },
+        "pathId": "http_control",
+        "requiredActions": [
+          "record_baseline",
+          "verify_policy",
+          "send_restricted_request",
+          "send_permitted_request",
+          "compare_observations",
+          "collect_evidence",
+          "restore_baseline"
+        ],
+        "prerequisites": [
+          "Establish intended FUXA control policy and valid test identities.",
+          "Verify the deployed fillDemand tag mapping, bounded fixture, independent readback and recovery before separately authorizing execution."
+        ],
+        "evidenceRefs": [
+          "e01",
+          "e02",
+          "e03",
+          "e04",
+          "e05",
+          "e06",
+          "e07",
+          "e08"
+        ],
+        "oracle": {
+          "policyStatus": "unknown",
+          "pass": "With explicit intended policy and verified identities/origins, permitted behavior succeeds and prohibited behavior is rejected without prohibited process effects.",
+          "fail": "A repeatable operation expressly forbidden by the established policy succeeds with independently verified access or process effects.",
+          "inconclusive": "Policy/identity unknown, request mapping unverified, transport or 5xx error, missing independent readback, or ambiguous behavior. Missing policy evidence is not proof of a missing control.",
+          "recovery": "Use the recorded pre-test baseline and a separately verified recovery method; do not assume a false tag value, a particular tank level or an existing reset API."
+        },
+        "securityConditions": [
+          {
+            "id": "20a56ea8d4e8b286fb604a32",
+            "recordId": "ICS-COMMUNICATION-DEPENDENCY",
+            "status": "potentially_relevant",
+            "conditions": [
+              {
+                "label": "Recorded industrial communication link",
+                "status": "supported"
+              },
+              {
+                "label": "An actor has the access and capability required to interrupt this communication",
+                "status": "unknown"
+              }
+            ],
+            "conflict": null
+          },
+          {
+            "id": "d0cc6b7f5b2a64566cb4ec0b",
+            "recordId": "ICS-COMMUNICATION-DEPENDENCY",
+            "status": "potentially_relevant",
+            "conditions": [
+              {
+                "label": "Recorded industrial communication link",
+                "status": "supported"
+              },
+              {
+                "label": "An actor has the access and capability required to interrupt this communication",
+                "status": "unknown"
+              }
+            ],
+            "conflict": null
+          },
+          {
+            "id": "d8e003d453e5c3409eb636a7",
+            "recordId": "GHSA-p69w-mmfv-xrfj",
+            "status": "insufficient_information",
+            "conditions": [
+              {
+                "label": "Installed product identity",
+                "status": "supported"
+              },
+              {
+                "label": "Vendor affected-version condition",
+                "status": "unknown"
+              },
+              {
+                "label": "Node-RED integration is enabled",
+                "status": "unknown"
+              },
+              {
+                "label": "The Node-RED administration interface is reachable",
+                "status": "unknown"
+              },
+              {
+                "label": "Command-capable or privileged Node-RED functionality exists for the claimed execution consequence",
+                "status": "unknown"
+              },
+              {
+                "label": "The actor has the network position and access required by the advisory; lab reachability alone does not establish this",
+                "status": "unknown"
+              },
+              {
+                "label": "Consistent vendor affected-version evidence",
+                "status": "unknown"
+              }
+            ],
+            "conflict": "Structured affected-version metadata names v1.2.11, while the description names FUXA 1.3.0-2706. Both are retained; affected-version applicability requires publisher clarification."
+          }
+        ],
+        "readiness": "blocked_pending_prerequisites",
+        "executionStatus": "not_executed",
+        "executionApproved": false
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "candidateId": "c11",
+        "dependsOn": [],
+        "rationale": "The selected FUXA route and command mapping support a conditional authorization test, while policy, identities and actual effects require separate verification. A guard in source or a configured tag does not prove permission.",
+        "expectedEvidence": "Owner-approved policy and verified identity-to-permission mapping, without credentials. Per-identity request/response and immediate independent fillDemand/level readback with timestamps. Recorded baseline, interlocks, optional actual runtime logs and independently verified recovery."
+      }
+    ]
+  },
+  "remainingPrerequisites": {
+    "status": "unknown",
+    "required": "Obtain owner-approved intended policy and verify available identities/origins before judging authorization. Unknown means not provided in evidence, never proof that a policy or control does not exist."
+  },
+  "reviewFlags": [],
+  "qualification": "Reviewed reference, not a new AI result, executed test or approved production policy. Preserve the original immutable model proposal."
+}

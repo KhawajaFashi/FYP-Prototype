@@ -15,6 +15,7 @@ export class KnowledgeService {
   const [snapshot,catalog]=await Promise.all([this.discovery.latest(id),this.loadCatalog()]);
   let report=matchSecurityKnowledge(snapshot,catalog,{runId:randomUUID()});
   report.discoveryEvidence={passiveEngine:{name:snapshot.passive?.engine||null,version:snapshot.passive?.version||null},engines:snapshot.scope?.engines||[],activeStartedAt:snapshot.activeStartedAt||null,captureEndedAt:snapshot.passive?.captureEndedAt||null,active:(snapshot.observations||[]).slice(0,120).map(o=>({originId:o.originId,assetId:o.assetId,address:o.address,port:o.port,state:o.state,engine:o.engine,checkedAt:o.checkedAt,protocol:o.protocol?.name})),passive:(snapshot.passive?.observations||[]).slice(0,120).map(o=>({kind:o.kind,source:o.source,target:o.target,port:o.port,uid:o.uid,function:o.function,captureOrigin:o.captureOrigin,timestamp:o.timestamp})),limitations:['Bounded samples of normal traffic and active checks are separate. Silence does not prove isolation; reachability does not prove actor permission.']};
+  report.discoveryEvidence.coverage=snapshot.evidenceCoverage||null;
   if(this.analysis){
    let analysis;try{analysis=await this.analysis.latest(id);}catch(error){if(!['NO_ANALYSIS','ENOENT'].includes(error.code))throw error;}
    if(!analysis||analysis.isStale)analysis=await this.analysis.analyzeNow(id);

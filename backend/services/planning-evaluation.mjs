@@ -1,6 +1,9 @@
 import {isDeepStrictEqual} from 'node:util';
 import {contextHash,buildPlanningContext,OBJECTIVES} from './planning-context.mjs';
 import {validateGeneratedPlan} from './planning-validator.mjs';
+import {validateDetailedPlan,rawDetailedPlan,detailHash,SUPPORTED_DETAIL_VERSIONS} from './planning-detailed.mjs';
+import {normalizeModelOutput} from './planning-semantics.mjs';
+import {createHash} from 'node:crypto';
 
 const array=x=>Array.isArray(x)?x:[];
 const unique=x=>[...new Set(x)];
@@ -61,8 +64,19 @@ export function evaluateSavedPlan(plan){
  });
  check('provider_and_prompt_budget',()=>{
   const p=plan?.provider;
-  require(p?.provider==='ollama'&&p.promptVersion==='crucible-phase4-v1'&&typeof p.model==='string'&&/^[a-f0-9]{64}$/.test(p.modelDigest)&&/^[a-f0-9]{64}$/.test(p.responseHash)&&Number.isFinite(p.durationMs)&&p.durationMs>=0,'Local model provenance is incomplete.');
-  require(Number.isInteger(p.promptEvalCount)&&p.promptEvalCount>0&&Number.isInteger(p.outputEvalCount)&&p.outputEvalCount>0&&p.outputEvalCount<=1000&&p.modelContextWindow===8192&&p.promptEvalCount+1300<=8192,'Actual prompt token count is missing or exceeds the reserved model window.');
+  const detailed=!!plan.detailedPlanning,reserve=detailed?2200:1000;
+  require(p?.provider==='ollama'&&p.promptVersion===(detailed?plan.detailedPlanning.version:'crucible-phase4-v1')&&(!detailed||SUPPORTED_DETAIL_VERSIONS.includes(p.promptVersion))&&typeof p.model==='string'&&/^[a-f0-9]{64}$/.test(p.modelDigest)&&/^[a-f0-9]{64}$/.test(p.responseHash)&&Number.isFinite(p.durationMs)&&p.durationMs>=0,'Local model provenance is incomplete.');
+  require(Number.isInteger(p.promptEvalCount)&&p.promptEvalCount>0&&Number.isInteger(p.outputEvalCount)&&p.outputEvalCount>0&&p.outputEvalCount<=reserve&&p.modelContextWindow===8192&&p.promptEvalCount+reserve+300<=8192,'Actual prompt token count is missing or exceeds the reserved model window.');
+ });
+ if(plan?.detailedPlanning)check('detailed_test_operations_citations_and_provenance',()=>{
+  const d=plan.detailedPlanning;
+  require(SUPPORTED_DETAIL_VERSIONS.includes(d.version)&&detailHash(d.context)===d.contextHash&&d.context.parentContextHash===plan.contextHash&&isDeepStrictEqual(d.context.request,plan.request),'Detailed evidence checksum or parent binding changed.');
+  const checked=validateDetailedPlan(rawDetailedPlan(plan),d.context);
+  if(d.modelProposal)require(isDeepStrictEqual(d.modelProposal,rawDetailedPlan(plan)),'Original model proposal differs from retained AI-authored fields.');
+  if(d.modelOutput)require(createHash('sha256').update(d.modelOutput).digest('hex')===plan.provider.responseHash&&isDeepStrictEqual(normalizeModelOutput(d.modelOutput,d.context),d.modelProposal),'Original model output/hash/proposal binding changed.');
+  if(d.modelInput)require(createHash('sha256').update(d.modelInput).digest('hex')===plan.provider.modelInputHash,'Effective model input/hash binding changed.');
+  require(isDeepStrictEqual(checked.tests,d.tests),'Detailed operation bounds, citations or readiness changed.');
+  require(d.tests.every(t=>plan.steps.some(s=>s.candidateId===t.candidateId&&s.targetAssetId===t.targetAssetId&&s.originAssetId===t.originAssetId)),'Detailed tests do not match the selected scoped candidates.');
  });
  const steps=stepRows(plan),c=plan?.context,flags=[...proseReviewFlags(plan),...objectiveReviewFlags(plan)],passed=checks.every(x=>x.passed);
  return {schemaVersion:1,evaluationType:'saved_plan_audit',runId:plan?.runId||null,sandboxId:plan?.sandboxId||null,generatedAt:plan?.capturedAt||null,objective:plan?.request?.objective||null,model:plan?.provider?.model||null,modelDigest:plan?.provider?.modelDigest||null,automatedStatus:passed?'passed':'failed',checks,reviewFlags:flags,

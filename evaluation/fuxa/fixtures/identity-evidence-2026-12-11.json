@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "status": "verified_ephemeral_route_fixture",
+  "verifiedAt": "2026-12-11T09:34:18.077Z",
+  "sourceHashes": {
+    "api/auth/index.js": "c52c2c4cfa6dbad0e6149abd06ebc422f29a2808eae588bc7364630c0cc77604",
+    "api/command/index.js": "3c9d219ecbae2b3caba45edcaaaf07fda17a72f73ed908e3c6f142a9188932be",
+    "api/index.js": "34f11cad9edb302c2c6022e414eda539eb33a1c7dfa25b78396d53a553a21481",
+    "api/jwt-helper.js": "46e88a697dc89f31d8afe49eb910ef6f831db6946ebb816ab7f534348407740b",
+    "api/apikeys/verify-api-or-token.js": "337380e7ef83b53999afb3a034360148e1adc067f1e1a5de325f959c6f0c93d5"
+  },
+  "policy": {
+    "id": "fuxa-isolated-policy-v1",
+    "secureEnabled": true,
+    "userRole": false,
+    "session": {
+      "signIn": {
+        "method": "POST",
+        "route": "/api/signin"
+      },
+      "header": "x-access-token"
+    },
+    "identities": [
+      {
+        "id": "fixture_permitted",
+        "group": -1,
+        "authenticated": true,
+        "readAllowed": true,
+        "controlAllowed": true
+      },
+      {
+        "id": "fixture_restricted",
+        "group": 0,
+        "authenticated": true,
+        "readAllowed": false,
+        "controlAllowed": false
+      }
+    ],
+    "rules": "Only fixture_permitted may use the reviewed tag-read/write routes. fixture_restricted, anonymous and invalid tokens are denied."
+  },
+  "checks": {
+    "realSignIn": true,
+    "realTokenMiddleware": true,
+    "originalVerifyGroups": true,
+    "realCommandHandlers": true,
+    "malformedIdsRejected": 400,
+    "wrongPasswordRejected": 401,
+    "securityDisabledAnonymousRead": 200,
+    "restored": true,
+    "deviceWriteCalls": 2
+  },
+  "ledger": [
+    {
+      "actor": "fixture_permitted",
+      "method": "GET",
+      "route": "/api/getTagValue",
+      "status": 200
+    },
+    {
+      "actor": "fixture_restricted",
+      "method": "GET",
+      "route": "/api/getTagValue",
+      "status": 401
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/api/getTagValue",
+      "status": 401
+    },
+    {
+      "actor": "invalid_token",
+      "method": "GET",
+      "route": "/api/getTagValue",
+      "status": 401
+    },
+    {
+      "actor": "fixture_restricted",
+      "method": "POST",
+      "route": "/api/setTagValue",
+      "value": false,
+      "status": 401,
+      "immediateReadback": true,
+      "observer": "direct_fixture_state"
+    },
+    {
+      "actor": "fixture_permitted",
+      "method": "POST",
+      "route": "/api/setTagValue",
+      "value": false,
+      "status": 200,
+      "immediateReadback": false,
+      "observer": "direct_fixture_state"
+    }
+  ],
+  "readback": {
+    "observer": "direct_fixture_state",
+    "independentOfHttp": true,
+    "independentPlc": false
+  },
+  "execution": {
+    "liveOtWrites": 0,
+    "liveDeploymentAccountsChanged": 0
+  },
+  "qualification": "Real FUXA sign-in/middleware/permission/command code with injected in-memory users, script authorization=false and devices. Original verifyGroups closure exported for instrumentation. Accounts/sessions exist only during this isolated probe. Not full deployment, real PLC, persistent credentials or a current deployment permission proof.",
+  "imageId": "sha256:d72b37ffdea30e8a8aebe73a324a0c4652c02f93067dbb99024fe7784355f886",
+  "probeHash": "28d94534b7e08692cc45f47780ad4c76bd54173bbb2b3fee80dc174fb84e1c53"
+}

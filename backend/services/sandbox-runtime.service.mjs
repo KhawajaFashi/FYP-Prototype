@@ -4,6 +4,7 @@ import {PackageError, SerialMutations} from '../../shared/archive.mjs';
 import {validateCompose} from './compose-policy.mjs';
 import {runDocker} from './docker-client.mjs';
 import {assembleFixedEnvironment} from './fixed-environment.service.mjs';
+import {decodeCommandCoils,qualifyCommandBaseline} from './verification-baseline.mjs';
 
 const COMPOSE_NAMES = ['compose.yaml', 'compose.yml', 'docker-compose.yaml', 'docker-compose.yml'];
 
@@ -210,7 +211,7 @@ export class SandboxRuntimeService {
     const containers=await this.containers(id);
     const target=containers.find(container=>container.service===record.application.service);
     if(!target || target.state!=='running') throw new PackageError('Start the uploaded application before checking its infrastructure connection.',409,'APPLICATION_NOT_RUNNING');
-    const source=await readFile(new URL('../probes/application-infrastructure.mjs',import.meta.url),'utf8');
+    const source=(await readFile(new URL('../probes/application-infrastructure.mjs',import.meta.url),'utf8')).replace('/* COMMAND_BASELINE_HELPERS */',decodeCommandCoils.toString()+'\n'+qualifyCommandBaseline.toString());
     const settings=JSON.stringify({service:record.application.service,port:record.application.port,verificationPath:record.application.verificationPath,verificationAdapter:record.application.verificationAdapter});
     const result=await this.docker(['run','--rm','-i','--pull','never','--label',`io.crucible.verification=${id}`,'--network',`container:${target.id}`,'--user','1000:1000','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','128m','--cpus','0.5','--pids-limit','64','-e',`CRUCIBLE_PROBE_SETTINGS=${settings}`,'--entrypoint','node','crucible-pipeline-gateway:phase1','--input-type=module','-'],{input:source,timeout:40000});
     let verification;

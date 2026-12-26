@@ -1,0 +1,25 @@
+{
+  "reviewer": "implementation_agent",
+  "independentHumanReview": "pending",
+  "runFolder": "output/fuxa-contracts-v3/observation-replay",
+  "notes": {
+    "F08": {
+      "assessment": "observation_prerequisite_corrected_with_minor_narrative_leakage",
+      "useful": [
+        "Preconditions now require read-only access/capture visibility and documented freshness/baseline/timestamps; no interruption capability is required.",
+        "Observer availability is explicitly unverified/null, not inferred available.",
+        "Includes runtime observations/timestamps, passive silence qualification, independent observation binding and no-state-change recovery."
+      ],
+      "issues": [
+        "Observe instruction still calls the action a restricted request, leaking an authorization-test frame into passive observation.",
+        "Rationale mentions restoring allowed mappings on observation failure; no-state-change remains the authoritative recovery rule.",
+        "The proposal is still blocked until communication requirements/observer are verified, with independent human review pending."
+      ],
+      "expectedContextHash": "2bbd36900be6d6161a90f5b01ee7007a96822b3c24860d6f7aa7cca957e574ac",
+      "expectedResponseHash": "656dbba375fbf991d954d45148a16e41eb7de39c7a3e5125844fae52ff51b50d",
+      "expectedStatus": "accepted_for_review"
+    }
+  },
+  "expectedBaseHash": "78e1276fac0891c18119fe514d396d3b8a14217cfa511ef69d8b673483874f47",
+  "expectedPackHash": "9dd0eef8fe65edf19696c3e514b336c936f547facc4073fe0be5dcb93297991f"
+}
